@@ -1,0 +1,24 @@
+# Render Blueprint for ClearBy — the AI-native MVP of the Splitwise shared-expense study.
+#
+# One free Python web service. No database, no disk, no build step: the app uses
+# only the Python standard library and is stateless.
+#
+# Deploy: Render Dashboard -> "New +" -> "Blueprint" -> pick this repo -> Apply.
+# Optional live LLM: after the service is live, add MVP_OPENAI_API_KEY (or
+# MVP_GEMINI_API_KEY) under the service's Environment tab. Never commit a key.
+services:
+  - type: web
+    name: clearby-mvp
+    runtime: python
+    plan: free
+    region: singapore
+    branch: main
+    autoDeployTrigger: commit
+    buildCommand: "echo 'No build step: ClearBy uses only the Python standard library.'"
+    startCommand: "python mvp/app.py --host 0.0.0.0"
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.2"
+      - key: MVP_PROVIDER
+        value: auto
