@@ -1,6 +1,6 @@
 # Part 7 — Define Success (draft 1)
 
-**Status:** draft 1, 2026-12-26. Built from [`BUSINESS_METRIC_DECOMPOSITION.md`](BUSINESS_METRIC_DECOMPOSITION.md) (Part 2) and the deployed ClearBy prototype ([`mvp/README.md`](../mvp/README.md), [`MVP_LIVE_VERIFICATION.md`](MVP_LIVE_VERIFICATION.md)). **The 3-user test and the primary survey are not yet run**, so no baseline values exist yet; the "current baseline" column says unknown wherever that is the truth.
+**Status:** draft 2, 2026-12-26. Built from [`BUSINESS_METRIC_DECOMPOSITION.md`](BUSINESS_METRIC_DECOMPOSITION.md) (Part 2) and the deployed ClearBy prototype ([`mvp/README.md`](../mvp/README.md), [`MVP_LIVE_VERIFICATION.md`](MVP_LIVE_VERIFICATION.md)). **The survey (n = 13, convenience) has been reviewed** — provisional baselines and partial LI-3/LI-5/LI-7 values are filled from [`PRIMARY_RESEARCH_RESULTS.md`](PRIMARY_RESEARCH_RESULTS.md); **the 5–6 interviews and the 3-user test are not yet run**, so the "current baseline" column still says unknown where that is the truth.
 **Labels:** **[E]** direct evidence, **[I]** interpretation, **[H]** hypothesis. Definitions are proposed for the deck's Success Metrics slide (slide 9 of [`DECK_OUTLINE.md`](DECK_OUTLINE.md)).
 
 ---
@@ -18,7 +18,7 @@
 | Counts as settled | payments, and offsets/netting/turn-taking **if recorded as settled** [H6] |
 | Does not count | write-offs/waivers (tracked separately as `closed-not-paid`); deleted/mistaken/personal/single-person lines (tracked as exclusions, not silently dropped) |
 | Diagnostic only | "within 7 days of the expense date" — late logging shrinks the real window (KF1) and is not the official anchor |
-| Current baseline | **Unknown.** Cannot be estimated from public feedback (KF8; 15/22 gold timing labels `unclear`). First self-reported baseline comes from the primary survey (Part 3) |
+| Current baseline | **Provisional, from the survey (n = 13, convenience, self-reported): 8/13 (61.5%) said everyone paid within 7 days; 5/13 (38.5%) took longer or were unpaid.** Screener-pass range 7–8/12 (58.3–66.7%) because 1 respondent failed the screener and cannot be removed from aggregates. This is a **proxy** — Q9 asked how long everyone took to pay, not "within 7 days of being added" — and is not a population estimate. No baseline can come from public feedback (KF8) |
 | Direction of success | **Increase** vs baseline / vs control, without breaching any guardrail in §4 |
 
 **[I]** Why this is the starting point: it is the company goal as written in the brief; everything else in this document exists only to predict and protect it.
@@ -52,11 +52,11 @@ Each is chosen because it is (a) a gate in Part 2, (b) measurable from what a us
 |---|---|---|---|---|---|---|
 | **LI-1** | **Record clarity rate** | G1 | Expenses where the user could tell who owed what, for whom and under what rule without asking ÷ expenses tested | MVP task: does the card's restatement + line items match the note? Survey: "Could you tell immediately…?" | Ambiguity at recording is the first leak (KF1, KF4, H11) | Unknown (survey / 3-user test) |
 | **LI-2** | **First-time share acceptance (trust)** | G2 | Expenses where the user accepts the balance as correct first time ÷ expenses; plus trust rating 1–5 | 3-user test: compare card against own calculation; survey: "Did you accept the share first time / did you check it?" | Doubted balances stall on clarification (KF6, H9) | Unknown |
-| **LI-3** | **Clearing-point coverage ≤ 7 days** | G3 | Expenses given an explicit or group-confirmed clearing date within 7 days of being added ÷ expenses | Card shows clear-by date from the group's chosen norm; survey: "When did the group expect this to be settled?" | The calendar gate between added and paid (KF2, KF3, H3, H5) | Unknown |
+| **LI-3** | **Clearing-point coverage ≤ 7 days** | G3 | Expenses given an explicit or group-confirmed clearing date within 7 days of being added ÷ expenses | Card shows clear-by date from the group's chosen norm; survey: "When did the group expect this to be settled?" | The calendar gate between added and paid (KF2, KF3, H3, H5) | **Survey proxy (n = 13):** clear agreed date/time 5/13 (38.5%); "later" 3/13 (23.1%); nothing said 5/13 (38.5%). Norm type not asked → ≤7-day share not computable; descriptive only |
 | **LI-4** | **Cleared by the group's own expected point** | G3 | Expenses cleared by the expected point ÷ expenses with an expected point | Survey (expected point vs actual clearing date) | Tests whether the norm, once clear, is met — and separates rhythm from slippage | Unknown |
-| **LI-5** | **Ask rate and ask comfort** | G4 | Expenses where someone had to ask for the money ÷ expenses; comfort raising the balance 1–5 | Survey: did anyone ask, who, how it felt; concept probe in interviews | The ask is the binding social cost (KF3, H10) | Unknown |
+| **LI-5** | **Ask rate and ask comfort** | G4 | Expenses where someone had to ask for the money ÷ expenses; comfort raising the balance 1–5 | Survey: did anyone ask, who, how it felt; concept probe in interviews | The ask is the binding social cost (KF3, H10) | **Unknown** — not asked in the survey; only 2 of 5 usable open-text comments mention follow-up burden / awkwardness of asking (anecdotal) |
 | **LI-6** | **Closure recording rate / gap** | G6 | % of paid expenses marked settled the same day; median days paid → marked settled; % "paid but still showing open" | Survey + 3-user test ("what would you do after paying?"); public proxy: buried pending splits [E: RE-01f856ea, RS004] | Paid ≠ recorded as settled; recording matters for the metric (KF1, KF6) | Unknown |
-| **LI-7** | **Self-reported 7-day full settlement (lagging, primary outcome)** | All | Expenses fully settled ≤ 7 days of being added ÷ expenses, self-reported for the most recent shared expense | Primary survey (anchor: most recent shared expense) | First honest baseline; not a population estimate | Unknown |
+| **LI-7** | **Self-reported 7-day full settlement (lagging, primary outcome)** | All | Expenses fully settled ≤ 7 days of being added ÷ expenses, self-reported for the most recent shared expense | Primary survey (anchor: most recent shared expense) | First honest baseline; not a population estimate | **Survey (n = 13):** 8/13 (61.5%) said everyone paid within 7 days; 5/13 (38.5%) 8+ days, >30 days, or not paid. Screener-pass range 7–8/12 (58.3–66.7%). **Proxy** (payment timing, not anchored at added); convenience sample; descriptive only |
 
 **[I]** LI-7 is the business metric itself, measured by survey at small scale; LI-1 to LI-6 are the levers ClearBy is supposed to move. Report them together; never present a rise in LI-1/LI-3 as proof that LI-7 rose.
 
@@ -129,11 +129,14 @@ Each is chosen because it is (a) a gate in Part 2, (b) measurable from what a us
 | Leading indicators L1–L6 moved in direction / did not move in the test (if observed) | "We moved the 7-day settlement rate" (needs cohort comparison) |
 | One live misread was found and fixed via prompt 1.1, 3/3 re-runs correct | "The model no longer makes split errors" |
 | Public data frames hypotheses (2,229 items, 73 sources) | "Most Indian users…" or any market rate from public posts |
+| In our convenience survey (n = 13), 8/13 respondents said everyone paid within 7 days; 5/13 had a clear agreed payment date; 8/13 did not pay or ask the same day | "61.5% of Indian users settle within 7 days" / any population rate, market share or causal claim from 13 self-selected responses; calling the survey baseline the business metric (it is a proxy) |
 
 ---
 
 ## 9. Open items to finish Part 7
 
-1. Fill the baseline and LI-7 from the primary survey once the survey is reviewed and responses are in.
+1. ~~Fill the baseline and LI-7 from the primary survey~~ — **done provisionally** from the n = 13 survey (8/13, 61.5%; proxy, descriptive only). **Still open:** LI-1, LI-2, LI-4, LI-6 (not asked in the survey → interviews / 3-user test); optional survey crosstabs if the anonymised raw response sheet is shared.
 2. Add the 3-user test results (Q-1 to Q-3, GR-1, GR-3, GR-7) once that test is run.
-3. Lock the pilot sample size after baseline is known.
+3. Lock the pilot sample size after baseline is known — **not yet**: n = 13 convenience is too small and too soft to power a pilot; needs a real baseline (survey/interviews plus, ideally, Splitwise's own data).
+
+*Note: unchanged rows LI-1, LI-2, LI-4, LI-6 remain "Unknown" because the survey did not ask about ambiguity, trust/checking, cleared-by-expected-point, or closure recording.*

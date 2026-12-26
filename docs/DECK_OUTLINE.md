@@ -1,6 +1,6 @@
 # 10-slide PDF deck `NL_Splitwise` — outline (draft 0)
 
-**Status:** outline only, 2026-12-26. No slide is built yet. Slides marked **[PENDING]** cannot be finalised until the primary research, the 3-user test and the engine public link are done. Nothing in this outline may be presented as a result before it exists.
+**Status:** outline only, 2026-12-26 (updated after the survey review). No slide is built yet. **Survey done (n = 13, convenience) — results in [`PRIMARY_RESEARCH_RESULTS.md`](PRIMARY_RESEARCH_RESULTS.md)**; the 5–6 interviews, the 3-user test and the engine public link are still pending. Slides marked **[PENDING]** cannot be finalised until those are done. Nothing in this outline may be presented as a result before it exists.
 **Brief rules for the deck:** ≤10 slides (title slide counts); every slide title states the key message; ≤40 MB; file named `NL_Splitwise` (e.g. `NL_Splitwise.pdf`); minimum font 14 pt for PPT/Google Slides; readable background; colour-blind-safe colours; supporting artefacts hyperlinked and publicly accessible; **the Fellow's name must NOT appear anywhere in the deck**; deadline **10 Jan 2027, 3:59 PM IST**.
 **Sources:** [`BUSINESS_METRIC_DECOMPOSITION.md`](BUSINESS_METRIC_DECOMPOSITION.md) → slide 2; [`PART_1_ENGINE_SLIDE.md`](PART_1_ENGINE_SLIDE.md) → slide 3; [`PRIMARY_RESEARCH_PLAN.md`](PRIMARY_RESEARCH_PLAN.md) → slide 4; [`PROBLEM_DEFINITION.md`](PROBLEM_DEFINITION.md) → slides 5–7; [`mvp/README.md`](../mvp/README.md) + [`MVP_LIVE_VERIFICATION.md`](MVP_LIVE_VERIFICATION.md) → slide 8; [`SUCCESS_METRICS.md`](SUCCESS_METRICS.md) → slide 9; [`RISKS_AND_MITIGATIONS.md`](RISKS_AND_MITIGATIONS.md) → slide 10.
 
@@ -37,10 +37,10 @@
 - **On the slide:**
   - Metric definition: `% of shared expenses fully settled within 7 days of being added`; settled = every participant's share paid, in-app or recorded outside; pass/fail per expense; clock starts at **added**; offsets count only if recorded; write-offs tracked separately.
   - Six-gate tree: **G1 Logged clearly → G2 Seen & accepted → G3 Triggered ≤7 days → G4 Acted on → G5 Paid → G6 Recorded as closed**; tags: product can move **G1, G2, G6 strongly; G3, G4 partly; G5 not**.
-  - Key lines: "slowest participant decides the expense"; "monthly/salary cycles are functional, not unwillingness"; "no baseline from public data — first baseline from survey".
+  - Key lines: "slowest participant decides the expense"; "monthly/salary cycles are functional, not unwillingness"; "no baseline from public data — first baseline from our survey (n = 13, convenience): 8/13 (61.5%) self-reported everyone paid within 7 days; a proxy, not a population rate".
 - **Visual:** horizontal gate diagram; colour-blind-safe palette with text labels and shapes.
 - **Source:** Part 2 §§1–3, 5.
-- **Status:** ready (baseline value **[PENDING]** from survey).
+- **Status:** ready; provisional baseline from survey (n = 13, convenience, self-reported) — label as proxy in a footnote; interviews still pending.
 
 ## Slide 3 — Discovery Engine: how it works + findings
 
@@ -58,13 +58,14 @@
 
 - **Message title (draft):** "Primary research confirmed _[X]_ and challenged _[Y]_" — the actual message comes from the data.
 - **On the slide:** method (survey n = …, 5–6 interviews; dates; recruitment convenience; segment mix — fast/slow settlers, group types, roles); top 3 findings anchored to G1–G6 with 2–3 anonymised quotes (≤25 words, consented); what validated vs challenged the engine; baseline self-reported 7-day settlement (LI-7); limits (non-probability, self-report, small n).
-- **Placeholders:** **[PENDING — survey review]**, **[PENDING — interviews 5–6]**, **[PENDING — analysis]**.
-- **Source:** `PRIMARY_RESEARCH_PLAN.md`; results doc to be created.
+- **Survey (done, n = 13, convenience, self-reported — interim):** online survey, 10 questions, 13 responses, 12/13 pass screener; mix — Trip 5 / Flat rent or bill 4 / Food or outing 3 / Other 1; group size 3+ in 11/13; role: paid first 4, both 7, owed money 1 (n = 12). **Top findings:** self-reported 7-day full settlement 8/13 (61.5%); no clear agreed payment date 8/13 (61.5%) ("later" 3, nothing said 5); did not pay or ask the same day 8/13 (61.5%); 8/13 tracked in a payment app (Google Pay 6, PhonePe 2) vs 4/13 Splitwise. **Open text:** 2 of 5 usable comments on follow-up burden and awkwardness of asking a friend; 1 asks for reminders (brief bans them); 1 fund crunch; 1 forgetting. **Validated/challenged:** survey alone validates no root-cause claim; partially supports "clearing point unstated" (G3) and "knowing ≠ acting" (G4) descriptively; ambiguity, trust, settlement mode, closure recording, concept probe and late-payer view were **not asked**; **recruit late payers and cover these in interviews**. **Limits:** convenience, aggregates only (no crosstabs), 1 screener fail cannot be removed (screener-pass range 7–8/12 = 58.3–66.7%), self-report, proxy timing question (not anchored at added).
+- **Placeholders:** **[PENDING — interviews 5–6]**, **[PENDING — interview analysis]**; optional raw-response crosstabs (Q9 × Q7/Q2/Q5/Q8) **[PENDING — user share anonymised sheet]**.
+- **Source:** [`PRIMARY_RESEARCH_RESULTS.md`](PRIMARY_RESEARCH_RESULTS.md); [`PRIMARY_RESEARCH_PLAN.md`](PRIMARY_RESEARCH_PLAN.md).
 
 ## Slide 5 — Chosen target segment
 
 - **Message title:** "We target the recurring payer in friends-meal and flatmate groups — and the card must also work for the people who pay late"
-- **On the slide:** primary role; primary groups (friends/meals/outings, flatmates/hostel); secondary (trips); must-also-work-for: late payer/quiet member; excluded: couples, chronic free-riders; context: India, urban/Hinglish, evidence skewed → recruit beyond; age/income: unknown (not invented); why this segment (H7, KF3, KF4, §4.8) + the validation status from primary research **[PENDING]**.
+- **On the slide:** primary role; primary groups (friends/meals/outings, flatmates/hostel); secondary (trips); must-also-work-for: late payer/quiet member; excluded: couples, chronic free-riders; context: India, urban/Hinglish, evidence skewed → recruit beyond; age/income: unknown (not invented); why this segment (H7, KF3, KF4, §4.8) + the validation status from primary research: **survey (n = 13) partial** — payer/tracker role dominant (paid first or both 11/12), group types trip/flat/food/other, both fast (8/13) and slow (5/13) settlers present; **late-payer view barely covered** (1/12) → interviews **[PENDING]**.
 - **Source:** Part 4 §2; revise after slide 4 data.
 
 ## Slide 6 — Root cause and problem definition
@@ -94,7 +95,7 @@
 
 - **Message title:** "Success is the 7-day settlement rate; five leading indicators and guardrails protect the group while we watch it"
 - **On the slide:**
-  - Business metric (definition + direction; baseline **[PENDING survey]**).
+  - Business metric (definition + direction; provisional baseline from survey n = 13: **8/13, 61.5%** self-reported within 7 days — proxy, convenience sample, descriptive only; label it as such).
   - Leading indicators: LI-1 record clarity · LI-2 first-time acceptance/trust · LI-3 clearing-point coverage ≤7 days · LI-4 cleared by expected point · LI-5 ask rate & comfort · LI-6 closure recording (LI-7 baseline via survey).
   - Guardrails: no added pressure (comfort pre/post) · no reminders/money/incentives by design · no over-trust in a draft · no privacy exposure · no silent wrong balances · no metric gaming/misreading (write-offs, exclusions, monthly norms) · no new disagreements.
   - Structured-output correctness: Q-1 balance correctness vs answer key · Q-2 extraction accuracy · Q-3 ambiguity precision/recall · Q-4 verbatim grounding · Q-5 arithmetic integrity · Q-6 refusal (no balances on unverified) · Q-7 reliability/cost · Q-8 PII guard.
@@ -105,9 +106,9 @@
 
 - **Message title:** "The biggest risks are a plausible-but-wrong split, over-trust, and over-claiming from a 3-user test — here is what we do about each"
 - **On the slide:**
-  - Top risks + mitigations: R1 LLM misread (observed; prompt 1.1; residual: semantic splits pass arithmetic checks) · R2 over-trust (draft vs confirmed; questions; planted-ambiguity test) · R3 perceived pressure (neutral copy; group's own norm; no channels) · R4 privacy (PII screen first; stateless) · R5 evidence overreach (labels; disclosures) · R6 root cause could be wrong (validation checklist) · R7 provider/ops (502 once; retry; health).
-  - Limitations: public evidence complaint-skewed (49.4% 1★ Splitwise reviews); golden set single labeler, AI-drafted+author-confirmed, n = 22, 15/22 `unclear`; live LLM varies, 1 misread before prompt 1.1; 3-user convenience test (no causal lift, no settlement-rate claim); monthly-norm groups are not failures; no revenue/retention data; engine link **[PENDING]**.
-  - **Artefact links (public, clickable):** AI Evidence Log <https://pranjalijvpatil154-source.github.io/splitwise-ai-discovery-engine/> · ClearBy <https://clearby-mvp.onrender.com/> · repo <https://github.com/pranjalijvpatil154-source/splitwise-ai-discovery-engine> · Discovery Engine link **[PENDING]** · survey link / evidence doc **[PENDING]**
+  - Top risks + mitigations: R1 LLM misread (observed; prompt 1.1; residual: semantic splits pass arithmetic checks) · R2 over-trust (draft vs confirmed; questions; planted-ambiguity test) · R3 perceived pressure (neutral copy; group's own norm; no channels) · R4 privacy (PII screen first; stateless) · R8 evidence overreach (labels; disclosures; survey n = 13 not generalised) · R10 root cause could be wrong (survey partial; interviews as falsification test) · R6 provider/ops (502 once; retry; health).
+  - Limitations: public evidence complaint-skewed (49.4% 1★ Splitwise reviews); golden set single labeler, AI-drafted+author-confirmed, n = 22, 15/22 `unclear`; live LLM varies, 1 misread before prompt 1.1; 3-user convenience test (no causal lift, no settlement-rate claim); survey n = 13 convenience, self-report, aggregates only, timing proxy (not anchored at added); monthly-norm groups are not failures; no revenue/retention data; engine link **[PENDING]**.
+  - **Artefact links (public, clickable):** AI Evidence Log <https://pranjalijvpatil154-source.github.io/splitwise-ai-discovery-engine/> · ClearBy <https://clearby-mvp.onrender.com/> · repo <https://github.com/pranjalijvpatil154-source/splitwise-ai-discovery-engine> · Discovery Engine link **[PENDING]** · survey evidence in repo [`docs/PRIMARY_RESEARCH_RESULTS.md`](https://github.com/pranjalijvpatil154-source/splitwise-ai-discovery-engine/blob/main/docs/PRIMARY_RESEARCH_RESULTS.md) (public); raw survey form link **[PENDING — user]**
 - **Source:** `RISKS_AND_MITIGATIONS.md`; `SUCCESS_METRICS.md` §8 claims checklist.
 
 ---

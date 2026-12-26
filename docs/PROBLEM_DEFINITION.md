@@ -1,6 +1,6 @@
 # Part 4 — Problem Definition (draft 1)
 
-**Status:** draft 1, 2026-12-26 — built from the discovery engine (public evidence) + the Part 2 metric decomposition. **Primary research (survey review, 5–6 interviews) has NOT been run yet.** Every "root cause / why it stays open" sentence below is therefore a *labelled hypothesis* until §7 is filled in. Do not present this as validated in the deck.
+**Status:** draft 2, 2026-12-26 — built from the discovery engine (public evidence) + the Part 2 metric decomposition. **Primary research is partial: the survey (13 responses) has been reviewed — see [`PRIMARY_RESEARCH_RESULTS.md`](PRIMARY_RESEARCH_RESULTS.md); the 5–6 interviews have NOT been run.** Every "root cause / why it stays open" sentence below remains a *labelled hypothesis*; §7 shows what the survey partially supports and what is still untested. Do not present this as validated in the deck.
 **Built from:** [`BUSINESS_METRIC_DECOMPOSITION.md`](BUSINESS_METRIC_DECOMPOSITION.md) (Part 2), [`RESEARCH_FINDINGS_INITIAL.md`](RESEARCH_FINDINGS_INITIAL.md) (KF1–KF8, §4.9, H1–H12), [`SAMPLE_REPORT.md`](SAMPLE_REPORT.md) §7.
 **Labels:** **[E]** direct evidence (`RE-…`/`RS…`), **[I]** AI interpretation, **[H]** unvalidated hypothesis.
 
@@ -84,18 +84,21 @@ Breaking it into the three failures the evidence supports:
 
 ---
 
-## 7. Validation status — primary research (to be filled)
+## 7. Validation status — primary research (interim: survey in; interviews pending)
 
-**Nothing in this section is validated yet.** The survey has been reported as existing by the user (not yet reviewed); the 5–6 interviews are not started. This table is the checklist the evidence must fill.
+**Survey only so far (n = 13, convenience, self-report, aggregates only).** The survey has **not validated** any root-cause claim on its own; it gives partial descriptive support for G3 and anecdotal support for G4, and cannot test ambiguity, trust, the concept or the late-payer view. The 5–6 interviews are **not started** and are the next evidence. Full survey tabulation and review: [`PRIMARY_RESEARCH_RESULTS.md`](PRIMARY_RESEARCH_RESULTS.md).
 
-| Root-cause claim | What would **validate** it | What would **challenge** it | Status |
-|---|---|---|---|
-| Ambiguity in the record is common and matters (G1–G2, H11) | Respondents describe unclear participants/split/personal items in their most recent shared expense; had to ask what an item was | Most say the share is never ambiguous; rules are clear; only repayment speed matters | ⬜ pending |
-| Clearing points are often unstated or beyond 7 days (G3, H3) | Expected clearing point varies (month-end / salary day / end of trip / whenever); many did not clear by it | Fixed 7-day expectation dominates regardless of norm | ⬜ pending |
-| The ask is the binding social cost (G4, H10) | The ask is avoided, resented or felt awkward; respondents prefer not to chase; a neutral record feels safer | Respondents find asking fine; they want demand-like messaging or public visibility | ⬜ pending |
-| Delay is often timing/liquidity, not unwillingness (KF2, H4) | Slow settlers cite salary/cash-flow timing; they pay when it arrives | Most delays have no timing reason; attributed to forgetting/unwillingness | ⬜ pending |
-| A neutral, auditable, time-bound record increases clarity (H9, H12) | Pre/post clarity rating rises with the card; users accept the share first time | Users only want the net number; breakdown adds noise; card adds no clarity | ⬜ pending |
-| Late payers would not find the card intrusive (H7) | Late payers rate it neutral/useful | Late payers find it useless or intrusive | ⬜ pending |
+| Root-cause claim | What would **validate** it | What would **challenge** it | Survey (n = 13) | Status incl. interviews |
+|---|---|---|---|---|
+| Ambiguity in the record is common and matters (G1–G2, H11) | Respondents describe unclear participants/split/personal items in their most recent shared expense; had to ask what an item was | Most say the share is never ambiguous; rules are clear; only repayment speed matters | **Not tested** — no question asked | ⬜ pending interviews |
+| Clearing points are often unstated or beyond 7 days (G3, H3) | Expected clearing point varies (month-end / salary day / end of trip / whenever); many did not clear by it | Fixed 7-day expectation dominates regardless of norm | **Partially supported (descriptive):** 8/13 (61.5%) had no clear agreed date/time ("later" 3, nothing said 5); only 5/13 (38.5%) agreed a clear date/time. Link to lateness **not tested** (aggregates only; norm type not asked) | 🟨 partial — interviews needed |
+| The ask is the binding social cost (G4, H10) | The ask is avoided, resented or felt awkward; respondents prefer not to chase; a neutral record feels safer | Respondents find asking fine; they want demand-like messaging or public visibility | **Anecdotal only:** 2 of 5 usable open-text comments — "I had to follow up with a few people and wait for them to transfer the money"; "all are friends and it embrassing to ask your friend about money" [sic]; 1 asks for reminders. No direct question on asking, comfort or avoidance | 🟨 weak / suggestive — interviews needed |
+| Delay is often timing/liquidity, not unwillingness (KF2, H4) | Slow settlers cite salary/cash-flow timing; they pay when it arrives | Most delays have no timing reason; attributed to forgetting/unwillingness | **Not tested:** one comment "Slower sometimes due to temporary fund crunch with friends"; another "otherwise I tend to forget quickly"; no reason question for slow settlers | ⬜ pending interviews |
+| A neutral, auditable, time-bound record increases clarity (H9, H12) | Pre/post clarity rating rises with the card; users accept the share first time | Users only want the net number; breakdown adds noise; card adds no clarity | **Not tested** — no concept probe | ⬜ pending interviews + 3-user test |
+| Late payers would not find the card intrusive (H7) | Late payers rate it neutral/useful | Late payers find it useless or intrusive | **Not tested:** only 1/12 respondents was purely "owed money" (7/12 "both", 4/12 "paid first") | ⬜ pending interviews (recruit ≥2 slow settlers incl. ≥1 late payer) |
+| *(new)* Knowing what is owed ≠ acting on it (G4) | People who know the balance still delay acting (plan later, wait, forget, wait to adjust) | Almost everyone pays or asks the same day once they know | **Supported (descriptive):** 8/13 (61.5%) did not pay or ask the same day when they knew what was owed | 🟨 partial — interviews to explain why |
+
+**Survey facts that bear on the draft but do not validate the root cause (all descriptive, n = 13):** self-reported 7-day full settlement **8/13 (61.5%)** (proxy: time for everyone to pay; added-date not asked); 8/13 tracked in a payment app (Google Pay 6, PhonePe 2) vs 4/13 Splitwise; 11/12 had paid first (4) or "both" (7); group types Trip 5, Flat rent/bill 4, Food/outing 3, Other 1. **The survey did not challenge any claim; it left most of them untested.**
 
 **Where primary research speaks, it overrides this draft.** Record contradictions in the deck rather than smoothing them over.
 
@@ -128,7 +131,7 @@ Breaking it into the three failures the evidence supports:
 | **Business metric** | `% of shared expenses fully settled within 7 days of being added`; all-or-nothing per expense; clock starts at added | Defined six gates; weakest-link insight; no public baseline possible |
 | **Product outcomes** | Product can move G1, G2, G6 and half of G3/G4; G5 (rails/liquidity) is out of reach; deliberate monthly cycles must not be read as failure | Shortlisted in-scope opportunity cluster: clear + fair + time-bound + auditable + recorded closure |
 | **AI discovery** | KF1–KF8: recording ≠ settling; delay ≠ unwillingness; the ask is the binding social cost; meals are the awkward core; trips settle at the endpoint; trust needs audit trail; public data is complaint-skewed | Root-cause hypothesis (§5); opportunity shortlist (Part 2 §6); hypotheses H1–H12 for primary research |
-| **Primary research** | *(to fill)* | *(to fill — which claims validated, which challenged)* |
+| **Primary research** | **Survey (interim, n = 13 convenience):** self-reported 7-day settlement 8/13 (61.5%); no clear agreed payment date 8/13 (61.5%); did not pay/ask same day 8/13 (61.5%); 2 open-text comments on follow-up burden and awkwardness of asking; ambiguity, trust, concept and late-payer view not asked. **Interviews not run.** | §7 updated to "partial / not tested" per claim; no claim called validated; interview plan prioritised to fill ambiguity, trust, the ask, late payers, norm type and the concept probe |
 | **Problem definition** | This document, draft 1 | Final wording after §7 is filled |
 
 ---
@@ -145,4 +148,4 @@ Breaking it into the three failures the evidence supports:
 
 ## 12. Evidence cited
 
-KF1–KF8, §4.8–4.9, H1–H12 in [`RESEARCH_FINDINGS_INITIAL.md`](RESEARCH_FINDINGS_INITIAL.md); Part 2 in [`BUSINESS_METRIC_DECOMPOSITION.md`](BUSINESS_METRIC_DECOMPOSITION.md); the evidence IDs quoted above resolve in `data/research_corpus.json` (index in Appendix A of the findings doc). **Open placeholder:** §7 validation table and the "Primary research" row of §10.
+KF1–KF8, §4.8–4.9, H1–H12 in [`RESEARCH_FINDINGS_INITIAL.md`](RESEARCH_FINDINGS_INITIAL.md); Part 2 in [`BUSINESS_METRIC_DECOMPOSITION.md`](BUSINESS_METRIC_DECOMPOSITION.md); the evidence IDs quoted above resolve in `data/research_corpus.json` (index in Appendix A of the findings doc). Survey results in [`PRIMARY_RESEARCH_RESULTS.md`](PRIMARY_RESEARCH_RESULTS.md) (interim, n = 13). **Open placeholder:** the interviews (5–6) — they decide the final validated / challenged wording of §7 and §10.

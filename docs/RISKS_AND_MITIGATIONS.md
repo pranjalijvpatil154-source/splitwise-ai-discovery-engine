@@ -8,20 +8,24 @@
 
 ## 1. Top risks at a glance
 
+*The numbering here matches the detailed sections below (R1–R14).*
+
 | # | Risk | L | I | Status |
 |---|---|---|---|---|
 | R1 | LLM misreads a messy line → **plausible but wrong split**, not caught by arithmetic checks (observed once live) | H | H | ◐ prompt `clearby-1.1` fixed the observed case (3/3 re-runs correct); residual risk open |
 | R2 | **Over-trust / automation bias** — a neat card makes a draft or wrong number look final | M | H | ◐ draft/confirmed status, open questions, assumptions, quotes; test with a planted ambiguity planned |
 | R3 | **Perceived pressure or relationship harm** — showing "who owes what and by when" feels like a demand, especially to late payers or couples | M | H | ◐ neutral wording, user-chosen norm, no contact channels, no messages; comfort guardrail in 3-user test |
 | R4 | **Privacy leak** of UPI IDs, phone numbers or names pasted into a note | M | H | ◐ pattern PII screen (422, not echoed, not sent), stateless, no logging; names/initials guidance; open: provider retention |
-| R5 | **Evidence overreach** — treating complaint-skewed public posts, single-labeler labels or a 3-user test as proof | M | H | ◐ labels E/I/H, disclosures in Evidence Log, claims checklist; primary research pending |
-| R6 | **Root cause is wrong** — ambiguity is not what keeps expenses open; monthly norm or liquidity explains more | M | H | ⬜ validation checklist in Part 4 §7; survey + interviews must be able to falsify it |
-| R7 | **Provider/operational failure** — transient 502, free-tier quota, sleep, model deprecation | M | M | ◐ one 502 in 16 rapid calls, retry worked; health endpoint; configurable provider/model; error card without balances |
-| R8 | **Constraint drift / scope creep** — adding reminders, payment links or incentives users ask for | L | H | ✅ not built; no channels, no payment fields, no incentives; out-of-scope register |
-| R9 | **Wrong or no baseline / gaming the metric** — 7-day metric penalises monthly norms; exclusions can shrink the denominator | M | M | ⬜ metric spec with exclusion/write-off tracking, cohort + diagnostic windows (Part 2 §1) |
-| R10 | **Low workflow fit** — users will not paste notes; in real Splitwise the record is already structured | M | M | ⬜ 3-user test on real notes; copyable summary; limitation stated openly |
-| R11 | **Prompt injection / hostile note** | L | M | ✅ nonce-tagged data blocks, "data not instructions", schema validation, verbatim grounding, no tools, strict CSP |
-| R12 | **Submission / delivery risk** — links not public, PDF constraints, deadline, over-claiming | M | H | ⬜ QA checklist before 10 Jan 2027, 3:59 PM IST; claim-by-claim verification |
+| R5 | **Prompt injection / hostile note** | L | M | ✅ nonce-tagged data blocks, "data not instructions", schema validation, verbatim grounding, no tools, strict CSP |
+| R6 | **Provider/operational failure** — transient 502, free-tier quota, sleep, model deprecation | M | M | ◐ one 502 in 16 rapid calls, retry worked; health endpoint; configurable provider/model; error card without balances |
+| R7 | **Low workflow fit** — users will not paste notes; in real Splitwise the record is already structured | M | M | ⬜ 3-user test on real notes; copyable summary; limitation stated openly |
+| R8 | **Evidence overreach / complaint-skewed public evidence** — treating public posts, single-labeler labels or a 3-user test as proof | M | H | ◐ labels E/I/H, disclosures in Evidence Log, claims checklist; surveys/interviews still incomplete |
+| R9 | **Golden-set / golden-label honesty** — labels are single-labeler, AI-drafted, author-confirmed as drafted | M | M | ✅ disclosed everywhere; 22/22 benchmark labelled dev-set upper bound; corrected cards public; do not call "independent human labels" |
+| R10 | **Root cause is wrong** — ambiguity is not what keeps expenses open; monthly norm or liquidity explains more | M | H | 🟨 survey (n = 13) gives partial support only (G3, G4 descriptive; ambiguity/trust not tested); interviews must be able to falsify it (Part 4 §7) |
+| R11 | **Wrong or no baseline / gaming the metric** — 7-day metric penalises monthly norms; exclusions can shrink the denominator | M | M | ⬜ metric spec with exclusion/write-off tracking, cohort + diagnostic windows (Part 2 §1); survey baseline 8/13 is a labelled proxy |
+| R12 | **Business-case over-claim** — no revenue/retention/share uplift measured | M | M | ⬜ business case framed as metric logic + hypothesis (H12); claims checklist in `SUCCESS_METRICS.md` §8 |
+| R13 | **Submission / delivery risk** — links not public, PDF constraints, deadline, over-claiming | M | H | ⬜ QA checklist before 10 Jan 2027, 3:59 PM IST; claim-by-claim verification; engine link still pending |
+| R14 | **Schedule dependency on real people** — interviews and 3-user test need real participants | M | H | 🟨 survey done (13 responses); interview guide + record sheet ready; 3-user test script not yet drafted |
 
 ---
 
@@ -81,7 +85,7 @@
 
 ### R10 — Root cause is wrong / primary research contradicts the engine
 - **Why:** the root cause (ambiguity + unstated clearing point + costly ask) is a hypothesis built on complaint-skewed public data. Deliberate monthly rhythms and salary-timed payment are functional, not failures (KF2).
-- **Mitigations:** ⬜ Part 4 §7 validation-and-challenge checklist is mandatory; survey questions mapped to Part 2 measures; 5–6 interviews recruited across fast **and** slow settlers and more than one group type, including at least one late payer (H7); report contradictions explicitly; if challenged, revise the problem definition/opportunity rather than force-fit the MVP.
+- **Mitigations:** 🟨 survey reviewed (n = 13, convenience): partial descriptive support for G3 (8/13 no clear agreed date) and "knowing ≠ acting" (8/13 did not pay/ask same day); 2 anecdotal comments on the ask; ambiguity, trust, concept and late-payer view **not asked**; **interviews (5–6)** recruited across fast **and** slow settlers (≥2 slow incl. ≥1 late payer) and more than one group type (flatmates + friends/meals; ≥1 non-metro) must test the untested claims (Part 4 §7); report contradictions explicitly; if challenged, revise the problem definition/opportunity rather than force-fit the MVP.
 
 ---
 
@@ -100,8 +104,8 @@
 - **Mitigations:** ⬜ QA checklist + link checks in incognito; PDF text/font check; size check; rebuild Evidence Log from script; record all checks. Treat this as an open task item, not done.
 
 ### R14 — Schedule dependency on real people
-- **Why:** Part 3 (survey review + 5–6 interviews) and Part 6 (3-user test) depend on recruiting real respondents and cannot be done by the assistant alone; the 3-user test and interviews are not yet run.
-- **Mitigations:** ⬜ instruments prepared now (survey review checklist + interview guide in `PRIMARY_RESEARCH_PLAN.md`; test script + record sheet for Part 6); recruit early; minimum acceptable counts per brief (3 users, 5–6 interviews, or survey as permitted "and/or"); keep a buffer before the deadline; report actual n honestly.
+- **Why:** Part 3 (5–6 interviews) and Part 6 (3-user test) depend on recruiting real respondents and cannot be done by the assistant alone. **Survey is done** (13 responses); the 3-user test and interviews are not yet run.
+- **Mitigations:** 🟨 survey done and reviewed; instruments ready (survey review checklist done; interview guide + record sheet in `PRIMARY_RESEARCH_PLAN.md`; 3-user test script + record sheet for Part 6 **to be drafted**); recruit early; minimum acceptable counts per brief (3 users, 5–6 interviews; survey already covers the "and/or"); keep a buffer before the deadline; report actual n honestly.
 
 ---
 

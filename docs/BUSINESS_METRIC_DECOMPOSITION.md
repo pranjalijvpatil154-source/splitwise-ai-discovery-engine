@@ -1,8 +1,8 @@
 # Part 2 — Business Metric Decomposition
 
-**Status:** draft 1, 2026-12-26. This is working analysis for the Splitwise PM case — the `Part 2: Break Down the Business Metric` answer, and the backbone of deck slides 1–2 and Part 7 (success metrics).
-**Primary input:** [`RESEARCH_FINDINGS_INITIAL.md`](RESEARCH_FINDINGS_INITIAL.md) (KF1–KF8, H1–H12), [`SAMPLE_REPORT.md`](SAMPLE_REPORT.md) §7 (opportunity hypotheses OPP-…), [`RESEARCH_DATA.md`](RESEARCH_DATA.md).
-**Not yet validated:** the survey and interviews have not been run. Everything about "what moves the metric" below is a hypothesis until primary research tests it.
+**Status:** draft 2, 2026-12-26. This is working analysis for the Splitwise PM case — the `Part 2: Break Down the Business Metric` answer, and the backbone of deck slides 1–2 and Part 7 (success metrics).
+**Primary input:** [`RESEARCH_FINDINGS_INITIAL.md`](RESEARCH_FINDINGS_INITIAL.md) (KF1–KF8, H1–H12), [`SAMPLE_REPORT.md`](SAMPLE_REPORT.md) §7 (opportunity hypotheses OPP-…), [`RESEARCH_DATA.md`](RESEARCH_DATA.md); survey (n = 13, convenience) in [`PRIMARY_RESEARCH_RESULTS.md`](PRIMARY_RESEARCH_RESULTS.md).
+**Validation status:** the survey has been reviewed (interim: self-reported 7-day full settlement **8/13, 61.5%** — a proxy, not the added-anchored metric; clear agreed payment date 5/13, 38.5%; 8/13 did not pay or ask the same day); the 5–6 interviews have **not** been run. Everything about "what moves the metric" below remains a hypothesis until primary research tests it.
 
 **Labels used throughout:** **[E]** direct evidence (verbatim quote + `RE-…`/`RS…` ID), **[I]** AI interpretation, **[H]** unvalidated hypothesis. Rules from the findings doc apply: no prevalence or rates from public data; delay is never read as unwillingness; delayed recording is not payment.
 
@@ -173,6 +173,6 @@ Rules: **[E]** = direct evidence (ID resolves in `data/research_corpus.json`, in
 **Other sources:** RESEARCH_FINDINGS_INITIAL.md KF1–KF8, §4.3–4.9, H1–H12; SAMPLE_REPORT.md §7 (opportunity hypotheses + index formula); RESEARCH_DATA.md §2 (corpus counts, keyword presence); GOLDEN_SET_EVALUATION.md (timing agreement 19/22; 15/22 gold timing labels unclear); docs/METHODOLOGY.md.
 
 **Known gaps in this draft:**
-- Survey not yet reviewed against §7. No primary baseline yet.
+- Survey reviewed (n = 13, convenience, self-reported) — see [`PRIMARY_RESEARCH_RESULTS.md`](PRIMARY_RESEARCH_RESULTS.md): provisional proxy baseline 8/13 (61.5%) paid within 7 days; 8/13 had no clear agreed payment date; 8/13 did not pay or ask the same day. The survey did **not** ask ambiguity, trust, settlement mode or closure recording; aggregates only (no crosstabs); interviews (5–6) not yet run, so no primary-research validation of "what moves the metric" yet.
 - Group-type, size and amount effects in §5 are hypotheses, not measurements.
 - The effect sizes of G1–G6 on 7-day settlement are unknown and cannot be estimated from public feedback.

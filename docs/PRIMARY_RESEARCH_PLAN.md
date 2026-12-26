@@ -1,6 +1,6 @@
 # Part 3 — Primary Research Plan, Survey Checklist & Interview Guide
 
-**Status:** plan, 2026-12-26. The user reports a survey exists — **not yet reviewed**. The 5–6 interviews are **not started**. Nothing in this document is a result.
+**Status:** plan, 2026-12-26. **Survey received and reviewed** — 10 questions, 13 responses; results and review in [`PRIMARY_RESEARCH_RESULTS.md`](PRIMARY_RESEARCH_RESULTS.md) (interim). The 5–6 interviews are **not started**. This document is the plan and checklist; the results live in the results file.
 **Target opportunity:** from [`PROBLEM_DEFINITION.md`](PROBLEM_DEFINITION.md) and [`BUSINESS_METRIC_DECOMPOSITION.md`](BUSINESS_METRIC_DECOMPOSITION.md) — recurring payer/tracker in friends-meal, flatmate and trip groups; the clarity-to-trigger gap at the moment a shared expense is recorded.
 **What this must do (brief, Part 3):** test whether the AI-discovered opportunity is real with people who actually shared an expense; cover both fast settlers and slow settlers, and more than one group type; understand the journey from "expense happened" to today; and show how primary research validated or challenged the engine.
 
@@ -77,15 +77,15 @@ Check the user's survey against each row. **Essential** rows must be present (or
 | **S8** | Context/demographics (keep minimal) | City type; age band; gender — optional | Metro / non-metro; age band; prefer not to say | Coverage check; no persona invention | Optional |
 | **S9** | Interview invite | Separate opt-in without mixing into anonymous survey data | A separate form/field collecting only an alias + contact, stored separately, with consent | Recruiting interviews | Optional |
 
-**Survey review outcome (fill once the user shares it):**
+**Survey review outcome (reviewed 2026-12-26 — full detail in [`PRIMARY_RESEARCH_RESULTS.md`](PRIMARY_RESEARCH_RESULTS.md) §5):**
 
 | Check | Result |
 |---|---|
-| Source / link / number of responses | ⬜ pending |
-| Which rows above it covers | ⬜ pending |
-| Rows to add or cover in interviews | ⬜ pending |
-| Any PII-collecting or leading questions | ⬜ pending |
-| Ready to field? | ⬜ pending |
+| Source / link / number of responses | User-supplied response summary (10 questions, **13 responses**); fielding dates/channel/platform **not supplied**; treated as convenience sample |
+| Which rows above it covers | **Covered:** S0a (Q1: 12/13 pass), S0b (Q2: Trip 5, Flat rent/bill 4, Food/outing 3, Other 1), S1b (Q5 role, Q3 size, Q4 amount band, Q6 tracking), S2b (Q9: ≤7 days 8/13 = 61.5%). **Partial:** S1a (what only — no when/added-date), S2a (Q7 agreement yes/later/nothing — no norm type), S4 (Q10 open text only, 5 usable comments), S7a (Q5 role, Q7 only). **Missing:** S2c, S3a, S3b, S5a, S5b, S6a, S6b, S7b, S7c, S8, S9 |
+| Rows to add or cover in interviews | S6a ambiguity, S6b trust/checking, S5a/S5b the ask (incl. late payers), S2a norm type + S2c cleared by expectation, S3a settlement mode, S3b closure recording, S1a logging lag (when added/recorded), S7c concept probe, S7b improvement wish; recruit ≥2 slow settlers incl. ≥1 late payer, flatmates + friends/meals, ≥1 non-metro |
+| Any PII-collecting or leading questions | **None found.** No names/UPI/phone/bank/screenshot questions; wording neutral; Q10 open. No PII in the data shared |
+| Ready to field? | Already fielded (13 responses) — safe to report as-is. Optional follow-up wave or raw anonymised response sheet would add crosstabs (Q9 × Q7/Q2/Q5/Q8/Q6) |
 
 ---
 
@@ -148,7 +148,7 @@ Check the user's survey against each row. **Essential** rows must be present (or
 | Item | Status |
 |---|---|
 | Consent script, privacy rules | ✅ drafted here |
-| Survey review checklist | ✅ drafted; ⬜ user's survey not yet received/reviewed |
+| Survey review checklist | ✅ drafted; ✅ survey reviewed 2026-12-26 (13 responses — see [`PRIMARY_RESEARCH_RESULTS.md`](PRIMARY_RESEARCH_RESULTS.md)) |
 | Interview guide 5–6 | ✅ drafted; ⬜ interviews not conducted |
 | Record sheet | ✅ drafted |
-| Baseline and validation results | ⬜ pending |
+| Baseline and validation results | 🟨 **survey tabulated** (interim): self-reported 7-day settlement 8/13 (61.5%); clear agreed date 5/13 (38.5%); ⬜ interviews pending |
