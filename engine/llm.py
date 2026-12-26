@@ -57,7 +57,7 @@ def get_llm_config(env: dict[str, str] | None = None) -> dict[str, Any]:
             "reason": "" if openai_key else "OPENAI_API_KEY is not set.",
         }
     if provider == "gemini":
-        model = (env.get("GEMINI_MODEL", "") or "gemini-2.0-flash").strip()
+        model = (env.get("GEMINI_MODEL", "") or "gemini-3.5-flash-lite").strip()
         return {
             "provider": "gemini",
             "label": "Google Gemini",

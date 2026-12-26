@@ -24,10 +24,10 @@ The submission-facing web app exposes **exactly the seven requested modes and no
 
 | Artefact | Where | Status |
 |---|---|---|
-| Discovery Engine (7 modes) | `py app.py` → `web/` + `engine/` | Built, 126 tests |
-| **ClearBy** — AI-native MVP prototype | `py mvp\app.py` → `mvp/` (docs: [`mvp/README.md`](mvp/README.md)) | Built, 131 tests; 3-user test not yet run |
-| AI Evidence Log (single static HTML page) | `site/index.html` = `site/evidence-log.html` | Built and browser-verified; not yet publicly hosted |
-| Public hosting of the Evidence Log and MVP | — | **Not done:** no hosting account or token is available in this environment (see [Known limitations](#known-limitations-short-list)) |
+| Discovery Engine (7 modes) | `py app.py` → `web/` + `engine/` | Built, 126 tests; public link not yet hosted |
+| **ClearBy** — AI-native MVP prototype | `py mvp\app.py` → `mvp/` (docs: [`mvp/README.md`](mvp/README.md)) | **Live:** <https://clearby-mvp.onrender.com/> (Render, `render.yaml`); 131 tests; live LLM key + 3-user test not yet done |
+| AI Evidence Log (single static HTML page) | `site/index.html` = `site/evidence-log.html` | **Live:** <https://pranjalijvpatil154-source.github.io/splitwise-ai-discovery-engine/> (GitHub Pages, `.github/workflows/pages.yml`); 22 item cards, 3 corrected cards, 98 source links |
+| Public repo | <https://github.com/pranjalijvpatil154-source/splitwise-ai-discovery-engine> | Public; raw collector caches excluded via `.gitignore` |
 | Primary research (survey + 5–6 interviews) | — | Not started |
 | 10-slide PDF deck `NL_Splitwise` | — | Not started |
 
@@ -98,7 +98,7 @@ The app runs fully without any provider. To enable validated LLM refinement for 
 | Provider | Variables |
 |---|---|
 | OpenAI-compatible | `OPENAI_API_KEY` (required), `OPENAI_MODEL` (default `gpt-4o-mini`), `OPENAI_BASE_URL` (default `https://api.openai.com/v1`) |
-| Google Gemini | `GEMINI_API_KEY` or `GOOGLE_API_KEY` (required), `GEMINI_MODEL` (default `gemini-2.0-flash`) |
+| Google Gemini | `GEMINI_API_KEY` or `GOOGLE_API_KEY` (required), `GEMINI_MODEL` (default `gemini-3.5-flash-lite`) |
 | Selection | `LLM_PROVIDER=openai\|gemini\|auto`; `LLM_ENABLED=0` disables the layer |
 
 The provider status shown in the UI/API never includes the key. **No live LLM calls were exercised in this environment** (no key was configured); the validation/fallback logic is covered by tests with a fake provider.
@@ -182,14 +182,14 @@ The full design, run and deployment notes are in **[`mvp/README.md`](mvp/README.
 - **Ambiguity is surfaced, not guessed:** missing participants give a provisional split plus an open question with 2–5 options (and a free-text field); a missing payer is shown but not counted; every provisional assumption, warning, left-out personal line and quote is visible on the card.
 - **Constraints honoured by construction:** no reminders/nudges/messages to anyone, no money movement, no UPI links or payment credentials, no incentives/gamification, no accounts, no database, no cookies or browser storage, no request-body logging. The note is sent to an LLM provider only when a live key is configured.
 - **Offline demo fallback:** with no LLM key the app runs a clearly-labelled **rule-based demo parser** ("Demo parser (offline, not an LLM)") so the flow can still be tried end to end; it is *not* the AI-native path and only reads one expense per line in fixed patterns.
-- **Live LLM configuration:** `MVP_OPENAI_API_KEY` (+ optional `MVP_OPENAI_MODEL`, `MVP_OPENAI_BASE_URL`) or `MVP_GEMINI_API_KEY` / `GEMINI_API_KEY` (+ optional `MVP_GEMINI_MODEL`), `MVP_PROVIDER=auto|openai|gemini|demo`, `MVP_LLM_TIMEOUT`. Keys are never logged, returned or embedded in errors (provider errors are scrubbed of any key echo).
-- **Status — read this before citing ClearBy:** the code and 131 tests are complete, but **no live LLM call has been made** (no key in the build environment; the live path is tested against a local fake provider), the **3-user target-segment test has not been run**, and the MVP is **not yet publicly hosted**. Those are tracked in the limitations list below; do not describe ClearBy as user-tested or publicly deployed until they are done.
+- **Live LLM configuration:** `MVP_OPENAI_API_KEY` (+ optional `MVP_OPENAI_MODEL`, `MVP_OPENAI_BASE_URL`) or `MVP_GEMINI_API_KEY` / `GEMINI_API_KEY` (+ optional `MVP_GEMINI_MODEL`, default `gemini-3.5-flash-lite` — the earlier default `gemini-2.0-flash` is shut down), `MVP_PROVIDER=auto|openai|gemini|demo`, `MVP_LLM_TIMEOUT`. Output tokens are capped at 8,192. Keys are never logged, returned or embedded in errors (provider errors are scrubbed of any key echo).
+- **Status — read this before citing ClearBy:** the code and 131 tests are complete, and the MVP is **publicly deployed** at <https://clearby-mvp.onrender.com/> (verified live in demo mode: page, headers, all four samples, answer flow, PII rejection, prompt panel). A **live LLM key has not been connected yet** (the live path is tested against a local fake provider), and the **3-user target-segment test has not been run**. Do not describe ClearBy as using a live LLM or as user-tested until those are done.
 
 ---
 
 ## AI Evidence Log (submission artefact)
 
-[`site/index.html`](site/index.html) (identical to `site/evidence-log.html`) is a single self-contained static HTML page — no JavaScript, no external assets, colour-blind-safe with text badges — generated by `py -X utf8 scripts\build_evidence_log.py`. It contains the source/volume ledger, golden-set design and per-item results (with the AI-drafted-then-author-confirmed disclosure), the three corrected AI-output cards (G18/G19/G20), and links to public sources. **It is built and locally verified but not yet publicly hosted**; the file is the artefact to upload once a host is chosen.
+[`site/index.html`](site/index.html) (identical to `site/evidence-log.html`) is a single self-contained static HTML page — no JavaScript, no external assets, colour-blind-safe with text badges — generated by `py -X utf8 scripts\build_evidence_log.py`. It contains the source/volume ledger, golden-set design and per-item results (with the AI-drafted-then-author-confirmed disclosure), the three corrected AI-output cards (G18/G19/G20), and links to public sources. **It is publicly hosted at <https://pranjalijvpatil154-source.github.io/splitwise-ai-discovery-engine/>** via GitHub Pages (`.github/workflows/pages.yml`; every push touching `site/**` redeploys it). The live page was verified byte-identical to the local `site/index.html` (174,263 bytes).
 
 ---
 
@@ -359,7 +359,8 @@ Product is locked to **Splitwise** (2026-12-25). The golden set is the hold-out 
 - The 22/22 benchmark agreement is a development-set upper bound (single labeler, benchmark inspected during rule development). The pre-fix log and the full disclosure are in [`docs/QUALITY_EVALUATION.md`](docs/QUALITY_EVALUATION.md).
 - The Splitwise golden-set results (19/22 timing, 15/22 evidence type, 10/22 theme sets, 0 errors on 22 items) use **AI-drafted labels confirmed as drafted by the study author on 2026-12-25** (single labeler, no independent second annotator, no inter-annotator agreement); 13/22 are one random draw (all `unclear` timing) and 9/22 are targeted (not random). Small n — descriptive only, no population-accuracy claim. See [`docs/GOLDEN_SET_EVALUATION.md`](docs/GOLDEN_SET_EVALUATION.md).
 - The deterministic analyzer uses transparent cues and is not a general-purpose NLP model: themes are not negation-aware, some arbitrary non-obvious phrasings miscode, role is `unknown` for most items (51 of 66 evidence items), and `explicit_reason` is a verbatim clause rather than a validated cause.
-- Live LLM calls were not exercised (no key configured); the validation and fallback path is tested with a fake provider.
+- Live LLM calls were not exercised when the prototype was built (no key configured); the validation and fallback path is tested with a fake provider. Engine and ClearBy both default to `gemini-3.5-flash-lite` because `gemini-2.0-flash` is shut down.
+- The hosted ClearBy service (Render free plan) sleeps after ~15 minutes idle; the first visit then takes ~30–60 seconds.
 - Public-URL fetching depends on the target site's availability and the local TLS trust store; a certificate failure is reported to the user and creates nothing.
 - Spreadsheet uploads read the **first worksheet only**; legacy `.xls` and `.xlsb` files are not supported (save as `.xlsx` or `.csv`); each file is limited to 1 MB and 100 data rows (parser safety cap 1,000 non-blank rows / 60 columns); formulas are read as their cached values, so a workbook that was never opened in a spreadsheet app may show empty formula cells.
 - This is a local, unauthenticated research tool, not a production multi-user service.

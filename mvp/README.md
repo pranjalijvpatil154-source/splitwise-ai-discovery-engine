@@ -55,7 +55,7 @@ With a key configured, one prompted LLM reads the note into structured JSON; det
 | `MVP_OPENAI_MODEL` | `OPENAI_MODEL` | `gpt-4o-mini` | |
 | `MVP_GEMINI_API_KEY` | `GEMINI_API_KEY`, `GOOGLE_API_KEY` | — | Enables Google Gemini |
 | `MVP_GEMINI_BASE_URL` | — | `https://generativelanguage.googleapis.com/v1beta` | |
-| `MVP_GEMINI_MODEL` | `GEMINI_MODEL` | `gemini-2.0-flash` | |
+| `MVP_GEMINI_MODEL` | `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Earlier defaults such as `gemini-2.0-flash` have been shut down by Google (checked 2026-12-26) — set this only if you want a different live model |
 | `MVP_LLM_TIMEOUT` | — | `45` | Seconds, clamped to 5–120 |
 
 ```powershell
@@ -76,7 +76,8 @@ $env:MVP_PROVIDER = "demo"
 - The top-bar pill and `/api/health`, `/api/meta` show which reader is active (`Live LLM · <model>` or `Demo parser (offline, not an LLM)`).
 - **Privacy:** in demo mode the note never leaves the ClearBy process. With a live LLM the cleaned note, clearing norm, today's date and (on a follow-up) the user's answers and the previous draft are sent to that provider; the provider's data policy applies. The UI says so on the card and in "How it works".
 - API keys are never logged, returned in any response, embedded in the page or included in errors. If a provider echoes the key in an auth-error body, ClearBy scrubs it (and long prefixes/suffixes of it) before the message is shown.
-- **No live LLM call was made while building this prototype** (no key was available in the build environment). The live path is covered by 16 provider tests + 6 live-mode HTTP tests against a local fake OpenAI-compatible / Gemini server (`tests/test_mvp_providers.py`, `tests/test_mvp_http.py`), including a successful card, a repaired card, an unverifiable reply, auth/5xx/network failures and key secrecy. Treat live-LLM accuracy as untested until a real key is connected and the 3-user test is run.
+- **Live LLM status:** the live path is covered by 16 provider tests + 6 live-mode HTTP tests against a local fake OpenAI-compatible / Gemini server (`tests/test_mvp_providers.py`, `tests/test_mvp_http.py`), including a successful card, a repaired card, an unverifiable reply, auth/5xx/network failures and key secrecy. A real key had not been connected when this section was last updated — a live Gemini call is the next verification step, and live accuracy stays untested until that check and the 3-user test are run. Do not claim live-LLM accuracy from the fake-server tests.
+- **Default Gemini model:** `gemini-3.5-flash-lite` (stable; the previous default `gemini-2.0-flash` has been shut down by Google). It uses its default "minimal" thinking level; the 8,192-token output cap includes thinking tokens so the JSON reply is not cut off.
 
 ---
 
@@ -148,7 +149,7 @@ Every request is a stable system message plus **one user message** built from la
 | `<previous_draft_<nonce>>` | only on follow-up: the earlier extraction as compact JSON, for revision only |
 | `<json_schema>` | the full structured-output schema, sent with **every** request (not just described in prose) |
 
-The nonce is 8 random hex characters drawn per request (`secrets.token_hex(4)`) and re-drawn if it happens to appear in the note or previous draft, so text inside the note cannot close its block or impersonate the app. Temperature is 0, output tokens are capped at 2,600, and JSON mode is requested (`response_format: {"type":"json_object"}` for OpenAI-compatible; `responseMimeType: application/json` for Gemini). One JSON schema serves both providers.
+The nonce is 8 random hex characters drawn per request (`secrets.token_hex(4)`) and re-drawn if it happens to appear in the note or previous draft, so text inside the note cannot close its block or impersonate the app. Temperature is 0, output tokens are capped at 8,192 (a deliberately generous ceiling: a long note can list many expenses, and on Gemini 3.x the cap also covers the model's internal thinking tokens; typical cards are far smaller), and JSON mode is requested (`response_format: {"type":"json_object"}` for OpenAI-compatible; `responseMimeType: application/json` for Gemini). One JSON schema serves both providers.
 
 ### 3. Structured output and validation (`mvp/schema.py`)
 
@@ -260,7 +261,9 @@ All tests are stdlib `unittest` and need no network. PowerShell may print a `Nat
 
 ## Deploying
 
-ClearBy is a single stateless stdlib process; anything that can run `py mvp/app.py` works (a small VM, a container, Render/Railway/Fly/Render-style Python service, etc.).
+ClearBy is a single stateless stdlib process; anything that can run `py mvp/app.py` works (a small VM, a container, Render/Railway/Fly-style Python service, etc.).
+
+**Live deployment (deployed 2026-12-26):** <https://clearby-mvp.onrender.com/> — Render free web service `clearby-mvp` (Singapore, Python 3.12.2, branch `main`, health check `/api/health`), defined in [`../render.yaml`](../render.yaml). Every push to `main` redeploys it; changes to `render.yaml` are synced automatically by Render. The free plan sleeps after ~15 min idle, so the first visit takes ~30–60 s. Verified live: page + security headers, all four samples matching local balances, answer flow → confirmed card, PII rejection, prompt panel. The live LLM key is a Render Dashboard secret (`MVP_GEMINI_API_KEY`), never stored in the repo.
 
 - Start command: `py mvp/app.py --host 0.0.0.0` (or set `HOST=0.0.0.0`); most hosts inject `PORT`, which is read automatically.
 - Health check: `GET /api/health` → `200 {"ok": true, ...}`.
@@ -274,7 +277,7 @@ ClearBy is a single stateless stdlib process; anything that can run `py mvp/app.
 
 ## Prototype test plan (3+ target-segment users) — not yet run
 
-The brief asks for the deployed AI-native MVP to be tested with at least three people in the target segment. The plan, to be run once hosting and a live LLM key are in place:
+The brief asks for the deployed AI-native MVP to be tested with at least three people in the target segment. The plan, to be run once the live LLM key is connected (hosting is done — see [Deploying](#deploying)):
 
 - **Who:** 3–6 people who shared an expense in the last three months and are the recurring payer/tracker in at least one group (flatmates, friends, a trip). Mix fast and slow settlers and more than one group type.
 - **Task:** each participant brings a real messy note (or builds one from a recent expense using initials only). They paste it, pick their group's clearing norm, answer the open questions, and say whether the resulting clarity card matches what they would expect. No UPI IDs, phone numbers, bank details, screenshots, payment credentials or group members' names are collected.

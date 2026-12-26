@@ -40,7 +40,7 @@ class ConfigTests(unittest.TestCase):
         gemini_cfg = llm.get_llm_config({"GEMINI_API_KEY": SECRET_GEMINI})
         self.assertTrue(gemini_cfg["configured"])
         self.assertEqual(gemini_cfg["provider"], "gemini")
-        self.assertEqual(gemini_cfg["model"], "gemini-2.0-flash")
+        self.assertEqual(gemini_cfg["model"], "gemini-3.5-flash-lite")
 
         google_cfg = llm.get_llm_config({"GOOGLE_API_KEY": SECRET_GEMINI, "LLM_PROVIDER": "gemini", "GEMINI_MODEL": "gemini-x"})
         self.assertTrue(google_cfg["configured"])
@@ -255,7 +255,7 @@ class RefineAndFallbackTests(unittest.TestCase):
             merged, meta = llm.refine_with_llm(self.TEXT, self._det(), env=env)
         self.assertTrue(meta["used"])
         self.assertEqual(meta["provider"], "gemini")
-        self.assertEqual(meta["model"], "gemini-2.0-flash")
+        self.assertEqual(meta["model"], "gemini-3.5-flash-lite")
         self.assertNotIn(SECRET_GEMINI, json.dumps(meta))
         self.assertEqual(merged["timing_category"], "within_7")
         caller.assert_called_once()

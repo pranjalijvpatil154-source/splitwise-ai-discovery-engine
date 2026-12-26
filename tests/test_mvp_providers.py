@@ -170,7 +170,7 @@ class OpenAIAdapterTests(ProviderTestBase):
         body = req["body"]
         self.assertEqual(body["model"], "fake-model")
         self.assertEqual(body["temperature"], 0)
-        self.assertEqual(body["max_tokens"], 2600)
+        self.assertEqual(body["max_tokens"], 8192)
         self.assertEqual(body["response_format"], {"type": "json_object"})
         self.assertEqual([m["role"] for m in body["messages"]], ["system", "user"])
         self.assertEqual(body["messages"][0]["content"], prompts.SYSTEM_PROMPT)
@@ -355,7 +355,7 @@ class GeminiAdapterTests(ProviderTestBase):
         user = body["contents"][0]["parts"][0]["text"]
         self.assertIn(NOTE, user)
         self.assertIn("<json_schema>", user)
-        self.assertEqual(body["generationConfig"], {"temperature": 0, "maxOutputTokens": 2600, "responseMimeType": "application/json"})
+        self.assertEqual(body["generationConfig"], {"temperature": 0, "maxOutputTokens": 8192, "responseMimeType": "application/json"})
         self.assertNotIn("messages", body)
 
     def test_repair_maps_assistant_role_to_model(self):

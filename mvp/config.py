@@ -8,7 +8,7 @@ Environment variables (all optional):
   MVP_OPENAI_MODEL        falls back to OPENAI_MODEL (default gpt-4o-mini)
   MVP_GEMINI_API_KEY      falls back to GEMINI_API_KEY / GOOGLE_API_KEY
   MVP_GEMINI_BASE_URL     default https://generativelanguage.googleapis.com/v1beta
-  MVP_GEMINI_MODEL        falls back to GEMINI_MODEL (default gemini-2.0-flash)
+  MVP_GEMINI_MODEL        falls back to GEMINI_MODEL (default gemini-3.5-flash-lite)
   MVP_LLM_TIMEOUT         seconds (default 45)
 
 With no key configured the app runs the clearly-labelled offline **demo
@@ -39,7 +39,10 @@ MAX_ANSWERS = 8
 MAX_ANSWER_CHARS = 200
 MAX_PREVIOUS_CHARS = 24000
 MAX_BODY_BYTES = 64 * 1024
-MAX_LLM_OUTPUT_TOKENS = 2600
+# Output cap for one model reply. It is generous because (a) a long note can list
+# many expenses and (b) on Gemini 3.x models the cap also covers the model's
+# internal thinking tokens. Real cards are far smaller; the cap only stops a run.
+MAX_LLM_OUTPUT_TOKENS = 8192
 DEFAULT_TIMEOUT_SECONDS = 45.0
 DEFAULT_NORM = "this_week"
 
@@ -103,7 +106,7 @@ def get_provider_config(env: dict[str, str] | None = None) -> dict[str, Any]:
     openai_base = (_env(env, "MVP_OPENAI_BASE_URL", "OPENAI_BASE_URL") or "https://api.openai.com/v1").rstrip("/")
     openai_model = _env(env, "MVP_OPENAI_MODEL", "OPENAI_MODEL") or "gpt-4o-mini"
     gemini_base = (_env(env, "MVP_GEMINI_BASE_URL") or "https://generativelanguage.googleapis.com/v1beta").rstrip("/")
-    gemini_model = _env(env, "MVP_GEMINI_MODEL", "GEMINI_MODEL") or "gemini-2.0-flash"
+    gemini_model = _env(env, "MVP_GEMINI_MODEL", "GEMINI_MODEL") or "gemini-3.5-flash-lite"
     timeout = _timeout(env)
 
     def demo(reason: str) -> dict[str, Any]:

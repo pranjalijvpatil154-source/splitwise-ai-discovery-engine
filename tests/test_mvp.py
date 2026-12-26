@@ -1182,7 +1182,7 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual((cfg["provider"], cfg["model"], cfg["is_llm"]), ("openai", "gpt-4o-mini", True))
         self.assertEqual(cfg["api_key"], "sk-openai-secret")
         cfg = config.get_provider_config({"OPENAI_API_KEY": "sk-a", "MVP_GEMINI_API_KEY": "gm-b", "MVP_PROVIDER": "gemini"})
-        self.assertEqual((cfg["provider"], cfg["model"], cfg["api_key"]), ("gemini", "gemini-2.0-flash", "gm-b"))
+        self.assertEqual((cfg["provider"], cfg["model"], cfg["api_key"]), ("gemini", "gemini-3.5-flash-lite", "gm-b"))
         cfg = config.get_provider_config({"MVP_GEMINI_API_KEY": "gm-b", "MVP_GEMINI_MODEL": "gemini-x", "MVP_GEMINI_BASE_URL": "https://example.test/v1beta/"})
         self.assertEqual((cfg["provider"], cfg["model"], cfg["base_url"]), ("gemini", "gemini-x", "https://example.test/v1beta"))
         cfg = config.get_provider_config({"MVP_OPENAI_API_KEY": "k", "MVP_OPENAI_MODEL": "m", "MVP_OPENAI_BASE_URL": "http://x/v1/", "MVP_LLM_TIMEOUT": "999"})

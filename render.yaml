@@ -1,11 +1,13 @@
 # Render Blueprint for ClearBy — the AI-native MVP of the Splitwise shared-expense study.
 #
+# Live service: https://clearby-mvp.onrender.com/
 # One free Python web service. No database, no disk, no build step: the app uses
 # only the Python standard library and is stateless.
 #
-# Deploy: Render Dashboard -> "New +" -> "Blueprint" -> pick this repo -> Apply.
-# Optional live LLM: after the service is live, add MVP_OPENAI_API_KEY (or
-# MVP_GEMINI_API_KEY) under the service's Environment tab. Never commit a key.
+# Live LLM: the secret MVP_GEMINI_API_KEY is NOT stored here. Add it once in the
+# Render Dashboard -> clearby-mvp -> Environment (Render keeps variables that are
+# not listed below across Blueprint syncs; a Blueprint never contains secrets).
+# To switch provider or model, edit the values below and push.
 services:
   - type: web
     name: clearby-mvp
@@ -22,3 +24,5 @@ services:
         value: "3.12.2"
       - key: MVP_PROVIDER
         value: auto
+      - key: MVP_GEMINI_MODEL
+        value: "gemini-3.5-flash-lite"
