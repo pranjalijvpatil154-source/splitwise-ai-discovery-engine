@@ -1,0 +1,148 @@
+# Part 4 — Problem Definition (draft 1)
+
+**Status:** draft 1, 2026-12-26 — built from the discovery engine (public evidence) + the Part 2 metric decomposition. **Primary research (survey review, 5–6 interviews) has NOT been run yet.** Every "root cause / why it stays open" sentence below is therefore a *labelled hypothesis* until §7 is filled in. Do not present this as validated in the deck.
+**Built from:** [`BUSINESS_METRIC_DECOMPOSITION.md`](BUSINESS_METRIC_DECOMPOSITION.md) (Part 2), [`RESEARCH_FINDINGS_INITIAL.md`](RESEARCH_FINDINGS_INITIAL.md) (KF1–KF8, §4.9, H1–H12), [`SAMPLE_REPORT.md`](SAMPLE_REPORT.md) §7.
+**Labels:** **[E]** direct evidence (`RE-…`/`RS…`), **[I]** AI interpretation, **[H]** unvalidated hypothesis.
+
+---
+
+## 1. The problem in one paragraph (draft)
+
+> Splitwise users in India can see who owes what and can pay easily — yet many shared expenses stay open past seven days. The discovery engine points to a post-recording gap **[I]**: the record is often ambiguous (who is included, what is shared, which rule applies), the group's clearing point is unstated or falls beyond seven days, and the only thing left to close an open balance is a personally costly ask that payers avoid. We target the recurring payer/tracker in friends-meal, flatmate and trip groups, at the moment an expense is recorded, and turn a messy note into a clear, fair, auditable obligation with an explicit clearing date and flagged open questions — without reminders, rewards or payments.
+
+---
+
+## 2. Target user segment (draft — to validate in primary research)
+
+| Element | Draft choice | Evidence / hypothesis | Status |
+|---|---|---|---|
+| **Primary role** | The **recurring payer / tracker** in a group — the person who fronts money and/or logs it (Splitwise's active user) | H7: recurring payers are the most willing adopters; evidence on chasing and logging is largely written from this role [E: RE-429c2385, RS070; RE-71f9d7eb, RS041]; H1: they log to make the claim impersonal and fair | **[H]** — validate in survey/interviews |
+| **Groups (primary)** | **Friends / meals / outings** and **flatmates / hostel** — recurring, ongoing groups | KF4: small, frequent, face-to-face expenses are the awkward core; flatmates carry the richest recurring-living evidence (§4.8) | **[E/I]** |
+| **Groups (secondary)** | **Trips** — defined end-point, larger balances, logging backlog | KF4: trips settle better when logged on time; backlog at trip end [E: RE-73c140e3, RS055] | **[E/I]** |
+| **Excluded / not target** | **Couples** (debt framing rejected, KF5); **chronic free-riders** (constraints forbid the levers that would move them, H12); **groups whose deliberate norm is month-end clearing** are in scope as users but must not be judged as failing | KF5 [E: RE-a38796d2, RS062; RE-be903164, RS053]; KF2 | **[E/H]** |
+| **Must also work for** | The **late payer / quiet member** — if late payers find it useless or intrusive the product fails the group | H7 | **[H]** — recruit ≥1 late payer in interviews and MVP test |
+| **Geography / context** | India, urban, English/Hinglish; public corpus is tech-skewed and urban, so non-metro and non-Reddit voices must be recruited deliberately | §9 findings; KF8 | **[E/I]** |
+| **Age / income** | **Unknown** — public evidence gives no reliable basis; do not invent a persona age/income in the deck | KF8 | Unknown |
+
+---
+
+## 3. Scenario in the group-expense journey
+
+**The moment we are solving for:** the expense has just been added (or is about to be added from a messy record), and the group is deciding *who owes what, for what, and by when* — the stretch between **"added"** and the group's **clearing point**.
+
+Why there **[I]**:
+- The app's job so far stops at keeping count — "the app has done its job of keeping count" (brief). What happens between added and settled is where the 7-day metric is decided **[E/I: KF1]**.
+- The record is often created late and in an ambiguous form: trip logs added two days after return [E: RE-73c140e3, RS055], "too lazy to actually calculate and add" [E: RE-7511f73f, RS050], personal items and subgroups in trips [E: RE-88ef63d9, RS011; RE-436321c6, RS069], "settle up" not understood [E: RE-a6814c1c, RS006].
+- People check and doubt the numbers [E: RE-87b8207a, RS072; RE-37df56b6, RS006]; unclear rules and unstated norms push the close past a week [H; H3, H11].
+
+---
+
+## 4. Product outcome we intend to influence (from Part 2)
+
+Move the gates the product can actually touch:
+
+| Gate | Product outcome | From Part 2 |
+|---|---|---|
+| G1 Logged clearly | **Clear first draft** — who paid, for whom, split rule, personal items excluded, ambiguity flagged | High influence |
+| G2 Seen & accepted | **Trusted share** — plain restatement, auditable trail, no shame language | High influence |
+| G3 Triggered | **Visible clearing expectation** — group states its clearing point; if none, can pick one inside 7 days | Partial influence |
+| G4 Acted on (clarity half) | **Lower social cost of the ask** — neutral record, explicit shared rule; never a reminder or message | Partial influence |
+| G6 Recorded as closed | **Recorded closure** — settlement status visible and persistent | Medium/high influence |
+
+**Business metric:** `% of shared expenses fully settled within 7 days of being added` (definition and edge cases in Part 2 §1).
+
+---
+
+## 5. Root cause (hypothesis — must be validated or challenged in Part 3)
+
+**Root cause (draft):** *Even when everyone can see the balance and paying is easy, an expense stays open past seven days when the obligation is not clear, fair and time-bound at the moment it is recorded — so the group has no shared rule to close it, and the only remaining mechanism is a personally costly chase that payers avoid.*
+
+Breaking it into the three failures the evidence supports:
+
+1. **Ambiguity of the obligation (G1–G2).** Who is in, what is shared, and which rule applies is often unclear or disputed — common vs personal, fixed vs usage, guests, leavers, part payments, personal items in trip notes [E: RE-9bda74f4, RS072; RE-702dbb3a, RS067; RE-436321c6, RS069; RE-88ef63d9, RS011]. People keep parallel proof to check the number: pen + bill initials [E: RE-87b8207a, RS072], bills attached [E: RE-0c42687b, RS069]; simplified debt is doubted [E: RE-37df56b6, RS006].
+2. **No shared trigger within seven days (G3).** Where a natural closing point exists (trip end, weekly in a house) it settles; elsewhere the group's rhythm may be monthly/salary-day or absent [E: RE-b08c07fc, RS066; RE-71f9d7eb, RS041; RE-850cbdfa, RS072], and the balance drifts until someone acts [E: RE-7511f73f, RS050].
+3. **The ask is the only closing mechanism — and it is socially expensive (G4).** Payers avoid chasing: the bill "just sits on the table", chasing is "which I absolutely hate doing" [E: RE-429c2385, RS070]; asking gets you labelled "miser" [E: RE-69fd8996, RS045], "I dont want to look cheap" [E: RE-9584df9e, RS049]; being asked offends [E: RE-31e84c27, RS041]. Automated nudges are ignored [E: RE-9584df9e, RS049] **and are banned by the brief**.
+
+**What it is not [E/I, KF2]:** delay is not automatically unwillingness. Waiting for salary or next month is a stated, functional timing norm [E: RE-022da486, RS069; RE-850cbdfa, RS072]; a deliberate monthly cycle is not a failure of the group; some people forget or avoid, and a few exploit the gap [E: RE-2003955f, RS070; RE-8c60e707, RS070] — public data cannot tell us the shares, and we must not treat delay as unwillingness.
+
+**Alternative explanations still on the table [H]:** the ask is *not* the problem and people simply prefer monthly batching (H3); liquidity explains most delay (H4); people do not want a neutral record at all (H1 false). Primary research must be able to knock the root cause down, not just confirm it.
+
+---
+
+## 6. Existing user workarounds (evidence)
+
+| Workaround | What people do | Evidence |
+|---|---|---|
+| **Paper / spreadsheet records** | Pen + bill with initials; Excel/Numbers; custom-built tools | [E: RE-87b8207a, RS072; RE-14ed0501, RS069; RE-df94465c, RS056; RE-9941b0c7, RS056] |
+| **Proof attachments** | Retain bills, attach receipts, audit trip expenses, UPI screenshots with remarks | [E: RE-0c42687b, RS069; RE-378a8fce, RS069] |
+| **Netting / cycling / turn-taking** | Simplify-debt with quarterly leftovers; most-negative pays next bill; take turns; cycle payments | [E: RE-89c47f9c, RS070; RE-2566f0d2, RS069; RE-1d1d4646, RS066; RE-e553e6f9, RS042] |
+| **Pools / kitty / advances** | Cash pool on trips; each sends ₹2,000 to one person; flatmates pool ~₹5k each for rent | [E: RE-97866c35, RS066; RE-bc2bfea2, RS061; RE-9bda74f4, RS072] |
+| **Informal chasing** | WhatsApp reminders, group banter, chasing in person | [E: RE-b365db60, RS049; RE-65b34bcb, RS042; RE-850cbdfa, RS072] |
+| **Avoidance / write-off** | Stop going out, stop paying first, write off ₹25k, block the person | [E: RE-429c2385, RS070; RE-7ee9491b, RS041; RE-38c352a8, RS059; RE-0139fd63, RS059] |
+
+**[I]** None of these workarounds gives the group a *shared, neutral, time-bound* record. Paper/spreadsheets are private; proof attachments are detective work; netting needs trust in the algorithm; chasing is personal; avoidance loses the friendship.
+
+---
+
+## 7. Validation status — primary research (to be filled)
+
+**Nothing in this section is validated yet.** The survey has been reported as existing by the user (not yet reviewed); the 5–6 interviews are not started. This table is the checklist the evidence must fill.
+
+| Root-cause claim | What would **validate** it | What would **challenge** it | Status |
+|---|---|---|---|
+| Ambiguity in the record is common and matters (G1–G2, H11) | Respondents describe unclear participants/split/personal items in their most recent shared expense; had to ask what an item was | Most say the share is never ambiguous; rules are clear; only repayment speed matters | ⬜ pending |
+| Clearing points are often unstated or beyond 7 days (G3, H3) | Expected clearing point varies (month-end / salary day / end of trip / whenever); many did not clear by it | Fixed 7-day expectation dominates regardless of norm | ⬜ pending |
+| The ask is the binding social cost (G4, H10) | The ask is avoided, resented or felt awkward; respondents prefer not to chase; a neutral record feels safer | Respondents find asking fine; they want demand-like messaging or public visibility | ⬜ pending |
+| Delay is often timing/liquidity, not unwillingness (KF2, H4) | Slow settlers cite salary/cash-flow timing; they pay when it arrives | Most delays have no timing reason; attributed to forgetting/unwillingness | ⬜ pending |
+| A neutral, auditable, time-bound record increases clarity (H9, H12) | Pre/post clarity rating rises with the card; users accept the share first time | Users only want the net number; breakdown adds noise; card adds no clarity | ⬜ pending |
+| Late payers would not find the card intrusive (H7) | Late payers rate it neutral/useful | Late payers find it useless or intrusive | ⬜ pending |
+
+**Where primary research speaks, it overrides this draft.** Record contradictions in the deck rather than smoothing them over.
+
+---
+
+## 8. Why solving it creates user value
+
+- **Lowers the social cost of the ask** — the record, the rule and the date do the explaining instead of the payer chasing [E/I: KF3; RE-429c2385, RS070; RE-69fd8996, RS045].
+- **Makes the number trustworthy** — an auditable restatement and flagged assumptions answer "what is this for / is this right?" before it becomes a dispute [E/I: KF6; RE-37df56b6, RS006].
+- **Makes the expectation fair and visible** — respects the group's own norm (same day, week, month-end, trip end) instead of imposing a deadline [E/I: KF2; RE-850cbdfa, RS072].
+- **Protects the relationship** — less avoidance (not going out, not paying first, writing off, blocking) [E: RE-429c2385, RS070; RE-7ee9491b, RS041; RE-38c352a8, RS059; RE-0139fd63, RS059].
+- **Respects what people asked for and what the brief forbids** — no reminders, no rewards, no payment changes; the user keeps control of what they share [I; Part 2 §3].
+
+---
+
+## 9. Why solving it makes business sense for Splitwise
+
+- **Directly serves the stated goal** — the percentage of shared expenses fully settled within 7 days is the business objective; everything in §4 maps to a gate in that metric [Part 2].
+- **Closes the loop the product exists for** — "a group-expense product exists to close the loop between spending together and squaring up" (brief); a record that stalls before settlement leaves the core job half-done.
+- **Removes the need for the workaround that damages the product** — the chase happens in WhatsApp or not at all; a payer who dreads the ask ends up avoiding going out with friends [E: RE-429c2385, RS070].
+- **Does not ask Splitwise to change payments or send nudges** — it is a clarity layer on the recording-to-clearing hand-off, compatible with the brief's constraints [I].
+- **What we cannot claim:** no revenue, retention or market-share uplift is measured in a 3-user test; the business case is the metric logic plus hypothesis (H12).
+
+---
+
+## 10. How the thinking evolved (chain)
+
+| Stage | What we learned | What changed |
+|---|---|---|
+| **Business metric** | `% of shared expenses fully settled within 7 days of being added`; all-or-nothing per expense; clock starts at added | Defined six gates; weakest-link insight; no public baseline possible |
+| **Product outcomes** | Product can move G1, G2, G6 and half of G3/G4; G5 (rails/liquidity) is out of reach; deliberate monthly cycles must not be read as failure | Shortlisted in-scope opportunity cluster: clear + fair + time-bound + auditable + recorded closure |
+| **AI discovery** | KF1–KF8: recording ≠ settling; delay ≠ unwillingness; the ask is the binding social cost; meals are the awkward core; trips settle at the endpoint; trust needs audit trail; public data is complaint-skewed | Root-cause hypothesis (§5); opportunity shortlist (Part 2 §6); hypotheses H1–H12 for primary research |
+| **Primary research** | *(to fill)* | *(to fill — which claims validated, which challenged)* |
+| **Problem definition** | This document, draft 1 | Final wording after §7 is filled |
+
+---
+
+## 11. What we are not solving (scope boundary)
+
+- We cannot and do not change payment rails, UPI, credit or settlement speed (brief; G5).
+- We do not send, schedule, draft or automate reminders or messages to people who owe (brief; G4's "pressure" half).
+- We do not chase chronic free-riders or make unwilling people pay (H12).
+- We do not re-design couples' shared-money model (KF5); we do not claim to improve groups whose deliberate norm is monthly clearing — we only make the norm visible and the record clear.
+- We do not build a full Splitwise replacement; ClearBy is a clarity card prototype for one note at a time.
+
+---
+
+## 12. Evidence cited
+
+KF1–KF8, §4.8–4.9, H1–H12 in [`RESEARCH_FINDINGS_INITIAL.md`](RESEARCH_FINDINGS_INITIAL.md); Part 2 in [`BUSINESS_METRIC_DECOMPOSITION.md`](BUSINESS_METRIC_DECOMPOSITION.md); the evidence IDs quoted above resolve in `data/research_corpus.json` (index in Appendix A of the findings doc). **Open placeholder:** §7 validation table and the "Primary research" row of §10.
