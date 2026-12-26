@@ -27,6 +27,7 @@ The submission-facing web app exposes **exactly the seven requested modes and no
 | Discovery Engine (7 modes) | `py app.py` → `web/` + `engine/` | Built, 126 tests; public link not yet hosted |
 | **ClearBy** — AI-native MVP prototype | `py mvp\app.py` → `mvp/` (docs: [`mvp/README.md`](mvp/README.md)) | **Live:** <https://clearby-mvp.onrender.com/> (Render, `render.yaml`); 131 tests; **live Gemini `gemini-3.5-flash-lite` connected and verified** on the built-in samples ([log](docs/MVP_LIVE_VERIFICATION.md)); 3-user test not yet run |
 | AI Evidence Log (single static HTML page) | `site/index.html` = `site/evidence-log.html` | **Live:** <https://pranjalijvpatil154-source.github.io/splitwise-ai-discovery-engine/> (GitHub Pages, `.github/workflows/pages.yml`); 22 item cards, 3 corrected cards, 98 source links |
+| Part 2 — Business metric decomposition | [`docs/BUSINESS_METRIC_DECOMPOSITION.md`](docs/BUSINESS_METRIC_DECOMPOSITION.md) | Draft 1 (2026-12-26): metric definition, 6-gate decomposition, product-vs-people, measurement, group differences, opportunity shortlist; primary-research baseline still pending |
 | Public repo | <https://github.com/pranjalijvpatil154-source/splitwise-ai-discovery-engine> | Public; raw collector caches excluded via `.gitignore` |
 | Primary research (survey + 5–6 interviews) | — | Not started |
 | 10-slide PDF deck `NL_Splitwise` | — | Not started |
