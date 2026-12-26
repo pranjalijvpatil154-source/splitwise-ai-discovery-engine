@@ -34,6 +34,7 @@ The submission-facing web app exposes **exactly the seven requested modes and no
 | Part 8 — Risks & mitigations | [`docs/RISKS_AND_MITIGATIONS.md`](docs/RISKS_AND_MITIGATIONS.md) | Draft 1 (2026-12-26): 14 risks with likelihood/impact, mitigations and status; includes the observed live misread and evidence-honesty risks |
 | Part 1 — Discovery Engine 1-slide explanation | [`docs/PART_1_ENGINE_SLIDE.md`](docs/PART_1_ENGINE_SLIDE.md) | Draft slide copy + speaker notes + fact-check table; engine public link pending |
 | 10-slide deck outline `NL_Splitwise` | [`docs/DECK_OUTLINE.md`](docs/DECK_OUTLINE.md) | Draft 0 (2026-12-26): slide-by-slide message titles, content, placeholders, QA checklist; slides not yet built |
+| **Status tracker — single source of truth (done / pending, updated after every task)** | [`docs/STATUS_TRACKER.md`](docs/STATUS_TRACKER.md) | Live document: Parts 1–8 status, deliverables & deck rules, ordered pending queue, honest-claims guard, change log |
 | Public repo | <https://github.com/pranjalijvpatil154-source/splitwise-ai-discovery-engine> | Public; raw collector caches excluded via `.gitignore` |
 | Primary research (survey + 5–6 interviews) | — | Not started |
 | 10-slide PDF deck `NL_Splitwise` | — | Not started |
