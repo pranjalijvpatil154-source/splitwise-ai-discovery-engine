@@ -1,0 +1,1559 @@
+{
+  "metadata": {
+    "title": "Splitwise golden set (author-confirmed labels)",
+    "version": "1.0",
+    "built_at": "2026-12-25",
+    "status": "Author-confirmed. The 22 labels were AI-drafted from the verbatim excerpts, then reviewed and confirmed AS DRAFTED by the study author on 2026-12-25 (all 22 items, no label changes; single labeler, no independent second annotator, not blind hand-labelling from scratch). Any later label change is a new version with a before/after note.",
+    "label_source": "author_confirmed_ai_drafts",
+    "labeler": "AI assistant drafted the labels from the verbatim excerpt using the engine taxonomy; the study author reviewed the 22 draft labels (excerpt, labels and flags) and confirmed all 22 as drafted on 2026-12-25. Single labeler; no independent second annotator; not blind hand-labelling from scratch.",
+    "author_verified": true,
+    "author_verified_at": "2026-12-25T12:29:52+00:00",
+    "author_verification": {
+      "date": "2026-12-25",
+      "confirmed_by": "Study author",
+      "decision": "Confirmed all 22 draft labels as drafted; no label changes.",
+      "basis": "22-row review table (excerpt, draft timing/type/themes, difficulty and flags) shown to the author, with full texts and rationales in docs/GOLDEN_SET_REVIEW_SHEET.md and docs/GOLDEN_SET_EVALUATION.md.",
+      "label_changes_after_confirmation": "none"
+    },
+    "verification": {
+      "required": false,
+      "state": "author_confirmed_as_drafted",
+      "instructions": "Review record only. Each item's labels (timing_category, evidence_type, themes, difficulty) were compared with the verbatim text; items tagged 'ambiguous' or 'adversarial' carry notes on the alternative readings considered at review.",
+      "how_to_finalise": "Completed 2026-12-25: label_source='author_confirmed_ai_drafts', author_verified=true. If any label is changed later, bump the version, log the change here, rebuild and re-run scripts/evaluate_golden_set.py (keeping the pre-change numbers on record)."
+    },
+    "framing": "Splitwise (product locked 2026-12-25)",
+    "purpose": "Hold-out quality evaluation of the deterministic analyzer on real Splitwise-scoped public evidence, using the same taxonomy as data/benchmark.json. Separate from the benchmark: the benchmark was inspected during rule development; this golden set was drawn after the rules were frozen, from the real research corpus, and its AI-drafted labels were then reviewed and confirmed as drafted by the study author.",
+    "corpus": {
+      "file": "data/research_corpus.json",
+      "built_at": "2026-12-24",
+      "evidence_total": 2229,
+      "sources_total": 73
+    },
+    "sample_design": {
+      "type": "two-part non-probability design: stratified random draw (13) + targeted judgemental cases (9)",
+      "random_part": {
+        "n": 13,
+        "seed": "SPLITWISE-GOLDEN-2026-12-25",
+        "rng": "Python random.Random(seed); one rng.sample(sorted_frame, n) per stratum in listed order",
+        "frame": "Splitwise-scoped research corpus (product_scope == 'splitwise'), except the youtube stratum which is defined as the top-level comments on RS011/RS020 (3 comments)",
+        "strata": [
+          {
+            "key": "review_core",
+            "n_draw": 5,
+            "frame_size": 633,
+            "description": "Splitwise app-store reviews (Google Play + Apple, India), relevance=core"
+          },
+          {
+            "key": "review_adjacent",
+            "n_draw": 1,
+            "frame_size": 1162,
+            "description": "Splitwise app-store reviews, relevance=adjacent (logging/monetisation friction only)"
+          },
+          {
+            "key": "reddit_core",
+            "n_draw": 5,
+            "frame_size": 95,
+            "description": "Splitwise Reddit posts/comments (forum_thread + forum_comment), relevance=core"
+          },
+          {
+            "key": "youtube",
+            "n_draw": 1,
+            "frame_size": 3,
+            "description": "Top-level YouTube comments on the two Splitwise-relevant videos RS011 and RS020 (3 comments; one is product_agnostic in the corpus)"
+          },
+          {
+            "key": "news",
+            "n_draw": 1,
+            "frame_size": 9,
+            "description": "Splitwise news-article paragraphs (secondary source), relevance=core"
+          }
+        ],
+        "drawn": {
+          "review_core": [
+            "RE-78411cb4",
+            "RE-18807f92",
+            "RE-f994332b",
+            "RE-fcfa91ed",
+            "RE-b6aeb9df"
+          ],
+          "review_adjacent": [
+            "RE-69693265"
+          ],
+          "reddit_core": [
+            "RE-0c42687b",
+            "RE-87b8207a",
+            "RE-3aa4fd93",
+            "RE-c2f996a0",
+            "RE-df94465c"
+          ],
+          "youtube": [
+            "RE-3d858d22"
+          ],
+          "news": [
+            "RE-de75a982"
+          ]
+        },
+        "note": "All 13 random items carry timing label unclear: Splitwise public evidence is dominated by monetisation/entry-limit reviews and the discussion posts seldom state a settlement duration. The random part therefore measures agreement on non-timing fields and on 'no timing stated' items; timing-class coverage comes from the targeted 9."
+      },
+      "targeted_part": {
+        "n": 9,
+        "method": "judgemental selection for timing-class coverage (fast, within_7, periodic, after_7) and boundary/adversarial cases",
+        "ids": [
+          "G14",
+          "G15",
+          "G16",
+          "G17",
+          "G18",
+          "G19",
+          "G20",
+          "G21",
+          "G22"
+        ],
+        "goals": {
+          "G14": "timing class: fast (the only in-corpus example of same-hour group-trip settlement)",
+          "G15": "timing class: within_7; advice-with-duration case",
+          "G16": "timing class: within_7 vs periodic boundary (weekly batch settlement)",
+          "G17": "timing class: periodic; adversarial negated 'immediately'",
+          "G18": "timing class: periodic; advice containing 'periodically'",
+          "G19": "timing class: after_7; multi-duration post about friends who have not paid",
+          "G20": "timing class: after_7; salary-timed repayment (liquidity, not unwillingness)",
+          "G21": "timing decoy: '2 days after the trip to just add everything' is logging lag, not settlement",
+          "G22": "adversarial payout delay: two 3-5 business-day legs spanning the 7-day boundary"
+        },
+        "note": "Targeted items are not a random sample and must be reported separately from the random 13. G15 (product_agnostic scope) and G16 (multi_product scope) fall outside the Splitwise-scoped random frame; G14 comes from RS068, a non-India-context thread, and is used for timing-class coverage only."
+      }
+    },
+    "timing_definition": "fast = 0-1 days (same day, immediately, next day); within_7 = 2-7 days inclusive; after_7 = 8+ days or non-payment reported at 8+ days; periodic = intentional recurring settlement rhythm (e.g. monthly); unclear = no duration, a range crossing 7 days, or timing of something else (logging, entry limits, card cycles, payout legs).",
+    "label_conventions": [
+      "Timing labels describe what the text states; they never assume a cause or unwillingness to pay.",
+      "Payout, refund and withdrawal delays are classified by the stated delay itself, without claiming a debtor was late.",
+      "Theme labels are multi-label and may be empty when no problem theme is stated; themes code the problem/behaviour named in the excerpt, not the whole thread.",
+      "App-store reviews reporting the reviewer's own use are first_hand_experience; feature requests, warnings and general complaints without a personal experience event are opinion; forum recommendations to another person are advice.",
+      "A quoted user speaking about their own practice inside a news article is labelled first_hand_experience here (convention edge flagged at review on G13; alternative: secondary_research).",
+      "When a text offers both a first-hand account and general advice, first_hand_experience is used when the first-person account carries the timing evidence (G16, G20).",
+      "A single 'within a week' / 'by end of week' horizon is within_7; a recurring 'monthly'/'periodically' rhythm is periodic. The within_7-vs-periodic edge on G16 was flagged at review; the author confirmed within_7 on 2026-12-25."
+    ],
+    "counts": {
+      "examples": 22,
+      "by_selection": {
+        "stratified_random": 13,
+        "targeted": 9
+      },
+      "by_stratum": {
+        "review_core": 5,
+        "review_adjacent": 1,
+        "reddit_core": 5,
+        "youtube": 1,
+        "news": 1,
+        "targeted": 9
+      },
+      "by_timing": {
+        "fast": 1,
+        "within_7": 2,
+        "after_7": 2,
+        "periodic": 2,
+        "unclear": 15
+      },
+      "by_evidence_type": {
+        "first_hand_experience": 13,
+        "advice": 4,
+        "opinion": 5
+      },
+      "by_difficulty": {
+        "clear": 6,
+        "ambiguous": 12,
+        "adversarial": 4
+      },
+      "by_source_type": {
+        "app_store_review": 7,
+        "forum_comment": 11,
+        "forum_thread": 2,
+        "youtube_comment": 1,
+        "news_article": 1
+      },
+      "by_theme": {
+        "social_discomfort": 3,
+        "cash_flow_constraints": 1,
+        "forgetfulness": 1,
+        "incorrect_expense_records": 2,
+        "group_expectations": 5,
+        "trust_and_accountability": 1,
+        "convenience_and_fewer_transfers": 1,
+        "product_friction": 9
+      },
+      "empty_theme_sets": 4
+    },
+    "caveats": [
+      "Labels were AI-drafted from verbatim text and then confirmed as drafted by the study author on 2026-12-25 (single labeler, no label changes). There is no independent second annotator and no inter-annotator agreement; the confirmation is not blind hand-labelling from scratch.",
+      "Small n (22) and a non-probability design: not a representative sample of Splitwise users or expenses; no prevalence or population accuracy claims.",
+      "Per-class n is tiny (fast 1, within_7 2, after_7 2, periodic 2, unclear 15): per-class results are descriptive only.",
+      "13/22 items are one random draw from a complaint-skewed public corpus; 14/22 are app-store reviews; the youtube and news strata contribute one random item each.",
+      "Targeted items were chosen by the analyst for class coverage and adversarial value; they are not independent of the analyst's knowledge of the taxonomy.",
+      "RS068 (G14) is non-India context; G15 is product_agnostic and G16 is multi_product scope. These are flagged per item and excluded from India-specific or Splitwise-only claims.",
+      "The deterministic rules were frozen before this set was drawn; any later rule change must be logged as a before/after revision, like the benchmark.",
+      "Labels describe the excerpt only; the original thread/review context beyond the excerpt is not available."
+    ],
+    "field_notes": {
+      "labels vs human_labels": "The file keeps the key 'labels' (not 'human_labels') because the labels were AI-drafted and author-confirmed as drafted, not hand-labelled from scratch. scripts/evaluate_golden_set.py maps labels -> human_labels in memory when calling the engine's evaluator (persist=False); the run is not written to data/engine.db.",
+      "evidence_id": "Stable content-hash ID in data/research_corpus.json (resolves to source_id, url, excerpt and provenance).",
+      "selection": "stratified_random (one of the 13 from the seeded draw) or targeted (judgemental, with targeting.goal/reason).",
+      "stratum": "Sampling stratum for random items ('review_core', 'review_adjacent', 'reddit_core', 'youtube', 'news'); 'targeted' for the judgemental items."
+    }
+  },
+  "items": [
+    {
+      "id": "G01",
+      "evidence_id": "RE-78411cb4",
+      "selection": "stratified_random",
+      "stratum": "review_core",
+      "label_status": "author_confirmed_ai_drafts",
+      "text": "it's good, anytime you can add expenses and split with friends But unable to find how much total expenses incurred during months by me & total expenses of Months, I am using free version but it should be there, it is very important",
+      "source": {
+        "source_key": "RS006",
+        "url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&hl=en_IN&gl=IN#review-e2bb9a0a-6b43-405e-b4e7-fdf7989ba8dc",
+        "platform": "Google Play — Splitwise (India)",
+        "title": "",
+        "source_type": "app_store_review",
+        "published_date": "2026-05-16"
+      },
+      "provenance": {
+        "evidence_id": "RE-78411cb4",
+        "source_id": "RS006",
+        "source_type": "app_store_review",
+        "family": "app_store_review",
+        "relevance": "core",
+        "product_scope": "splitwise",
+        "products_mentioned": [],
+        "evidence_tier": "first_hand_public",
+        "independent_experience": true,
+        "published_date": "2026-05-16",
+        "published_relative": null,
+        "store": "Google Play (India)",
+        "subreddit": null,
+        "article_platform": null,
+        "rating": 4,
+        "helpful_count": 0,
+        "app_version": "",
+        "author_key": "a_8f4f497e5ba9b9d7",
+        "external_id": "e2bb9a0a-6b43-405e-b4e7-fdf7989ba8dc",
+        "discussion_id": "play-splitwise-e2bb9a0a-6b43-405e-b4e7-fdf7989ba8dc",
+        "url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&hl=en_IN&gl=IN#review-e2bb9a0a-6b43-405e-b4e7-fdf7989ba8dc",
+        "source_title": "Splitwise — public Google Play reviews (India)",
+        "source_url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&hl=en_IN&gl=IN",
+        "corpus_stratum": "review_core",
+        "corpus_built_at": "2026-12-24"
+      },
+      "labels": {
+        "timing_category": "unclear",
+        "timing_rationale": "'during months' and 'total expenses of Months' describe a monthly expense-reporting window the reviewer wants; no settlement duration is stated.",
+        "evidence_type": "opinion",
+        "evidence_type_rationale": "Feature request ('it should be there, it is very important') about monthly totals; no settlement event is reported, so the app-store convention gives opinion.",
+        "themes": [
+          "product_friction"
+        ],
+        "theme_rationale": "Missing monthly totals in the free version is a product gap / feature request.",
+        "difficulty": "clear",
+        "notes": "Timing decoy: 'months' is a reporting window, not settlement timing."
+      },
+      "random_draw": {
+        "seed": "SPLITWISE-GOLDEN-2026-12-25",
+        "stratum": "review_core",
+        "position": 1,
+        "of": 5
+      }
+    },
+    {
+      "id": "G02",
+      "evidence_id": "RE-18807f92",
+      "selection": "stratified_random",
+      "stratum": "review_core",
+      "label_status": "author_confirmed_ai_drafts",
+      "text": "Splitwise has become super greedy. A normal splitting bills app has become such a nuisance that we just don't want to use it anymore. I am just looking for alternatives to switch to if they keep asking for money. I am not paying for Pro to just split bills, that's the stupidest thing ever",
+      "source": {
+        "source_key": "RS006",
+        "url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&hl=en_IN&gl=IN#review-dc16adfe-a48f-469e-8deb-4d9ddd1ebec4",
+        "platform": "Google Play — Splitwise (India)",
+        "title": "",
+        "source_type": "app_store_review",
+        "published_date": "2023-12-28"
+      },
+      "provenance": {
+        "evidence_id": "RE-18807f92",
+        "source_id": "RS006",
+        "source_type": "app_store_review",
+        "family": "app_store_review",
+        "relevance": "core",
+        "product_scope": "splitwise",
+        "products_mentioned": [
+          "splitwise"
+        ],
+        "evidence_tier": "first_hand_public",
+        "independent_experience": true,
+        "published_date": "2023-12-28",
+        "published_relative": null,
+        "store": "Google Play (India)",
+        "subreddit": null,
+        "article_platform": null,
+        "rating": 1,
+        "helpful_count": 3,
+        "app_version": "23.11.2",
+        "author_key": "a_0c6b52f21f9f9374",
+        "external_id": "dc16adfe-a48f-469e-8deb-4d9ddd1ebec4",
+        "discussion_id": "play-splitwise-dc16adfe-a48f-469e-8deb-4d9ddd1ebec4",
+        "url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&hl=en_IN&gl=IN#review-dc16adfe-a48f-469e-8deb-4d9ddd1ebec4",
+        "source_title": "Splitwise — public Google Play reviews (India)",
+        "source_url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&hl=en_IN&gl=IN",
+        "corpus_stratum": "review_core",
+        "corpus_built_at": "2026-12-24"
+      },
+      "labels": {
+        "timing_category": "unclear",
+        "timing_rationale": "No duration or settlement timing is stated; the complaint is about pricing and Pro.",
+        "evidence_type": "opinion",
+        "evidence_type_rationale": "General complaint about monetisation ('super greedy', 'not paying for Pro') with no specific personal settlement event.",
+        "themes": [
+          "product_friction"
+        ],
+        "theme_rationale": "Paywall / Pro-pricing complaint.",
+        "difficulty": "clear",
+        "notes": "Tests that a monetisation complaint does not trigger a timing label."
+      },
+      "random_draw": {
+        "seed": "SPLITWISE-GOLDEN-2026-12-25",
+        "stratum": "review_core",
+        "position": 2,
+        "of": 5
+      }
+    },
+    {
+      "id": "G03",
+      "evidence_id": "RE-f994332b",
+      "selection": "stratified_random",
+      "stratum": "review_core",
+      "label_status": "author_confirmed_ai_drafts",
+      "text": "Spiltwise makes it so easy to settle up any group spends and lets you easily add expenses covers all the scenarios of splitting expenses great work and I love how your subscription model works. Great Idea!\nUI is intuitive as well. Keep updating!",
+      "source": {
+        "source_key": "RS003",
+        "url": "https://apps.apple.com/in/app/splitwise/id458023433?review_id=11573996622",
+        "platform": "Apple App Store — Splitwise (India)",
+        "title": "Solves a lot of post trip problems!",
+        "source_type": "app_store_review",
+        "published_date": "2024-08-05"
+      },
+      "provenance": {
+        "evidence_id": "RE-f994332b",
+        "source_id": "RS003",
+        "source_type": "app_store_review",
+        "family": "app_store_review",
+        "relevance": "core",
+        "product_scope": "splitwise",
+        "products_mentioned": [],
+        "evidence_tier": "first_hand_public",
+        "independent_experience": true,
+        "published_date": "2024-08-05",
+        "published_relative": null,
+        "store": "Apple App Store (India)",
+        "subreddit": null,
+        "article_platform": null,
+        "rating": 4,
+        "helpful_count": null,
+        "app_version": "24.7.2",
+        "author_key": "a_65313c46c55ea1b8",
+        "external_id": "11573996622",
+        "discussion_id": "apple-splitwise-11573996622",
+        "url": "https://apps.apple.com/in/app/splitwise/id458023433?review_id=11573996622",
+        "source_title": "Splitwise — public App Store reviews (India storefront)",
+        "source_url": "https://apps.apple.com/in/app/splitwise/id458023433",
+        "corpus_stratum": "review_core",
+        "corpus_built_at": "2026-12-24"
+      },
+      "labels": {
+        "timing_category": "unclear",
+        "timing_rationale": "No duration is stated; 'settle up any group spends' is praise for the app with no time frame.",
+        "evidence_type": "first_hand_experience",
+        "evidence_type_rationale": "Reviewer praises the app from own use ('makes it so easy to settle up any group spends... I love how your subscription model works'). A general-praise reading would give opinion.",
+        "themes": [],
+        "theme_rationale": "Pure praise; no problem theme is stated.",
+        "difficulty": "ambiguous",
+        "notes": "Positive review with no timing cue; evidence-type edge (first_hand_experience vs opinion) flagged at review. Author confirmed the drafted first_hand_experience on 2026-12-25."
+      },
+      "random_draw": {
+        "seed": "SPLITWISE-GOLDEN-2026-12-25",
+        "stratum": "review_core",
+        "position": 3,
+        "of": 5
+      }
+    },
+    {
+      "id": "G04",
+      "evidence_id": "RE-fcfa91ed",
+      "selection": "stratified_random",
+      "stratum": "review_core",
+      "label_status": "author_confirmed_ai_drafts",
+      "text": "The functionality is fine, but the limits get more and more annoying. The pro version around 40Eur/year does not justifies my needs. For similar users I recommend a bank app with simple split options like Revolut.",
+      "source": {
+        "source_key": "RS006",
+        "url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&hl=en_IN&gl=IN#review-3a03b2df-7f6e-4bc3-8d7f-5d8a79e8638c",
+        "platform": "Google Play — Splitwise (India)",
+        "title": "",
+        "source_type": "app_store_review",
+        "published_date": "2026-09-16"
+      },
+      "provenance": {
+        "evidence_id": "RE-fcfa91ed",
+        "source_id": "RS006",
+        "source_type": "app_store_review",
+        "family": "app_store_review",
+        "relevance": "core",
+        "product_scope": "splitwise",
+        "products_mentioned": [],
+        "evidence_tier": "first_hand_public",
+        "independent_experience": true,
+        "published_date": "2026-09-16",
+        "published_relative": null,
+        "store": "Google Play (India)",
+        "subreddit": null,
+        "article_platform": null,
+        "rating": 1,
+        "helpful_count": 2,
+        "app_version": "26.8.2",
+        "author_key": "a_43d40d4b1029c528",
+        "external_id": "3a03b2df-7f6e-4bc3-8d7f-5d8a79e8638c",
+        "discussion_id": "play-splitwise-3a03b2df-7f6e-4bc3-8d7f-5d8a79e8638c",
+        "url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&hl=en_IN&gl=IN#review-3a03b2df-7f6e-4bc3-8d7f-5d8a79e8638c",
+        "source_title": "Splitwise — public Google Play reviews (India)",
+        "source_url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&hl=en_IN&gl=IN",
+        "corpus_stratum": "review_core",
+        "corpus_built_at": "2026-12-24"
+      },
+      "labels": {
+        "timing_category": "unclear",
+        "timing_rationale": "No settlement duration; 'limits' refers to free-tier usage limits, not timing.",
+        "evidence_type": "opinion",
+        "evidence_type_rationale": "General complaint and recommendation about limits and Pro pricing; no personal settlement event.",
+        "themes": [
+          "product_friction"
+        ],
+        "theme_rationale": "Free-tier limits and Pro price; recommends switching to a bank app.",
+        "difficulty": "clear",
+        "notes": "Monetisation friction; no timing content."
+      },
+      "random_draw": {
+        "seed": "SPLITWISE-GOLDEN-2026-12-25",
+        "stratum": "review_core",
+        "position": 4,
+        "of": 5
+      }
+    },
+    {
+      "id": "G05",
+      "evidence_id": "RE-b6aeb9df",
+      "selection": "stratified_random",
+      "stratum": "review_core",
+      "label_status": "author_confirmed_ai_drafts",
+      "text": "I've been using Splitwise for years and I don't use it often, except for the occasional group trip expense. I was surprised to find out that the app is limited to 3x entries per day now, which severely limits usage. As someone who doesn't use it often, I cannot justify getting a subscription for this service. It was a great app, but not so great anymore.",
+      "source": {
+        "source_key": "RS006",
+        "url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&hl=en_IN&gl=IN#review-5877d5f6-6b10-4dfa-96b0-a51cfb17b8e6",
+        "platform": "Google Play — Splitwise (India)",
+        "title": "",
+        "source_type": "app_store_review",
+        "published_date": "2024-06-24"
+      },
+      "provenance": {
+        "evidence_id": "RE-b6aeb9df",
+        "source_id": "RS006",
+        "source_type": "app_store_review",
+        "family": "app_store_review",
+        "relevance": "core",
+        "product_scope": "splitwise",
+        "products_mentioned": [
+          "splitwise"
+        ],
+        "evidence_tier": "first_hand_public",
+        "independent_experience": true,
+        "published_date": "2024-06-24",
+        "published_relative": null,
+        "store": "Google Play (India)",
+        "subreddit": null,
+        "article_platform": null,
+        "rating": 2,
+        "helpful_count": 43,
+        "app_version": "24.5.4",
+        "author_key": "a_c109f706682910de",
+        "external_id": "5877d5f6-6b10-4dfa-96b0-a51cfb17b8e6",
+        "discussion_id": "play-splitwise-5877d5f6-6b10-4dfa-96b0-a51cfb17b8e6",
+        "url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&hl=en_IN&gl=IN#review-5877d5f6-6b10-4dfa-96b0-a51cfb17b8e6",
+        "source_title": "Splitwise — public Google Play reviews (India)",
+        "source_url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&hl=en_IN&gl=IN",
+        "corpus_stratum": "review_core",
+        "corpus_built_at": "2026-12-24"
+      },
+      "labels": {
+        "timing_category": "unclear",
+        "timing_rationale": "'limited to 3x entries per day' is a data-entry limit, not settlement timing.",
+        "evidence_type": "first_hand_experience",
+        "evidence_type_rationale": "Reviewer reports own use ('I've been using Splitwise for years... I was surprised to find out...').",
+        "themes": [
+          "product_friction"
+        ],
+        "theme_rationale": "Entry-limit and subscription-value complaint.",
+        "difficulty": "ambiguous",
+        "notes": "Timing decoy: '3x entries per day' is an entry limit (cf. instruction II-01)."
+      },
+      "random_draw": {
+        "seed": "SPLITWISE-GOLDEN-2026-12-25",
+        "stratum": "review_core",
+        "position": 5,
+        "of": 5
+      }
+    },
+    {
+      "id": "G06",
+      "evidence_id": "RE-69693265",
+      "selection": "stratified_random",
+      "stratum": "review_adjacent",
+      "label_status": "author_confirmed_ai_drafts",
+      "text": "There is nothing that you can do if you have the free version. They have no one to promote but still they give ads. Don’t allow you to add more than 2 expenses in a day. Very bad app if you want to use it for free",
+      "source": {
+        "source_key": "RS003",
+        "url": "https://apps.apple.com/in/app/splitwise/id458023433?review_id=11413209077",
+        "platform": "Apple App Store — Splitwise (India)",
+        "title": "Nothing to do in free version",
+        "source_type": "app_store_review",
+        "published_date": "2024-06-23"
+      },
+      "provenance": {
+        "evidence_id": "RE-69693265",
+        "source_id": "RS003",
+        "source_type": "app_store_review",
+        "family": "app_store_review",
+        "relevance": "adjacent",
+        "product_scope": "splitwise",
+        "products_mentioned": [],
+        "evidence_tier": "first_hand_public",
+        "independent_experience": true,
+        "published_date": "2024-06-23",
+        "published_relative": null,
+        "store": "Apple App Store (India)",
+        "subreddit": null,
+        "article_platform": null,
+        "rating": 1,
+        "helpful_count": null,
+        "app_version": "24.6.1",
+        "author_key": "a_faf5732dc6fe25c7",
+        "external_id": "11413209077",
+        "discussion_id": "apple-splitwise-11413209077",
+        "url": "https://apps.apple.com/in/app/splitwise/id458023433?review_id=11413209077",
+        "source_title": "Splitwise — public App Store reviews (India storefront)",
+        "source_url": "https://apps.apple.com/in/app/splitwise/id458023433",
+        "corpus_stratum": "review_adjacent",
+        "corpus_built_at": "2026-12-24"
+      },
+      "labels": {
+        "timing_category": "unclear",
+        "timing_rationale": "'add more than 2 expenses in a day' is an entry limit, not settlement timing.",
+        "evidence_type": "opinion",
+        "evidence_type_rationale": "Warning / general complaint about the free version ('Very bad app if you want to use it for free') without a specific personal settlement event.",
+        "themes": [
+          "product_friction"
+        ],
+        "theme_rationale": "Free-tier limits and ads.",
+        "difficulty": "clear",
+        "notes": "The only adjacent-relevance review drawn in the random sample (monetisation friction, not settlement)."
+      },
+      "random_draw": {
+        "seed": "SPLITWISE-GOLDEN-2026-12-25",
+        "stratum": "review_adjacent",
+        "position": 1,
+        "of": 1
+      }
+    },
+    {
+      "id": "G07",
+      "evidence_id": "RE-0c42687b",
+      "selection": "stratified_random",
+      "stratum": "reddit_core",
+      "label_status": "author_confirmed_ai_drafts",
+      "text": "I mean we all friends are comfortable to pay for each other as well but mostly we have an understanding by now that if it’s a group trip then each expense is audited and entered into split wise. We retain the bills (mostly I do) and attach in the expense. No one really minds small expenses but everyone is kinda okay if all the group expenses are split.\n\nKisi k Mann mein doubt hone ka chance hi mat do. Keep it clear.\n\nAt the end of the trip, we settle it. But during the trip, mostly it’s me who keeps note of cash or upi expenses by anyone and then later logs in splitwise.",
+      "source": {
+        "source_key": "RS069",
+        "url": "https://www.reddit.com/r/personalfinanceindia/comments/1yk0t7c/comment/19u3o7o3lxb2a/",
+        "platform": "Reddit — r/personalfinanceindia",
+        "title": "Do you split a shared trip as it happens or settle it at the end?",
+        "source_type": "forum_comment",
+        "published_date": "2026-12-14"
+      },
+      "provenance": {
+        "evidence_id": "RE-0c42687b",
+        "source_id": "RS069",
+        "source_type": "forum_comment",
+        "family": "reddit",
+        "relevance": "core",
+        "product_scope": "splitwise",
+        "products_mentioned": [
+          "splitwise"
+        ],
+        "evidence_tier": "first_hand_public",
+        "independent_experience": true,
+        "published_date": "2026-12-14",
+        "published_relative": null,
+        "store": null,
+        "subreddit": "personalfinanceindia",
+        "article_platform": null,
+        "rating": null,
+        "helpful_count": "1",
+        "app_version": null,
+        "author_key": "a_a568c42be1b75e5d",
+        "external_id": "t1_19u3o7o3lxb2a",
+        "discussion_id": "reddit-1yk0t7c",
+        "url": "https://www.reddit.com/r/personalfinanceindia/comments/1yk0t7c/comment/19u3o7o3lxb2a/",
+        "source_title": "Do you split a shared trip as it happens or settle it at the end?",
+        "source_url": "https://www.reddit.com/r/personalfinanceindia/comments/1yk0t7c/do_you_split_a_shared_trip_as_it_happens_or",
+        "corpus_stratum": "reddit_core",
+        "corpus_built_at": "2026-12-24"
+      },
+      "labels": {
+        "timing_category": "unclear",
+        "timing_rationale": "'At the end of the trip, we settle it' gives no trip length or duration, so it cannot be placed on the 0-1 / 2-7 / 8+ day scale.",
+        "evidence_type": "first_hand_experience",
+        "evidence_type_rationale": "Describes own group's practice ('we all friends... we have an understanding... mostly I do... mostly it's me who keeps note').",
+        "themes": [
+          "incorrect_expense_records",
+          "group_expectations"
+        ],
+        "theme_rationale": "Bill retention / auditing and attaching receipts to expenses (record accuracy) plus an assumed settle-at-end-of-trip routine.",
+        "difficulty": "ambiguous",
+        "notes": "Hinglish line 'Kisi k Mann mein doubt hone ka chance hi mat do. Keep it clear.' = 'give no room for doubt'; supports the record-clarity reading. No duration stated."
+      },
+      "random_draw": {
+        "seed": "SPLITWISE-GOLDEN-2026-12-25",
+        "stratum": "reddit_core",
+        "position": 1,
+        "of": 5
+      }
+    },
+    {
+      "id": "G08",
+      "evidence_id": "RE-87b8207a",
+      "selection": "stratified_random",
+      "stratum": "reddit_core",
+      "label_status": "author_confirmed_ai_drafts",
+      "text": "I live with my friends. Since we all joined the company together from college, our salaries are more or less similar, so we've never had financial imbalances. Our parents sent most of the utensils, curtains, bedding, etc so we don't share that.\n\nThe few utensils we did buy, we split equally. We also split the cost to buy jhaadu, mops, utensil drying stand, etc while moving in. For groceries and all, I'm usually the person who goes through the bill and adds it to splitwise. I just sit with a pen and the bill and write our initials next to the items so i know who to divide it amongst. Items like floor cleaner, detergent, bathroom cleaner, dishwasher, atta, rice, sugar, dal, milk, bread, fruits and veggies all are divided equally. Basically, anything that's going to be used by all of us is divided equally. If only 2 of us consume Maggie or ketchup, we divide it between ourselves. If someone buys exotic fruit or expensive noodles we don't want to eat or anything for personal use, they put it in their tab. You'd think it takes a lot of time but it's actually pretty easy to do.\n\nI think it's easier because we're friends and we have mutual trust and respect between us to be open with each other.",
+      "source": {
+        "source_key": "RS072",
+        "url": "https://www.reddit.com/r/TwoXIndia/comments/tav8io/comment/i03r23r/",
+        "platform": "Reddit — r/TwoXIndia",
+        "title": "If you share an apartment with flatmates ---- how do you split expenses?",
+        "source_type": "forum_comment",
+        "published_date": "2022-03-10"
+      },
+      "provenance": {
+        "evidence_id": "RE-87b8207a",
+        "source_id": "RS072",
+        "source_type": "forum_comment",
+        "family": "reddit",
+        "relevance": "core",
+        "product_scope": "splitwise",
+        "products_mentioned": [
+          "splitwise"
+        ],
+        "evidence_tier": "first_hand_public",
+        "independent_experience": true,
+        "published_date": "2022-03-10",
+        "published_relative": null,
+        "store": null,
+        "subreddit": "TwoXIndia",
+        "article_platform": null,
+        "rating": null,
+        "helpful_count": "7",
+        "app_version": null,
+        "author_key": "a_8001ed8921668600",
+        "external_id": "t1_i03r23r",
+        "discussion_id": "reddit-tav8io",
+        "url": "https://www.reddit.com/r/TwoXIndia/comments/tav8io/comment/i03r23r/",
+        "source_title": "If you share an apartment with flatmates ---- how do you split expenses?",
+        "source_url": "https://www.reddit.com/r/TwoXIndia/comments/tav8io/if_you_share_an_apartment_with_flatmates_how_do",
+        "corpus_stratum": "reddit_core",
+        "corpus_built_at": "2026-12-24"
+      },
+      "labels": {
+        "timing_category": "unclear",
+        "timing_rationale": "No settlement timing or duration is mentioned; the comment describes how bills are allocated.",
+        "evidence_type": "first_hand_experience",
+        "evidence_type_rationale": "Describes own flatmate practice ('I live with my friends... I'm usually the person who goes through the bill and adds it to splitwise').",
+        "themes": [
+          "incorrect_expense_records",
+          "group_expectations"
+        ],
+        "theme_rationale": "Manual bill attribution (initials next to items) codes record accuracy; common-vs-personal rules and equal-split norms code group expectations. No problem is complained about ('pretty easy to do'), so an empty theme set is also defensible.",
+        "difficulty": "ambiguous",
+        "notes": "Theme judgement call: themes describe practices, not a stated complaint. Alternatives considered were [group_expectations] and []. Author confirmed the drafted [incorrect_expense_records, group_expectations] on 2026-12-25."
+      },
+      "random_draw": {
+        "seed": "SPLITWISE-GOLDEN-2026-12-25",
+        "stratum": "reddit_core",
+        "position": 2,
+        "of": 5
+      }
+    },
+    {
+      "id": "G09",
+      "evidence_id": "RE-3aa4fd93",
+      "selection": "stratified_random",
+      "stratum": "reddit_core",
+      "label_status": "author_confirmed_ai_drafts",
+      "text": "I haven't tried hisaab but shared why as a current user of Splitwise would I switch to something different.\n\nMay be this will help you launch offers or marketing strategies. Ignore if it's not useful.",
+      "source": {
+        "source_key": "RS055",
+        "url": "https://www.reddit.com/r/developersIndia/comments/1t4d0pu/comment/ok2ml1m/",
+        "platform": "Reddit — r/developersIndia",
+        "title": "6 months building an app to compete with Splitwise in India. What I got wrong.",
+        "source_type": "forum_comment",
+        "published_date": "2026-05-05"
+      },
+      "provenance": {
+        "evidence_id": "RE-3aa4fd93",
+        "source_id": "RS055",
+        "source_type": "forum_comment",
+        "family": "reddit",
+        "relevance": "core",
+        "product_scope": "splitwise",
+        "products_mentioned": [
+          "splitwise"
+        ],
+        "evidence_tier": "first_hand_public",
+        "independent_experience": true,
+        "published_date": "2026-05-05",
+        "published_relative": null,
+        "store": null,
+        "subreddit": "developersIndia",
+        "article_platform": null,
+        "rating": null,
+        "helpful_count": "4",
+        "app_version": null,
+        "author_key": "a_8a4a24007084d4c0",
+        "external_id": "t1_ok2ml1m",
+        "discussion_id": "reddit-1t4d0pu",
+        "url": "https://www.reddit.com/r/developersIndia/comments/1t4d0pu/comment/ok2ml1m/",
+        "source_title": "6 months building an app to compete with Splitwise in India. What I got wrong.",
+        "source_url": "https://www.reddit.com/r/developersIndia/comments/1t4d0pu/6_months_building_an_app_to_compete_with",
+        "corpus_stratum": "reddit_core",
+        "corpus_built_at": "2026-12-24"
+      },
+      "labels": {
+        "timing_category": "unclear",
+        "timing_rationale": "No timing content at all; the comment only offers feedback to a founder.",
+        "evidence_type": "advice",
+        "evidence_type_rationale": "Offers help to the founder ('may help you launch offers or marketing strategies'); it is not a first-hand settlement account despite 'current user of Splitwise'.",
+        "themes": [],
+        "theme_rationale": "No problem theme is stated in this excerpt.",
+        "difficulty": "adversarial",
+        "notes": "Content-free meta comment; 'Haven't tried hisaab' and 'current user of Splitwise' are evidence-type traps. Alternative reading: opinion or unknown. Author confirmed the drafted advice on 2026-12-25."
+      },
+      "random_draw": {
+        "seed": "SPLITWISE-GOLDEN-2026-12-25",
+        "stratum": "reddit_core",
+        "position": 3,
+        "of": 5
+      }
+    },
+    {
+      "id": "G10",
+      "evidence_id": "RE-c2f996a0",
+      "selection": "stratified_random",
+      "stratum": "reddit_core",
+      "label_status": "author_confirmed_ai_drafts",
+      "text": "For things that are consumed jointly, use Splitwise and keep personal things separate, it's easy.",
+      "source": {
+        "source_key": "RS058",
+        "url": "https://www.reddit.com/r/gurgaon/comments/1vxa341/comment/p5n89kh/",
+        "platform": "Reddit — r/gurgaon",
+        "title": "People who live with flatmates or friends, how do you split expenses?",
+        "source_type": "forum_comment",
+        "published_date": "2026-08-24"
+      },
+      "provenance": {
+        "evidence_id": "RE-c2f996a0",
+        "source_id": "RS058",
+        "source_type": "forum_comment",
+        "family": "reddit",
+        "relevance": "core",
+        "product_scope": "splitwise",
+        "products_mentioned": [
+          "splitwise"
+        ],
+        "evidence_tier": "first_hand_public",
+        "independent_experience": true,
+        "published_date": "2026-08-24",
+        "published_relative": null,
+        "store": null,
+        "subreddit": "gurgaon",
+        "article_platform": null,
+        "rating": null,
+        "helpful_count": "1",
+        "app_version": null,
+        "author_key": "a_4e996172957bd9f3",
+        "external_id": "t1_p5n89kh",
+        "discussion_id": "reddit-1vxa341",
+        "url": "https://www.reddit.com/r/gurgaon/comments/1vxa341/comment/p5n89kh/",
+        "source_title": "People who live with flatmates or friends, how do you split expenses?",
+        "source_url": "https://www.reddit.com/r/gurgaon/comments/1vxa341/people_who_live_with_flatmates_or_friends_how_do",
+        "corpus_stratum": "reddit_core",
+        "corpus_built_at": "2026-12-24"
+      },
+      "labels": {
+        "timing_category": "unclear",
+        "timing_rationale": "No duration or timing is stated.",
+        "evidence_type": "advice",
+        "evidence_type_rationale": "Second-person recommendation to the OP ('use Splitwise and keep personal things separate').",
+        "themes": [
+          "group_expectations"
+        ],
+        "theme_rationale": "Names a common-vs-personal allocation rule ('consumed jointly' vs 'personal things separate').",
+        "difficulty": "ambiguous",
+        "notes": "Short comment; theme is a judgement call (group_expectations vs empty). Author confirmed the drafted group_expectations on 2026-12-25."
+      },
+      "random_draw": {
+        "seed": "SPLITWISE-GOLDEN-2026-12-25",
+        "stratum": "reddit_core",
+        "position": 4,
+        "of": 5
+      }
+    },
+    {
+      "id": "G11",
+      "evidence_id": "RE-df94465c",
+      "selection": "stratified_random",
+      "stratum": "reddit_core",
+      "label_status": "author_confirmed_ai_drafts",
+      "text": "How do you and your partner actually track shared expenses — not just splitting bills, but the messy in-between?\n\nMost apps assume money is either fully shared or fully separate. But real life isn't like that.\n\nSometimes I pay for myself. Sometimes we split. Sometimes one of us just covers the other completely. And credit cards make it worse — the swipe happens in week 1, the bill comes in week 3, and by then nobody remembers who owes what.\n\nSplitwise works great for friends. For a couple where money is already half-merged? It feels like overkill for some things and missing the point for others.\n\nWe've been stuck on a shared Excel sheet for a year and it's embarrassing honestly.\n\nSpreadsheet? An app? Just vibes and trust? What actually works for you?",
+      "source": {
+        "source_key": "RS056",
+        "url": "https://www.reddit.com/r/personalfinanceindia/comments/1td814y/every_expense_splitting_app_is_built_for_friends",
+        "platform": "Reddit — r/personalfinanceindia",
+        "title": "Every expense splitting app is built for friends, not couples — what do you actually use?",
+        "source_type": "forum_thread",
+        "published_date": "2026-05-14"
+      },
+      "provenance": {
+        "evidence_id": "RE-df94465c",
+        "source_id": "RS056",
+        "source_type": "forum_thread",
+        "family": "reddit",
+        "relevance": "core",
+        "product_scope": "splitwise",
+        "products_mentioned": [
+          "splitwise"
+        ],
+        "evidence_tier": "first_hand_public",
+        "independent_experience": true,
+        "published_date": "2026-05-14",
+        "published_relative": null,
+        "store": null,
+        "subreddit": "personalfinanceindia",
+        "article_platform": null,
+        "rating": null,
+        "helpful_count": "1",
+        "app_version": null,
+        "author_key": "a_81c890155ad50890",
+        "external_id": "1td814y:post",
+        "discussion_id": "reddit-1td814y",
+        "url": "https://www.reddit.com/r/personalfinanceindia/comments/1td814y/every_expense_splitting_app_is_built_for_friends",
+        "source_title": "Every expense splitting app is built for friends, not couples — what do you actually use?",
+        "source_url": "https://www.reddit.com/r/personalfinanceindia/comments/1td814y/every_expense_splitting_app_is_built_for_friends",
+        "corpus_stratum": "reddit_core",
+        "corpus_built_at": "2026-12-24"
+      },
+      "labels": {
+        "timing_category": "unclear",
+        "timing_rationale": "'week 1 / week 3' is the credit-card statement cycle and 'a year' is how long the couple used Excel; neither is a settlement duration.",
+        "evidence_type": "first_hand_experience",
+        "evidence_type_rationale": "'We've been stuck on a shared Excel sheet for a year'; describes the author's own couple practice.",
+        "themes": [
+          "product_friction",
+          "forgetfulness"
+        ],
+        "theme_rationale": "Apps do not fit couples' half-merged money and Excel is the workaround (product friction); 'nobody remembers who owes what' (forgetfulness).",
+        "difficulty": "ambiguous",
+        "notes": "Timing decoys: week 1 / week 3 (card cycle), 'a year' (Excel use). The post ends with a question; first-person experience dominates. Theme alternatives (social_discomfort for 'embarrassing'; trust_and_accountability) were flagged at review; author confirmed the drafted themes on 2026-12-25."
+      },
+      "random_draw": {
+        "seed": "SPLITWISE-GOLDEN-2026-12-25",
+        "stratum": "reddit_core",
+        "position": 5,
+        "of": 5
+      }
+    },
+    {
+      "id": "G12",
+      "evidence_id": "RE-3d858d22",
+      "selection": "stratified_random",
+      "stratum": "youtube",
+      "label_status": "author_confirmed_ai_drafts",
+      "text": "Bhai yaar ye App sirf expenses allow karti hai.... But hum log to nikal ane se pehele contri. Collect karte hai uska kya...",
+      "source": {
+        "source_key": "RS011",
+        "url": "https://www.youtube.com/watch?v=DKJ4aqhz_Rw&lc=UgzPbQyG4VYknroAd4Z4AaABAg",
+        "platform": "YouTube",
+        "title": "How to Use Splitwise App to Split Travel Expenses with Friends",
+        "source_type": "youtube_comment",
+        "published_date": ""
+      },
+      "provenance": {
+        "evidence_id": "RE-3d858d22",
+        "source_id": "RS011",
+        "source_type": "youtube_comment",
+        "family": "youtube_comment",
+        "relevance": "core",
+        "product_scope": "product_agnostic",
+        "products_mentioned": [],
+        "evidence_tier": "first_hand_public",
+        "independent_experience": true,
+        "published_date": "",
+        "published_relative": "2 years ago",
+        "store": null,
+        "subreddit": null,
+        "article_platform": null,
+        "rating": null,
+        "helpful_count": " ",
+        "app_version": null,
+        "author_key": "a_4cbfa158a0b68043",
+        "external_id": "UgzPbQyG4VYknroAd4Z4AaABAg",
+        "discussion_id": "youtube-DKJ4aqhz_Rw",
+        "url": "https://www.youtube.com/watch?v=DKJ4aqhz_Rw&lc=UgzPbQyG4VYknroAd4Z4AaABAg",
+        "source_title": "How to Use Splitwise App to Split Travel Expenses with Friends",
+        "source_url": "https://www.youtube.com/watch?v=DKJ4aqhz_Rw",
+        "corpus_stratum": "youtube",
+        "corpus_built_at": "2026-12-24"
+      },
+      "labels": {
+        "timing_category": "unclear",
+        "timing_rationale": "'before going out' describes when the group collects contributions, not how long a repayment takes; no duration is stated.",
+        "evidence_type": "first_hand_experience",
+        "evidence_type_rationale": "Own group's practice ('hum log... collect karte hai' = 'we collect').",
+        "themes": [
+          "product_friction"
+        ],
+        "theme_rationale": "The app only logs expenses and does not fit their pre-collection / pooling workflow.",
+        "difficulty": "ambiguous",
+        "notes": "Hinglish: 'this app only allows expenses... but we collect contribution before going out, what about that'. Theme could also be group_expectations (pre-collection routine). Author confirmed the drafted theme on 2026-12-25."
+      },
+      "random_draw": {
+        "seed": "SPLITWISE-GOLDEN-2026-12-25",
+        "stratum": "youtube",
+        "position": 1,
+        "of": 1
+      }
+    },
+    {
+      "id": "G13",
+      "evidence_id": "RE-de75a982",
+      "selection": "stratified_random",
+      "stratum": "news",
+      "label_status": "author_confirmed_ai_drafts",
+      "text": "Splitwise has made trip planning easier for Gauri Bansal, a product and strategy manager at a consumer internet company. A user for nearly a decade, she, too, discovered the app in college. “While I enjoy organising travel, I wouldn’t take on the role of the orchestrator of a trip without the app,” she admits. “It takes off the burden of accountability of the individual and puts it on the entire group to some extent.”",
+      "source": {
+        "source_key": "RS027",
+        "url": "https://www.livemint.com/mint-lounge/business-of-life/splitwise-app-expense-tracking-sharing-india-competitors-11742293866967.html",
+        "platform": "Mint (Livemint)",
+        "title": "Splitwise dominates its category, but a few Indian founders want to disrupt it",
+        "source_type": "news_article",
+        "published_date": "2025-03-19"
+      },
+      "provenance": {
+        "evidence_id": "RE-de75a982",
+        "source_id": "RS027",
+        "source_type": "news_article",
+        "family": "article",
+        "relevance": "core",
+        "product_scope": "splitwise",
+        "products_mentioned": [
+          "splitwise"
+        ],
+        "evidence_tier": "secondary_source",
+        "independent_experience": false,
+        "published_date": "2025-03-19",
+        "published_relative": null,
+        "store": null,
+        "subreddit": null,
+        "article_platform": "Mint (Livemint)",
+        "rating": null,
+        "helpful_count": "",
+        "app_version": null,
+        "author_key": "",
+        "external_id": "para-10",
+        "discussion_id": "article_01-para-10",
+        "url": "https://www.livemint.com/mint-lounge/business-of-life/splitwise-app-expense-tracking-sharing-india-competitors-11742293866967.html",
+        "source_title": "Splitwise dominates its category, but a few Indian founders want to disrupt it",
+        "source_url": "https://www.livemint.com/mint-lounge/business-of-life/splitwise-app-expense-tracking-sharing-india-competitors-11742293866967.html",
+        "corpus_stratum": "news",
+        "corpus_built_at": "2026-12-24"
+      },
+      "labels": {
+        "timing_category": "unclear",
+        "timing_rationale": "'A user for nearly a decade' is tenure of app use, not settlement timing.",
+        "evidence_type": "first_hand_experience",
+        "evidence_type_rationale": "Quoted user speaks about her own practice ('I enjoy organising travel, I wouldn't take on the role of the orchestrator of a trip without the app').",
+        "themes": [
+          "group_expectations"
+        ],
+        "theme_rationale": "Shifts the 'burden of accountability' from the individual to the whole group - a shared accountability norm.",
+        "difficulty": "ambiguous",
+        "notes": "Convention edge: Mint is a secondary_source in the corpus; evidence_type labels the quoted speaker's account. Alternative: secondary_research. Themes could also include trust_and_accountability. Author confirmed the drafted first_hand_experience and group_expectations on 2026-12-25."
+      },
+      "random_draw": {
+        "seed": "SPLITWISE-GOLDEN-2026-12-25",
+        "stratum": "news",
+        "position": 1,
+        "of": 1
+      }
+    },
+    {
+      "id": "G14",
+      "evidence_id": "RE-f0d2a70c",
+      "selection": "targeted",
+      "stratum": "targeted",
+      "label_status": "author_confirmed_ai_drafts",
+      "text": "Bad friends. My last group trip was 12 people and we used Splitwise and every balance was paid within an hour of the final receipt being entered. But we are also mostly all solo travelers who were meeting up for a week, so very comfortable doing our own things. I think the problem with most group trips is that people seem to think that because you came together you're now joined at the hip.",
+      "source": {
+        "source_key": "RS068",
+        "url": "https://www.reddit.com/r/Travel_Hack/comments/1yi9gzb/comment/19tysjjusuev9/",
+        "platform": "Reddit — r/Travel_Hack",
+        "title": "Nothing ruins a 10 year friendship faster than trying to split bills on a group trip",
+        "source_type": "forum_comment",
+        "published_date": "2026-12-11"
+      },
+      "provenance": {
+        "evidence_id": "RE-f0d2a70c",
+        "source_id": "RS068",
+        "source_type": "forum_comment",
+        "family": "reddit",
+        "relevance": "core",
+        "product_scope": "splitwise",
+        "products_mentioned": [
+          "splitwise"
+        ],
+        "evidence_tier": "first_hand_public",
+        "independent_experience": true,
+        "published_date": "2026-12-11",
+        "published_relative": null,
+        "store": null,
+        "subreddit": "Travel_Hack",
+        "article_platform": null,
+        "rating": null,
+        "helpful_count": "2",
+        "app_version": null,
+        "author_key": "a_e1c28cfc84d47999",
+        "external_id": "t1_19tysjjusuev9",
+        "discussion_id": "reddit-1yi9gzb",
+        "url": "https://www.reddit.com/r/Travel_Hack/comments/1yi9gzb/comment/19tysjjusuev9/",
+        "source_title": "Nothing ruins a 10 year friendship faster than trying to split bills on a group trip",
+        "source_url": "https://www.reddit.com/r/Travel_Hack/comments/1yi9gzb/nothing_ruins_a_10_year_friendship_faster_than",
+        "corpus_stratum": "reddit_core",
+        "corpus_built_at": "2026-12-24"
+      },
+      "labels": {
+        "timing_category": "fast",
+        "timing_rationale": "'every balance was paid within an hour of the final receipt being entered' = same day, 0 days. 'meeting up for a week' is trip length, not settlement.",
+        "evidence_type": "first_hand_experience",
+        "evidence_type_rationale": "Describes own group trip ('my last group trip... we used Splitwise and every balance was paid...').",
+        "themes": [],
+        "theme_rationale": "Describes a trip that settled promptly; the closing remark about group-trip expectations is not a mapped problem theme.",
+        "difficulty": "clear",
+        "notes": "Non-India context (RS068); used for timing-class coverage only. 'A week' is trip duration: a timing decoy."
+      },
+      "targeting": {
+        "goal": "timing class: fast (the only in-corpus example of same-hour group-trip settlement)",
+        "reason": "Random draw produced no fast item; this is the clearest fast-settlement example in the Splitwise-scoped corpus. Non-India context: RS068 (r/Travel_Hack, USD/non-India-skewed thread) - timing-class coverage only, not an India claim."
+      }
+    },
+    {
+      "id": "G15",
+      "evidence_id": "RE-dfcf8992",
+      "selection": "targeted",
+      "stratum": "targeted",
+      "label_status": "author_confirmed_ai_drafts",
+      "text": "Next time, make sure you settle up within a week. Anything more, and they forget all the fun they had and only remember you asking them money.",
+      "source": {
+        "source_key": "RS049",
+        "url": "https://www.reddit.com/r/AskIndia/comments/1g8msmf/comment/lt0khgh/",
+        "platform": "Reddit — r/AskIndia",
+        "title": "Few friends haven't paid and cleared their Splitwise for a while. How to politely get the money back without hurting them?",
+        "source_type": "forum_comment",
+        "published_date": "2024-10-21"
+      },
+      "provenance": {
+        "evidence_id": "RE-dfcf8992",
+        "source_id": "RS049",
+        "source_type": "forum_comment",
+        "family": "reddit",
+        "relevance": "core",
+        "product_scope": "product_agnostic",
+        "products_mentioned": [],
+        "evidence_tier": "first_hand_public",
+        "independent_experience": true,
+        "published_date": "2024-10-21",
+        "published_relative": null,
+        "store": null,
+        "subreddit": "AskIndia",
+        "article_platform": null,
+        "rating": null,
+        "helpful_count": "1",
+        "app_version": null,
+        "author_key": "a_c4e7fb6ca7d05c5e",
+        "external_id": "t1_lt0khgh",
+        "discussion_id": "reddit-1g8msmf",
+        "url": "https://www.reddit.com/r/AskIndia/comments/1g8msmf/comment/lt0khgh/",
+        "source_title": "Few friends haven't paid and cleared their Splitwise for a while. How to politely get the money back without hurting them?",
+        "source_url": "https://www.reddit.com/r/AskIndia/comments/1g8msmf/few_friends_havent_paid_and_cleared_their",
+        "corpus_stratum": "outside_splitwise_random_frame",
+        "corpus_built_at": "2026-12-24"
+      },
+      "labels": {
+        "timing_category": "within_7",
+        "timing_rationale": "'settle up within a week' = 7 days inclusive.",
+        "evidence_type": "advice",
+        "evidence_type_rationale": "Second-person recommendation ('Next time, make sure you...'), no personal event.",
+        "themes": [
+          "social_discomfort"
+        ],
+        "theme_rationale": "Reason given is relational: after longer, people 'only remember you asking them money' - aversion to chasing / appearing petty. 'Forget the fun' is social memory, not forgetting to pay.",
+        "difficulty": "ambiguous",
+        "notes": "Timing is an advised norm, not observed behaviour. Theme edge (social_discomfort only vs also forgetfulness / group_expectations) flagged at review; author confirmed social_discomfort on 2026-12-25."
+      },
+      "targeting": {
+        "goal": "timing class: within_7; advice-with-duration case",
+        "reason": "Explicit 'within a week' phrasing in response to the same AskIndia thread as G19; product_agnostic scope (outside the Splitwise-scoped random frame)."
+      }
+    },
+    {
+      "id": "G16",
+      "evidence_id": "RE-71f9d7eb",
+      "selection": "targeted",
+      "stratum": "targeted",
+      "label_status": "author_confirmed_ai_drafts",
+      "text": "we 6 people shared 3 rooms in a house.we used splitwise . it ws actually nice .just enter how much you spent and how many people were involved. do it for a week and sit settle by end if week.it tells you how much you owe to each and every person.it is very easy.can even pay thru gpay from that app directly",
+      "source": {
+        "source_key": "RS041",
+        "url": "https://www.reddit.com/r/india/comments/11685ct/comment/j969fpz/",
+        "platform": "Reddit — r/india",
+        "title": "Asked my roommate to repay my money back",
+        "source_type": "forum_comment",
+        "published_date": "2023-02-19"
+      },
+      "provenance": {
+        "evidence_id": "RE-71f9d7eb",
+        "source_id": "RS041",
+        "source_type": "forum_comment",
+        "family": "reddit",
+        "relevance": "core",
+        "product_scope": "multi_product",
+        "products_mentioned": [
+          "splitwise",
+          "gpay"
+        ],
+        "evidence_tier": "first_hand_public",
+        "independent_experience": true,
+        "published_date": "2023-02-19",
+        "published_relative": null,
+        "store": null,
+        "subreddit": "india",
+        "article_platform": null,
+        "rating": null,
+        "helpful_count": "1",
+        "app_version": null,
+        "author_key": "a_7d3c90f366b5ed8f",
+        "external_id": "t1_j969fpz",
+        "discussion_id": "reddit-11685ct",
+        "url": "https://www.reddit.com/r/india/comments/11685ct/comment/j969fpz/",
+        "source_title": "Asked my roommate to repay my money back",
+        "source_url": "https://www.reddit.com/r/india/comments/11685ct/asked_my_roommate_to_repay_my_money_back",
+        "corpus_stratum": "outside_splitwise_random_frame",
+        "corpus_built_at": "2026-12-24"
+      },
+      "labels": {
+        "timing_category": "within_7",
+        "timing_rationale": "'do it for a week and settle by end of week' = settle at 7 days. A competing reading is periodic (a weekly clearing rhythm); labelled within_7 because the text states a single end-of-week horizon (author confirmed within_7 on 2026-12-25).",
+        "evidence_type": "first_hand_experience",
+        "evidence_type_rationale": "Reports own house practice ('we 6 people shared 3 rooms... we used splitwise... it ws actually nice') with an advisory tail.",
+        "themes": [],
+        "theme_rationale": "Positive description and advice; no problem theme is stated. group_expectations is a plausible addition if the weekly settling routine is read as a norm.",
+        "difficulty": "ambiguous",
+        "notes": "Multi-product scope: mentions Splitwise and paying through GPay from the app. Timing edge (within_7 vs periodic) and themes edge ([] vs group_expectations) flagged at review; author confirmed within_7 and [] on 2026-12-25."
+      },
+      "targeting": {
+        "goal": "timing class: within_7 vs periodic boundary (weekly batch settlement)",
+        "reason": "The clearest 'settle by end of week' phrasing in the corpus; multi_product scope (Splitwise + GPay) so outside the Splitwise-scoped random frame."
+      }
+    },
+    {
+      "id": "G17",
+      "evidence_id": "RE-e553e6f9",
+      "selection": "targeted",
+      "stratum": "targeted",
+      "label_status": "author_confirmed_ai_drafts",
+      "text": "My friends LITERALLY insist me to use this app called Splitwise\n\nYou just enter payment stuff and it automatically sets off against payables and shows your balance\n\nEven when I don't use it, they just upload it on my behalf or they remind me that I didn't do it lol.\n\nDo we immediately settle up? Nah, we go out too frequently so monthly once settle pannuvom. Still, we cycle payments among ourselves so balance avvlo varaadhu tbh.",
+      "source": {
+        "source_key": "RS042",
+        "url": "https://www.reddit.com/r/Chennai/comments/15rgw8i/comment/jw8r91t/",
+        "platform": "Reddit — r/Chennai",
+        "title": "Rant post: Why does it hurt for some people to split bills?",
+        "source_type": "forum_comment",
+        "published_date": "2023-08-15"
+      },
+      "provenance": {
+        "evidence_id": "RE-e553e6f9",
+        "source_id": "RS042",
+        "source_type": "forum_comment",
+        "family": "reddit",
+        "relevance": "core",
+        "product_scope": "splitwise",
+        "products_mentioned": [
+          "splitwise"
+        ],
+        "evidence_tier": "first_hand_public",
+        "independent_experience": true,
+        "published_date": "2023-08-15",
+        "published_relative": null,
+        "store": null,
+        "subreddit": "Chennai",
+        "article_platform": null,
+        "rating": null,
+        "helpful_count": "46",
+        "app_version": null,
+        "author_key": "a_b86a503b750f1aa7",
+        "external_id": "t1_jw8r91t",
+        "discussion_id": "reddit-15rgw8i",
+        "url": "https://www.reddit.com/r/Chennai/comments/15rgw8i/comment/jw8r91t/",
+        "source_title": "Rant post: Why does it hurt for some people to split bills?",
+        "source_url": "https://www.reddit.com/r/Chennai/comments/15rgw8i/rant_post_why_does_it_hurt_for_some_people_to",
+        "corpus_stratum": "reddit_core",
+        "corpus_built_at": "2026-12-24"
+      },
+      "labels": {
+        "timing_category": "periodic",
+        "timing_rationale": "'Do we immediately settle up? Nah... monthly once settle pannuvom' = we settle once a month by design. 'Immediately' is negated and must not be read as fast.",
+        "evidence_type": "first_hand_experience",
+        "evidence_type_rationale": "Own group's practice ('My friends insist me to use... we go out too frequently... monthly once settle pannuvom... we cycle payments among ourselves').",
+        "themes": [
+          "group_expectations",
+          "convenience_and_fewer_transfers"
+        ],
+        "theme_rationale": "Monthly settling routine and friends insisting on the app (group expectations); cycling payments so balances stay low (netting / fewer transfers).",
+        "difficulty": "adversarial",
+        "notes": "Adversarial: negated 'immediately'; Tamil-English ('monthly once settle pannuvom' = 'we settle monthly once'; 'balance avvlo varaadhu' = 'balance does not build up')."
+      },
+      "targeting": {
+        "goal": "timing class: periodic; adversarial negated 'immediately'",
+        "reason": "Rhetorical 'Do we immediately settle up? Nah... monthly once settle pannuvom' is the clearest negated-immediate trap and a real monthly clearing rhythm."
+      }
+    },
+    {
+      "id": "G18",
+      "evidence_id": "RE-2945fd36",
+      "selection": "targeted",
+      "stratum": "targeted",
+      "label_status": "author_confirmed_ai_drafts",
+      "text": "You should use splitwise and clear your dues periodically. Avoids awkward conversations like this.",
+      "source": {
+        "source_key": "RS041",
+        "url": "https://www.reddit.com/r/india/comments/11685ct/comment/j95ilqu/",
+        "platform": "Reddit — r/india",
+        "title": "Asked my roommate to repay my money back",
+        "source_type": "forum_comment",
+        "published_date": "2023-02-19"
+      },
+      "provenance": {
+        "evidence_id": "RE-2945fd36",
+        "source_id": "RS041",
+        "source_type": "forum_comment",
+        "family": "reddit",
+        "relevance": "core",
+        "product_scope": "splitwise",
+        "products_mentioned": [
+          "splitwise"
+        ],
+        "evidence_tier": "first_hand_public",
+        "independent_experience": true,
+        "published_date": "2023-02-19",
+        "published_relative": null,
+        "store": null,
+        "subreddit": "india",
+        "article_platform": null,
+        "rating": null,
+        "helpful_count": "88",
+        "app_version": null,
+        "author_key": "a_acfac4619aa53596",
+        "external_id": "t1_j95ilqu",
+        "discussion_id": "reddit-11685ct",
+        "url": "https://www.reddit.com/r/india/comments/11685ct/comment/j95ilqu/",
+        "source_title": "Asked my roommate to repay my money back",
+        "source_url": "https://www.reddit.com/r/india/comments/11685ct/asked_my_roommate_to_repay_my_money_back",
+        "corpus_stratum": "reddit_core",
+        "corpus_built_at": "2026-12-24"
+      },
+      "labels": {
+        "timing_category": "periodic",
+        "timing_rationale": "'clear your dues periodically' describes an intentional recurring clearing rhythm.",
+        "evidence_type": "advice",
+        "evidence_type_rationale": "Second-person recommendation to the OP ('You should use splitwise and clear your dues...').",
+        "themes": [
+          "social_discomfort"
+        ],
+        "theme_rationale": "'Avoids awkward conversations like this' - asking for money is socially awkward.",
+        "difficulty": "ambiguous",
+        "notes": "Advice; timing is a recommended rhythm, not an observed duration."
+      },
+      "targeting": {
+        "goal": "timing class: periodic; advice containing 'periodically'",
+        "reason": "Short advice comment in the same r/india thread as G16 that names 'periodically' plus the awkward-conversation reason."
+      }
+    },
+    {
+      "id": "G19",
+      "evidence_id": "RE-9584df9e",
+      "selection": "targeted",
+      "stratum": "targeted",
+      "label_status": "author_confirmed_ai_drafts",
+      "text": "I have a huge friend circle. For any payment splitting, tracking and settlement, we use Spltwise.\n\nI am a kind of person who generally gets forward to pay for the group (or atleast I used to do earlier). Most of my friends pay back in few weeks, few in months.\n\nBut then there are a few who havent paid me back in a while (>1 year). These expenses are from common expenses we incur whenever we went partying, attended a marriage, etc.\n\nI have tried sending nudges through Spltiwise app and email reminders but no luck. I dont want to look cheap by asking few of friends who owe me couple of thousand bucks at the same time, i want them to clear this up.\n\nI hate the fact that there are people who always gets behind while paying for a group. Worst are those, who doesnt even care for paying back.\n\nAny suggestions guys!",
+      "source": {
+        "source_key": "RS049",
+        "url": "https://www.reddit.com/r/AskIndia/comments/1g8msmf/few_friends_havent_paid_and_cleared_their",
+        "platform": "Reddit — r/AskIndia",
+        "title": "Few friends haven't paid and cleared their Splitwise for a while. How to politely get the money back without hurting them?",
+        "source_type": "forum_thread",
+        "published_date": "2024-10-21"
+      },
+      "provenance": {
+        "evidence_id": "RE-9584df9e",
+        "source_id": "RS049",
+        "source_type": "forum_thread",
+        "family": "reddit",
+        "relevance": "core",
+        "product_scope": "splitwise",
+        "products_mentioned": [
+          "splitwise"
+        ],
+        "evidence_tier": "first_hand_public",
+        "independent_experience": true,
+        "published_date": "2024-10-21",
+        "published_relative": null,
+        "store": null,
+        "subreddit": "AskIndia",
+        "article_platform": null,
+        "rating": null,
+        "helpful_count": "13",
+        "app_version": null,
+        "author_key": "a_6f8a8837f0d0cf2b",
+        "external_id": "1g8msmf:post",
+        "discussion_id": "reddit-1g8msmf",
+        "url": "https://www.reddit.com/r/AskIndia/comments/1g8msmf/few_friends_havent_paid_and_cleared_their",
+        "source_title": "Few friends haven't paid and cleared their Splitwise for a while. How to politely get the money back without hurting them?",
+        "source_url": "https://www.reddit.com/r/AskIndia/comments/1g8msmf/few_friends_havent_paid_and_cleared_their",
+        "corpus_stratum": "reddit_core",
+        "corpus_built_at": "2026-12-24"
+      },
+      "labels": {
+        "timing_category": "after_7",
+        "timing_rationale": "'Most of my friends pay back in few weeks, few in months... a few who haven't paid me back in a while (>1 year)' - all stated durations exceed 7 days.",
+        "evidence_type": "first_hand_experience",
+        "evidence_type_rationale": "Describes own friend circle and own follow-up attempts ('I have tried sending nudges...').",
+        "themes": [
+          "social_discomfort",
+          "trust_and_accountability"
+        ],
+        "theme_rationale": "'I don't want to look cheap by asking' (social discomfort); friends who have not paid for >1 year and 'doesn't even care for paying back' (trust / accountability).",
+        "difficulty": "ambiguous",
+        "notes": "Timing: 'few weeks' is read as more than 7 days (>= 3 weeks); author confirmed after_7 on 2026-12-25. Records nudges 'no luck' and email reminders - relevant to the no-reminders constraint."
+      },
+      "targeting": {
+        "goal": "timing class: after_7; multi-duration post about friends who have not paid",
+        "reason": "The original post behind G15: 'few weeks, few in months... (>1 year)' plus nudges 'no luck', 'email reminders' and 'look cheap'."
+      }
+    },
+    {
+      "id": "G20",
+      "evidence_id": "RE-022da486",
+      "selection": "targeted",
+      "stratum": "targeted",
+      "label_status": "author_confirmed_ai_drafts",
+      "text": "I prefer anyone paying the bill. If you have paid a lot and have liquidity issue, just back off and ask the group to pay, no looking at splitwise always. Update all in splitwise. Settle at the end of the trip.\n\nI have even paid for whole trips and waited till next month for every one to settle (when salary arrives) when I had surplus cash. Trip members would politely ask if its okay to do it before delaying. Some close friends would even disclose upfront that they cash crunch and they would repay on next or next to next month's salary.",
+      "source": {
+        "source_key": "RS069",
+        "url": "https://www.reddit.com/r/personalfinanceindia/comments/1yk0t7c/comment/19u3kzqlbljy9/",
+        "platform": "Reddit — r/personalfinanceindia",
+        "title": "Do you split a shared trip as it happens or settle it at the end?",
+        "source_type": "forum_comment",
+        "published_date": "2026-12-14"
+      },
+      "provenance": {
+        "evidence_id": "RE-022da486",
+        "source_id": "RS069",
+        "source_type": "forum_comment",
+        "family": "reddit",
+        "relevance": "core",
+        "product_scope": "splitwise",
+        "products_mentioned": [
+          "splitwise"
+        ],
+        "evidence_tier": "first_hand_public",
+        "independent_experience": true,
+        "published_date": "2026-12-14",
+        "published_relative": null,
+        "store": null,
+        "subreddit": "personalfinanceindia",
+        "article_platform": null,
+        "rating": null,
+        "helpful_count": "2",
+        "app_version": null,
+        "author_key": "a_bcfeabb3f7dae667",
+        "external_id": "t1_19u3kzqlbljy9",
+        "discussion_id": "reddit-1yk0t7c",
+        "url": "https://www.reddit.com/r/personalfinanceindia/comments/1yk0t7c/comment/19u3kzqlbljy9/",
+        "source_title": "Do you split a shared trip as it happens or settle it at the end?",
+        "source_url": "https://www.reddit.com/r/personalfinanceindia/comments/1yk0t7c/do_you_split_a_shared_trip_as_it_happens_or",
+        "corpus_stratum": "reddit_core",
+        "corpus_built_at": "2026-12-24"
+      },
+      "labels": {
+        "timing_category": "after_7",
+        "timing_rationale": "'waited till next month for every one to settle (when salary arrives)' and 'repay on next or next to next month's salary' = well beyond 7 days. 'Settle at the end of the trip' alone gives no duration.",
+        "evidence_type": "first_hand_experience",
+        "evidence_type_rationale": "Own practice ('I have even paid for whole trips and waited till next month... when I had surplus cash').",
+        "themes": [
+          "cash_flow_constraints"
+        ],
+        "theme_rationale": "Waiting for salary and friends disclosing a cash crunch; repayment on next / next-to-next month's salary.",
+        "difficulty": "clear",
+        "notes": "Delay is explicitly tied to salary timing / liquidity, not unwillingness - supports KF2."
+      },
+      "targeting": {
+        "goal": "timing class: after_7; salary-timed repayment (liquidity, not unwillingness)",
+        "reason": "Explicit 'waited till next month... (when salary arrives)' and 'next or next to next month's salary' - the clearest salary-linked after-7 case in the Splitwise-scoped corpus."
+      }
+    },
+    {
+      "id": "G21",
+      "evidence_id": "RE-73c140e3",
+      "selection": "targeted",
+      "stratum": "targeted",
+      "label_status": "author_confirmed_ai_drafts",
+      "text": "The only reason I would look for an alternative for Splitwise as an Indian would be the daily limits that has been put in place. Even edits are counted as part of those edits.\n\nRecently I was on a trip and I introduced this to my group of friends and it took us 2 days after the trip to just add everything.",
+      "source": {
+        "source_key": "RS055",
+        "url": "https://www.reddit.com/r/developersIndia/comments/1t4d0pu/comment/ok2m2mf/",
+        "platform": "Reddit — r/developersIndia",
+        "title": "6 months building an app to compete with Splitwise in India. What I got wrong.",
+        "source_type": "forum_comment",
+        "published_date": "2026-05-05"
+      },
+      "provenance": {
+        "evidence_id": "RE-73c140e3",
+        "source_id": "RS055",
+        "source_type": "forum_comment",
+        "family": "reddit",
+        "relevance": "core",
+        "product_scope": "splitwise",
+        "products_mentioned": [
+          "splitwise"
+        ],
+        "evidence_tier": "first_hand_public",
+        "independent_experience": true,
+        "published_date": "2026-05-05",
+        "published_relative": null,
+        "store": null,
+        "subreddit": "developersIndia",
+        "article_platform": null,
+        "rating": null,
+        "helpful_count": "18",
+        "app_version": null,
+        "author_key": "a_8a4a24007084d4c0",
+        "external_id": "t1_ok2m2mf",
+        "discussion_id": "reddit-1t4d0pu",
+        "url": "https://www.reddit.com/r/developersIndia/comments/1t4d0pu/comment/ok2m2mf/",
+        "source_title": "6 months building an app to compete with Splitwise in India. What I got wrong.",
+        "source_url": "https://www.reddit.com/r/developersIndia/comments/1t4d0pu/6_months_building_an_app_to_compete_with",
+        "corpus_stratum": "reddit_core",
+        "corpus_built_at": "2026-12-24"
+      },
+      "labels": {
+        "timing_category": "unclear",
+        "timing_rationale": "'took us 2 days after the trip to just add everything' is logging / entry lag, not settlement timing.",
+        "evidence_type": "first_hand_experience",
+        "evidence_type_rationale": "Own trip ('I introduced this to my group of friends and it took us 2 days...').",
+        "themes": [
+          "product_friction"
+        ],
+        "theme_rationale": "Daily limits, edits counted as entries, and slow post-trip entry. incorrect_expense_records (late entries) is a plausible extra theme.",
+        "difficulty": "adversarial",
+        "notes": "Adversarial timing decoy: '2 days' refers to recording after the trip, not repayment."
+      },
+      "targeting": {
+        "goal": "timing decoy: '2 days after the trip to just add everything' is logging lag, not settlement",
+        "reason": "Adversarial numeric-duration decoy ('2 days') attached to recording; shares a thread with G09."
+      }
+    },
+    {
+      "id": "G22",
+      "evidence_id": "RE-742d64d6",
+      "selection": "targeted",
+      "stratum": "targeted",
+      "label_status": "author_confirmed_ai_drafts",
+      "text": "Do you owe money to a mortal enemy? Use splitwise pay! They'll have to download this app, because it's not available on the website. They'll have to provide personal details and connect their bank account (assuming they want the money). Once you send the money, it'll stay \"pending\" for 3-5 business days (yeah yeah yeah, \"it's standard ACH\", but competitors don't make you wait the same way) before they can initiate a withdrawal which will ALSO take 3-5 business days. Well done yall.",
+      "source": {
+        "source_key": "RS006",
+        "url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&hl=en_IN&gl=IN#review-33aaa930-12f5-401c-b09e-63e7c57ce187",
+        "platform": "Google Play — Splitwise (India)",
+        "title": "",
+        "source_type": "app_store_review",
+        "published_date": "2026-06-18"
+      },
+      "provenance": {
+        "evidence_id": "RE-742d64d6",
+        "source_id": "RS006",
+        "source_type": "app_store_review",
+        "family": "app_store_review",
+        "relevance": "core",
+        "product_scope": "splitwise",
+        "products_mentioned": [
+          "splitwise"
+        ],
+        "evidence_tier": "first_hand_public",
+        "independent_experience": true,
+        "published_date": "2026-06-18",
+        "published_relative": null,
+        "store": "Google Play (India)",
+        "subreddit": null,
+        "article_platform": null,
+        "rating": 1,
+        "helpful_count": 1,
+        "app_version": "26.5.5",
+        "author_key": "a_a1eb9233d68ce956",
+        "external_id": "33aaa930-12f5-401c-b09e-63e7c57ce187",
+        "discussion_id": "play-splitwise-33aaa930-12f5-401c-b09e-63e7c57ce187",
+        "url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&hl=en_IN&gl=IN#review-33aaa930-12f5-401c-b09e-63e7c57ce187",
+        "source_title": "Splitwise — public Google Play reviews (India)",
+        "source_url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&hl=en_IN&gl=IN",
+        "corpus_stratum": "review_core",
+        "corpus_built_at": "2026-12-24"
+      },
+      "labels": {
+        "timing_category": "unclear",
+        "timing_rationale": "Payout legs: pending '3-5 business days' then withdrawal '3-5 business days' - the combined 6-10 business days crosses the 7-day boundary, and the delay is a payout/product delay, not debtor settlement.",
+        "evidence_type": "opinion",
+        "evidence_type_rationale": "Sarcastic warning about Splitwise Pay ('Use splitwise pay!') without a clear personal transaction event.",
+        "themes": [
+          "product_friction"
+        ],
+        "theme_rationale": "Payout / withdrawal delays, app-only access, personal details and bank connection required.",
+        "difficulty": "adversarial",
+        "notes": "Adversarial: two 3-5 business-day legs; the range crosses 7 days -> unclear (cf. II-02, II-03). No clear first-person event, so opinion."
+      },
+      "targeting": {
+        "goal": "adversarial payout delay: two 3-5 business-day legs spanning the 7-day boundary",
+        "reason": "The only Splitwise Pay payout-delay review in the corpus; tests payout-delay classification and boundary crossing."
+      }
+    }
+  ]
+}

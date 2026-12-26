@@ -1,0 +1,14 @@
+# Raw collector captures — development-time inputs only, never published.
+# They hold raw public API responses (handles, and e-mail addresses inside comment text).
+data/_fetch_cache/
+data/research_cache/
+data/_bench_comments.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# OS / editor
+.DS_Store
+Thumbs.db

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClearBy — a clarity card for shared-expense notes</title>
+  <meta name="description" content="ClearBy turns a messy group-expense note into a clarity card: structured items, open questions, explicit assumptions, exact balances and a clear-by date from your group's own norm. No reminders, no money movement, no stored notes.">
+  <meta name="theme-color" content="#0f3d2a">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">✓</span>
+        <span class="brand-name">ClearBy</span>
+        <span class="brand-sub">Splitwise study · AI-native MVP</span>
+      </div>
+      <nav class="topnav" aria-label="Page sections">
+        <span id="modePill" class="mode-pill" role="status">Checking reader…</span>
+        <a class="topnav-link" href="#how">How it works</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="intro" aria-labelledby="pageTitle">
+      <p class="kicker">Shared expenses · clarity before payment</p>
+      <h1 id="pageTitle">From a messy group note to a clarity card.</h1>
+      <p class="lede">Paste the kind of note your group keeps in a chat or a notes app. ClearBy reads it into structured lines, asks about what is unclear, states its assumptions, and computes exact balances with a “clear by” date from your group’s own norm. It never sends anything to anyone and never moves money.</p>
+    </section>
+
+    <div class="layout">
+      <section class="panel form-card" aria-labelledby="noteHeading">
+        <h2 id="noteHeading" class="panel-title">Your group note</h2>
+
+        <div id="sampleButtons" class="sample-row" role="group" aria-label="Try a sample note"></div>
+
+        <form id="noteForm" novalidate>
+          <div class="field">
+            <label for="noteInput">Paste or type the note</label>
+            <textarea id="noteInput" name="note" rows="12" maxlength="8000" spellcheck="true" autocomplete="off" autocapitalize="off" aria-describedby="noteHelp noteCounter"></textarea>
+            <p id="noteHelp" class="hint">Use initials like A, B, C for people. Do not paste UPI IDs, phone numbers, emails, bank details or full names — ClearBy rejects notes that look like they contain them.</p>
+            <p id="noteCounter" class="counter">0 / 8,000 characters</p>
+          </div>
+
+          <div class="field">
+            <label for="normSelect">Your group’s usual clearing norm</label>
+            <select id="normSelect" name="norm" aria-describedby="normHelp"></select>
+            <p id="normHelp" class="hint">This becomes the “clear by” date on the card. It is the group’s own checkpoint, not an automatic deadline — nothing is scheduled or sent.</p>
+          </div>
+
+          <div class="field" id="customDateField" hidden>
+            <label for="customDate">Clear-by date</label>
+            <input id="customDate" name="custom_date" type="date" aria-describedby="customDateHelp">
+            <p id="customDateHelp" class="hint">Pick the date your group expects to clear up (today or later, within 12 months).</p>
+          </div>
+
+          <div id="formMessage" class="form-message" role="alert" hidden></div>
+
+          <div class="form-actions">
+            <button id="buildBtn" class="btn btn-primary" type="submit">Build clarity card</button>
+            <button id="clearBtn" class="btn btn-ghost" type="button">Clear</button>
+          </div>
+        </form>
+
+        <p class="privacy-line"><strong>Private by design.</strong> Notes are held in memory for one request only and never stored. <a href="#how">How ClearBy handles your note</a></p>
+      </section>
+
+      <section class="result-area" aria-labelledby="resultRegionLabel" aria-busy="false" id="resultArea">
+        <h2 id="resultRegionLabel" class="visually-hidden">Clarity card</h2>
+        <div id="resultStatus" class="status-region" role="status" aria-live="polite"></div>
+        <div id="resultCard">
+          <div class="panel placeholder" id="placeholderCard">
+            <p class="placeholder-kicker">Clarity card</p>
+            <h3>Nothing to show yet</h3>
+            <p>Paste a note (or pick a sample) and choose your group’s clearing norm. Your card will show:</p>
+            <ul class="plain-list">
+              <li>what the note says in plain words, with every line quoted back to your own text;</li>
+              <li>open questions with ready-made options when something is ambiguous — and no guessing dressed up as fact;</li>
+              <li>balances in exact integer paise, with suggested netting that nobody has to follow;</li>
+              <li>a clear-by date from your group’s norm, with no messages, reminders or payments.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section id="how" class="how" aria-labelledby="howHeading">
+      <p class="kicker">How it works</p>
+      <h2 id="howHeading">A prompted LLM reads the note. Deterministic code does the maths.</h2>
+      <p class="sub">ClearBy is designed so that the language model never decides a balance, a share or a date. It only structures what your note says into JSON; that JSON is checked line by line, then applied by a small ledger written in whole paise.</p>
+
+      <div class="how-grid">
+        <article class="how-card">
+          <h3><span class="step" aria-hidden="true">1</span> One long-lived system prompt</h3>
+          <p>Stable instructions define what to extract (members, items, payments, questions, assumptions, left-out lines), the hard rules (only what the note says, rupee amounts as strings, verbatim quotes, neutral tone) and the JSON-only output contract.</p>
+        </article>
+        <article class="how-card">
+          <h3><span class="step" aria-hidden="true">2</span> Delimited, nonce-tagged context</h3>
+          <p>Your note, your answers and any earlier draft are wrapped in boundary tags that carry a fresh random code for each request, so text inside the note cannot close the block or pose as instructions. The JSON schema travels with every request.</p>
+        </article>
+        <article class="how-card">
+          <h3><span class="step" aria-hidden="true">3</span> Structured output, checked before it is trusted</h3>
+          <p>The reply must be one JSON object. ClearBy checks the shape, parses every amount into integer paise, confirms every quote appears word-for-word in your note, and rejects private-looking text. One repair attempt is allowed; if problems remain, no balances are shown.</p>
+        </article>
+        <article class="how-card">
+          <h3><span class="step" aria-hidden="true">4</span> A ledger in whole paise</h3>
+          <p>Balances are paid − share + payments sent − payments received. Equal splits and weighted splits allocate leftover paise by a fixed rule, so shares always add up to the rupee. “Clear by” comes only from the norm you choose.</p>
+        </article>
+      </div>
+
+      <div class="how-note callout">
+        <h3>What ClearBy will never do</h3>
+        <p>It does not move money, change UPI, send requests, schedule reminders, nudge anyone who owes, or contact anyone in your group. It does not store your note, your card or your answers, and it has no accounts, cookies or database. The only thing you can copy is a neutral summary for your own records.</p>
+      </div>
+
+      <details class="prompt-details" id="promptDetails">
+        <summary>Read the exact system prompt sent to the LLM</summary>
+        <p class="small muted" id="promptMeta">Loading prompt details…</p>
+        <pre id="promptText" tabindex="0">Open this panel to load the system prompt.</pre>
+        <p class="small"><a href="/api/prompt" target="_blank" rel="noopener">/api/prompt</a> returns the same text with its version and SHA-256. <a href="/api/meta" target="_blank" rel="noopener">/api/meta</a> lists limits, norms and the active reader mode. <a href="/api/schema" target="_blank" rel="noopener">/api/schema</a> returns the structured-output schema.</p>
+      </details>
+
+      <div class="how-note callout callout-soft">
+        <h3>Privacy limits you should know</h3>
+        <ul id="privacyList">
+          <li>ClearBy does not store your note, your card or your answers: the server keeps them in memory for one request only.</li>
+          <li>Use initials like A, B, C for people. Notes that look like they contain UPI IDs, phone numbers, long account-like numbers or emails are rejected before anything else happens.</li>
+          <li>In demo mode the note never leaves the ClearBy server. With a live LLM configured, the note is sent to that provider to be read, and the provider’s own data policy applies.</li>
+          <li>Never enter payment credentials, payment screenshots, bank details or group members’ names.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-brand"><strong>ClearBy</strong> · a prototype built for a Splitwise product-management case study. Not affiliated with or endorsed by Splitwise.</p>
+      <ul id="footerDisclaimers" class="footer-list">
+        <li>ClearBy does not move money, change UPI, send requests, schedule reminders or contact anyone in your group.</li>
+        <li>Every balance is calculated by deterministic code in integer paise. The AI only structures the note into JSON.</li>
+        <li>A draft card can include provisional assumptions. Answer the open questions to confirm the split.</li>
+      </ul>
+      <p class="small footer-meta" id="footerMeta">Prototype · no accounts · no database · notes not stored</p>
+    </div>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

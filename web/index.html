@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shared Expense AI Discovery Engine — a seven-mode, traceable research tool for understanding how shared expenses get settled within seven days.">
+  <meta name="color-scheme" content="light">
+  <title>Shared Expense AI Discovery Engine</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div id="app" class="app-shell">
+    <aside class="sidebar" aria-label="Seven modes">
+      <a class="brand" href="#/ingest" aria-label="Shared Expense AI Discovery Engine — Mode 1, Evidence ingestion">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="32" height="32" role="img">
+            <rect x="1" y="1" width="30" height="30" rx="9" fill="#f2b544"/>
+            <path d="M9 20.5c2.2 1.6 4.3 2.4 6.6 2.4 2.8 0 4.6-1.3 4.6-3.3 0-1.8-1.3-2.7-4.5-3.5-3.9-.9-6-2.3-6-5.2C9.7 8 12.2 6 16 6c2.6 0 4.9.7 6.9 2.1l-1.8 2.8c-1.6-1.1-3.3-1.7-5.1-1.7-2.2 0-3.6 1-3.6 2.6 0 1.6 1.2 2.4 4.4 3.2 4.1 1 6.2 2.5 6.2 5.5C23 24 20.4 26 16.3 26c-3 0-5.7-.9-8.2-2.6l.9-2.9Z" fill="#15211e"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Shared Expense</span>
+          <span class="brand-sub">AI Discovery Engine</span>
+        </span>
+      </a>
+
+      <div class="objective-card">
+        <span class="eyebrow eyebrow-side">Business objective</span>
+        <p id="side-objective">Increase the percentage of shared expenses fully settled within seven days.</p>
+      </div>
+
+      <nav id="nav" class="nav" aria-label="The seven modes"></nav>
+
+      <div class="side-foot">
+        <div class="side-status" id="side-engine">Checking engine…</div>
+        <p class="side-note">Public sources only. No reminders, incentives or payment-rail changes.</p>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <main id="main" tabindex="-1">
+        <div id="view" class="view" aria-live="off">
+          <div class="boot-loading">
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Loading the discovery engine…</span>
+          </div>
+        </div>
+      </main>
+      <footer class="site-foot">
+        <span>Shared Expense AI Discovery Engine · seven-mode research engine</span>
+        <span>Public convenience sample — not a market study.</span>
+      </footer>
+    </div>
+  </div>
+
+  <div id="toast-root" class="toast-root" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">This app needs JavaScript enabled. The JSON API is still available at <code>/api/health</code>.</div>
+  </noscript>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

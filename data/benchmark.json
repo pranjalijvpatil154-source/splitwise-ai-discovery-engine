@@ -1,0 +1,615 @@
+{
+  "metadata": {
+    "title": "Held-out human-labelled benchmark",
+    "version": "1.0",
+    "built_at": "2026-12-23T18:25:36+00:00",
+    "label_source": "author_labels",
+    "labeler": "Study author (single labeler). Replace with independent multi-annotator labels and adjudication before production use.",
+    "description": "22 real public comments and app-store reviews held out from the seed corpus. Each item has human labels for settlement timing, evidence type and behavioural themes, plus a rationale and a difficulty tag. A convenience sample, not a representative test set.",
+    "held_out": true,
+    "timing_definition": "fast=0-1 days; within_7=2-7 days inclusive; after_7=8+ days; periodic=intentional recurring rhythm; unclear=no duration, range crossing 7 days, or timing about something else.",
+    "label_notes": [
+      "Timing labels describe what the text states; they never assume a cause or unwillingness to pay.",
+      "Payout, refund and withdrawal delays are classified by the delay itself, without claiming a debtor was late.",
+      "Theme labels are multi-label and may be empty when no problem theme is stated.",
+      "App-store reviews that report the reviewer's own use are labelled first_hand_experience; feature requests, warnings and general complaints without a personal experience event are opinion (forum advice is labelled advice).",
+      "Revision note: B16 was first drafted as advice and corrected to opinion so that the app-store convention is applied consistently. The benchmark was inspected during analyzer development; post-fix agreement is a development result, not a pristine test score."
+    ],
+    "counts": {
+      "examples": 22,
+      "by_timing": {
+        "fast": 2,
+        "within_7": 2,
+        "after_7": 4,
+        "periodic": 5,
+        "unclear": 9
+      },
+      "by_evidence_type": {
+        "first_hand_experience": 16,
+        "advice": 1,
+        "opinion": 4,
+        "commenter_experience": 1
+      },
+      "by_difficulty": {
+        "clear": 10,
+        "ambiguous": 5,
+        "adversarial": 7
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "B01",
+      "source": {
+        "source_key": "S001",
+        "url": "https://news.ycombinator.com/item?id=9786107",
+        "platform": "Hacker News",
+        "title": "Ask HN: How do you get people to pay you back? Tools?",
+        "source_type": "forum_thread",
+        "published_date": "2015-06-26"
+      },
+      "external_id": "9786107",
+      "author_key": "a_5d6679a80f52ede5",
+      "text": "I get people to send me Square Cash right then and there.",
+      "human_labels": {
+        "timing_category": "fast",
+        "timing_rationale": "The author collects repayment “right then and there” (same moment), which is 0 days.",
+        "evidence_type": "first_hand_experience",
+        "evidence_type_rationale": "Reports the author's own practice of getting people to pay on the spot.",
+        "themes": [],
+        "theme_rationale": "Short excerpt; no problem theme is stated (this is a tactic, not a complaint).",
+        "difficulty": "clear",
+        "notes": "A direct fast-settlement behaviour, rare in public feedback."
+      }
+    },
+    {
+      "id": "B02",
+      "source": {
+        "source_key": "S005",
+        "url": "https://news.ycombinator.com/item?id=5340857",
+        "platform": "Hacker News",
+        "title": "GroupMe: Split the Bill",
+        "source_type": "forum_thread",
+        "published_date": "2013-03-07"
+      },
+      "external_id": "5340857",
+      "author_key": "a_38037102759e0f4b",
+      "text": "I eat in large groups often and we only split evenly on occasion. It almost always never happens. To charge per transaction makes this even less useful (to me in particular). I personally find something like Venmo much more practical where one person fronts the bill (and gets rewards/points) while the rest Venmo what they owe on the spot. It's never a fair even split.",
+      "human_labels": {
+        "timing_category": "fast",
+        "timing_rationale": "“The rest Venmo what they owe on the spot” describes immediate (same-day) repayment.",
+        "evidence_type": "first_hand_experience",
+        "evidence_type_rationale": "Describes the author's own group practice (“I eat in large groups often… we… the rest Venmo…”).",
+        "themes": [],
+        "theme_rationale": "Prefers a payment method; no shared-expense problem theme is claimed.",
+        "difficulty": "clear",
+        "notes": "“On the spot” is settlement timing, not a product feature description."
+      }
+    },
+    {
+      "id": "B03",
+      "source": {
+        "source_key": "S201",
+        "url": "https://apps.apple.com/us/app/splitwise/id458023433",
+        "platform": "Apple App Store · Splitwise (US)",
+        "title": "Splitwise — public App Store reviews (United States)",
+        "source_type": "app_store_review",
+        "published_date": "2026-10-15"
+      },
+      "external_id": "14669468970",
+      "author_key": "a_cedb91675ff5d4d2",
+      "text": "Was trying to use it for rent and realized that you cannot withdraw more than a certain amount to your bank account (seems like 2000) which means I have to cover rent because I can’t withdraw for a week the full amount. This has never been an issue with Venmo so I am deleting this app and going back to that. As well paywall features have killed this app",
+      "human_labels": {
+        "timing_category": "within_7",
+        "timing_rationale": "The author says they cannot withdraw the full amount “for a week” (7 days), delaying access to their own money.",
+        "evidence_type": "first_hand_experience",
+        "evidence_type_rationale": "The reviewer reports their own rent situation and attempted withdrawal.",
+        "themes": [
+          "product_friction"
+        ],
+        "theme_rationale": "Withdrawal cap and paywall features block the money movement; the app adds steps/delays.",
+        "difficulty": "clear",
+        "notes": "Payout/withdrawal delay, not a debtor being late."
+      }
+    },
+    {
+      "id": "B04",
+      "source": {
+        "source_key": "S203",
+        "url": "https://apps.apple.com/gb/app/splitwise/id458023433",
+        "platform": "Apple App Store · Splitwise (UK)",
+        "title": "Splitwise — public App Store reviews (United Kingdom)",
+        "source_type": "app_store_review",
+        "published_date": "2026-11-25"
+      },
+      "external_id": "14832793379",
+      "author_key": "a_fec4fb8427331c48",
+      "text": "A friend transferred money to my account- I don’t have bank linked, but info on the site says if be able to withdraw funds when appear on the app. It’s been a week and no money has appeared.",
+      "human_labels": {
+        "timing_category": "within_7",
+        "timing_rationale": "One week since a friend's transfer and the funds have still not appeared; at the 7-day boundary and still unsettled.",
+        "evidence_type": "first_hand_experience",
+        "evidence_type_rationale": "The reviewer describes their own account and missing transfer.",
+        "themes": [
+          "product_friction"
+        ],
+        "theme_rationale": "Confusing withdrawal/visibility information and missing funds in the app.",
+        "difficulty": "ambiguous",
+        "notes": "Unsettled at day 7; still inside the within-7 window rather than after-7 (duration has not yet exceeded seven days)."
+      }
+    },
+    {
+      "id": "B05",
+      "source": {
+        "source_key": "S201",
+        "url": "https://apps.apple.com/us/app/splitwise/id458023433",
+        "platform": "Apple App Store · Splitwise (US)",
+        "title": "Splitwise — public App Store reviews (United States)",
+        "source_type": "app_store_review",
+        "published_date": "2026-08-18"
+      },
+      "external_id": "14443759689",
+      "author_key": "a_87e2662b492bb18d",
+      "text": "It took me over 4 weeks to withdraw $2000 from Splitwise because they cap your weekly withdrawal limit. So essentially this app held my money hostage for a month while I had to slowly withdraw it. Ridiculous amount of ads and paywalls make it unusable.",
+      "human_labels": {
+        "timing_category": "after_7",
+        "timing_rationale": "“Over 4 weeks” (about a month) to withdraw $2,000 because of a weekly withdrawal cap.",
+        "evidence_type": "first_hand_experience",
+        "evidence_type_rationale": "The reviewer reports their own withdrawal experience.",
+        "themes": [
+          "product_friction",
+          "trust_and_accountability"
+        ],
+        "theme_rationale": "Withdrawal cap / payout delay is product friction; “held my money hostage” expresses lost trust.",
+        "difficulty": "clear",
+        "notes": "Payout delay; no debtor behaviour is implied."
+      }
+    },
+    {
+      "id": "B06",
+      "source": {
+        "source_key": "S201",
+        "url": "https://apps.apple.com/us/app/splitwise/id458023433",
+        "platform": "Apple App Store · Splitwise (US)",
+        "title": "Splitwise — public App Store reviews (United States)",
+        "source_type": "app_store_review",
+        "published_date": "2026-09-17"
+      },
+      "external_id": "14561015566",
+      "author_key": "a_e12f7bea1e29fb42",
+      "text": "I used to love splitwise, but they seem to have put a limit on how much of your money you can transfer to your own bank account. The whole point of this app to collect from friends on a big expense and then easily put the money back in your account. On my recent transaction, it’ll take me three weeks to get my own money back. I’m sure this lets them earn interest on your money for longer, and buried in the small print. But I feel very scammed right now.",
+      "human_labels": {
+        "timing_category": "after_7",
+        "timing_rationale": "“Three weeks” to get their own money back from a recent transaction.",
+        "evidence_type": "first_hand_experience",
+        "evidence_type_rationale": "The reviewer describes their own recent transfer experience.",
+        "themes": [
+          "product_friction",
+          "trust_and_accountability"
+        ],
+        "theme_rationale": "Transfer limit delays access to funds; “I feel very scammed”, interest and small-print suspicion signal distrust.",
+        "difficulty": "clear",
+        "notes": "The reviewer speculates about the company's motive; the label only records the concern, not its truth."
+      }
+    },
+    {
+      "id": "B07",
+      "source": {
+        "source_key": "S007",
+        "url": "https://news.ycombinator.com/item?id=14834654",
+        "platform": "Hacker News",
+        "title": "Thanks to Venmo, We Now All Know How Cheap Our Friends Are",
+        "source_type": "forum_thread",
+        "published_date": "2017-07-23"
+      },
+      "external_id": "14834654",
+      "author_key": "a_22f86104f53f680b",
+      "text": "Probably variable. I've said a few times that I can't afford to go out, and had friends offer to pay (to be paid back if/when I can afford it), and it never really bothered me (I was extremely grateful to have such good friends TBH). I did make sure to pay them back when I could (a few months later), and when I had a bit more money a few years later made sure to buy them all a few rounds of drinks though.",
+      "human_labels": {
+        "timing_category": "after_7",
+        "timing_rationale": "Friends covered the author, who “made sure to pay them back when I could (a few months later)”.",
+        "evidence_type": "first_hand_experience",
+        "evidence_type_rationale": "The commenter reports their own experience of being covered and repaying.",
+        "themes": [
+          "cash_flow_constraints"
+        ],
+        "theme_rationale": "Repayment waited until the author could afford it; no unwillingness or social discomfort is reported.",
+        "difficulty": "clear",
+        "notes": "Delayed repayment tied to ability to pay, not intent."
+      }
+    },
+    {
+      "id": "B08",
+      "source": {
+        "source_key": "S007",
+        "url": "https://news.ycombinator.com/item?id=14835395",
+        "platform": "Hacker News",
+        "title": "Thanks to Venmo, We Now All Know How Cheap Our Friends Are",
+        "source_type": "forum_thread",
+        "published_date": "2017-07-24"
+      },
+      "external_id": "14835395",
+      "author_key": "a_40f3e1eaf69e1356",
+      "text": "I used to be a big fan venmo as a cash/check replacement, until a friend needed some emergency cash. Tried to venmo them, both accounts ended up being frozen for over a week. A check + USPS would have been 6 days faster.",
+      "human_labels": {
+        "timing_category": "after_7",
+        "timing_rationale": "A Venmo transfer was blocked for “over a week” by frozen accounts; the author says a cheque by post would have been 6 days faster.",
+        "evidence_type": "first_hand_experience",
+        "evidence_type_rationale": "The commenter reports their own failed attempt to send money to a friend.",
+        "themes": [
+          "product_friction"
+        ],
+        "theme_rationale": "Payment-rail account freeze blocked the transfer; the issue is the payment path, not a person.",
+        "difficulty": "ambiguous",
+        "notes": "Rail failure rather than debtor lateness; still a >7-day delay in money reaching the recipient."
+      }
+    },
+    {
+      "id": "B09",
+      "source": {
+        "source_key": "S203",
+        "url": "https://apps.apple.com/gb/app/splitwise/id458023433",
+        "platform": "Apple App Store · Splitwise (UK)",
+        "title": "Splitwise — public App Store reviews (United Kingdom)",
+        "source_type": "app_store_review",
+        "published_date": "2026-03-01"
+      },
+      "external_id": "13801707046",
+      "author_key": "a_66ba1664e4b0d8a0",
+      "text": "Splitwise makes tracking bills with my housemate straight forward. The monthly reminder to settle up saves me being late in this informal arrangement.",
+      "human_labels": {
+        "timing_category": "periodic",
+        "timing_rationale": "A monthly settle-up rhythm (prompted by the monthly reminder) is described as intentional and helpful.",
+        "evidence_type": "first_hand_experience",
+        "evidence_type_rationale": "The reviewer describes their own arrangement with a housemate.",
+        "themes": [
+          "forgetfulness"
+        ],
+        "theme_rationale": "The reminder prevents the reviewer from being late; the mechanism is memory/visibility.",
+        "difficulty": "ambiguous",
+        "notes": "No single repayment duration is given; the recurring monthly rhythm is the timing evidence."
+      }
+    },
+    {
+      "id": "B10",
+      "source": {
+        "source_key": "S204",
+        "url": "https://apps.apple.com/us/app/tricount-split-settle-bills/id349866256",
+        "platform": "Apple App Store · Tricount (US)",
+        "title": "Tricount — public App Store reviews (United States)",
+        "source_type": "app_store_review",
+        "published_date": "2023-05-06"
+      },
+      "external_id": "9899485596",
+      "author_key": "a_8c546f5987577633",
+      "text": "Went on a vacation with friends and instead of constantly venmoing we were able to just throw expenses in the app and do it all at once in the end. Super easy and convenient to use. Started using with my roommates and we just pay back our balances at the end of each month. Overall a great and genius app!",
+      "human_labels": {
+        "timing_category": "periodic",
+        "timing_rationale": "The reviewer and roommates “pay back our balances at the end of each month” — an intentional monthly rhythm.",
+        "evidence_type": "first_hand_experience",
+        "evidence_type_rationale": "The reviewer reports their own vacation and roommate usage.",
+        "themes": [
+          "convenience_and_fewer_transfers"
+        ],
+        "theme_rationale": "Batches expenses instead of “constantly venmoing”, settling once at the end of the month.",
+        "difficulty": "ambiguous",
+        "notes": "“All at once in the end” for the trip is not periodic by itself; the monthly roommate rhythm decides the label."
+      }
+    },
+    {
+      "id": "B11",
+      "source": {
+        "source_key": "S008",
+        "url": "https://news.ycombinator.com/item?id=22130019",
+        "platform": "Hacker News",
+        "title": "What happened to Mint?",
+        "source_type": "forum_thread",
+        "published_date": "2020-01-23"
+      },
+      "external_id": "22130019",
+      "author_key": "a_9d969c7eaa80052d",
+      "text": "Does anyone have a suggestion for a finance/budgeting app that's easy to use for splitting costs? My girlfriend and I don't have joined finances, but we do generally split everything down the middle. So most things are \"I pay with my card, tally it up, then you Venmo me your half at the end of the month.\" I'm currently using YNAB and then split each relevant transaction, but it's very very tedious.",
+      "human_labels": {
+        "timing_category": "periodic",
+        "timing_rationale": "The couple's routine is “I pay with my card, tally it up, then you Venmo me your half at the end of the month”.",
+        "evidence_type": "first_hand_experience",
+        "evidence_type_rationale": "The commenter describes their own relationship finances and budgeting routine.",
+        "themes": [
+          "convenience_and_fewer_transfers",
+          "product_friction"
+        ],
+        "theme_rationale": "Tallying up and paying once a month batches transfers; manually splitting each transaction in YNAB is called “very very tedious”.",
+        "difficulty": "clear",
+        "notes": "Monthly rhythm applies to this specific routine, not every periodic example."
+      }
+    },
+    {
+      "id": "B12",
+      "source": {
+        "source_key": "S007",
+        "url": "https://news.ycombinator.com/item?id=14834148",
+        "platform": "Hacker News",
+        "title": "Thanks to Venmo, We Now All Know How Cheap Our Friends Are",
+        "source_type": "forum_thread",
+        "published_date": "2017-07-23"
+      },
+      "external_id": "14834148",
+      "author_key": "a_0fceb15aaad1efa8",
+      "text": "A few friends and I had dinner together every Wednesday at Tied House. I made a website to split the bill and track debt, so that every week whoever owed the most money to everyone paid the bill. The levels of debt stayed pretty low. https://github.com/AustinWise/DinnerKillPoints/ The heart of the system is a bill splitter: https://github.com/AustinWise/DinnerKillPoints/blob/db54eec9... And some simple graph algorithms to analyze the debt-graph and render the results with GraphViz: https://github.com/AustinWise/DinnerKillPoints/blob/db54eec9...",
+      "human_labels": {
+        "timing_category": "periodic",
+        "timing_rationale": "Every week, whoever owed the most paid the Wednesday dinner bill — a recurring weekly settlement routine.",
+        "evidence_type": "first_hand_experience",
+        "evidence_type_rationale": "The commenter built the website and describes their own friend group's practice.",
+        "themes": [
+          "group_expectations",
+          "convenience_and_fewer_transfers"
+        ],
+        "theme_rationale": "A group rule (“whoever owed the most… paid the bill”) keeps debt low by netting instead of individual transfers.",
+        "difficulty": "clear",
+        "notes": "Settlement by offsetting against the bill, not cash transfers."
+      }
+    },
+    {
+      "id": "B13",
+      "source": {
+        "source_key": "S008",
+        "url": "https://news.ycombinator.com/item?id=22131217",
+        "platform": "Hacker News",
+        "title": "What happened to Mint?",
+        "source_type": "forum_thread",
+        "published_date": "2020-01-23"
+      },
+      "external_id": "22131217",
+      "author_key": "a_6fd7fb20628c4506",
+      "text": "Splitwise would work, but another way would be to tag everything that needs to be split, and then to compare the sums at the end of the month. Basically make the \"tally it up\" part automatic. The nice thing about manual entry, and using Splitwise, would be that you could pull out your phone and say \"your turn to pay\" and treat it like a balancing act instead of transferring money. Whoever is behind, pays today.",
+      "human_labels": {
+        "timing_category": "periodic",
+        "timing_rationale": "Proposes comparing tagged sums “at the end of the month”, a recurring monthly reconciliation.",
+        "evidence_type": "advice",
+        "evidence_type_rationale": "Suggests a method to others (“another way would be…”); no first-person experience event.",
+        "themes": [
+          "convenience_and_fewer_transfers",
+          "group_expectations"
+        ],
+        "theme_rationale": "“Balancing act instead of transferring money” offsets debts; “your turn to pay / whoever is behind, pays today” is a group rule.",
+        "difficulty": "ambiguous",
+        "notes": "Advice, so the timing describes a proposed rhythm rather than an observed repayment."
+      }
+    },
+    {
+      "id": "B14",
+      "source": {
+        "source_key": "S201",
+        "url": "https://apps.apple.com/us/app/splitwise/id458023433",
+        "platform": "Apple App Store · Splitwise (US)",
+        "title": "Splitwise — public App Store reviews (United States)",
+        "source_type": "app_store_review",
+        "published_date": "2026-09-12"
+      },
+      "external_id": "14541420560",
+      "author_key": "a_e298d1605d3420ce",
+      "text": "I made a payment outside of Splitwise. Splitwise sent me my monthly balance and at the bottom of the email provided instructions on how to “settle up” payments made outside of the app. There is no clear “settle up” option AND the help does not bring up articles on how to “settle up” or “managing payments done outside of the app”. Thanks to the follow up from the Splitwise developers, this issue is now resolved.",
+      "human_labels": {
+        "timing_category": "unclear",
+        "timing_rationale": "No settlement duration is stated; “monthly balance” is the email cadence, not how long a payment took.",
+        "evidence_type": "first_hand_experience",
+        "evidence_type_rationale": "The reviewer describes their own out-of-app payment and support interaction.",
+        "themes": [
+          "product_friction"
+        ],
+        "theme_rationale": "No clear settle-up option and unhelpful help articles for payments made outside the app.",
+        "difficulty": "adversarial",
+        "notes": "“Monthly” is a reminder/email frequency, not a settlement rhythm."
+      }
+    },
+    {
+      "id": "B15",
+      "source": {
+        "source_key": "S203",
+        "url": "https://apps.apple.com/gb/app/splitwise/id458023433",
+        "platform": "Apple App Store · Splitwise (UK)",
+        "title": "Splitwise — public App Store reviews (United Kingdom)",
+        "source_type": "app_store_review",
+        "published_date": "2026-06-08"
+      },
+      "external_id": "14158226925",
+      "author_key": "a_5327d7662c5a9806",
+      "text": "I first used Splitwise years ago and mainly for mates holidays. It was great for splitting and working stuff out. It seems times have changed. Now EVERY member of a group needs a subscription. So this means say you go away with 8 mates, they all need a Splitwise Pro membership, otherwise you’re limited to adding a few per day. Realistically it’ll take the best part of a week to put all your expenses in. \nIf this were say a one off fee, I’d have paid it and that works for a casual user like myself. \nI like the app and if they came up with something a bit fairer rather than £4-5 a month - a really large amount of money and that’s £32- £40 for a group of 8 people, I’d have been ok with that. I can’t see myself using this again. Shame",
+      "human_labels": {
+        "timing_category": "unclear",
+        "timing_rationale": "“Best part of a week” refers to how long it takes to enter all expenses under the daily entry limit, not to repayment.",
+        "evidence_type": "first_hand_experience",
+        "evidence_type_rationale": "The reviewer reports their own past and expected use of the app.",
+        "themes": [
+          "product_friction"
+        ],
+        "theme_rationale": "Per-member subscription requirement and daily entry limits make recording laborious.",
+        "difficulty": "adversarial",
+        "notes": "Recording delay must not be classified as settlement timing."
+      }
+    },
+    {
+      "id": "B16",
+      "source": {
+        "source_key": "S201",
+        "url": "https://apps.apple.com/us/app/splitwise/id458023433",
+        "platform": "Apple App Store · Splitwise (US)",
+        "title": "Splitwise — public App Store reviews (United States)",
+        "source_type": "app_store_review",
+        "published_date": "2026-10-28"
+      },
+      "external_id": "14722606439",
+      "author_key": "a_d8467c86e359cad1",
+      "text": "good for figuring out who owes who what in the end but don’t pay the person through the app, will take at least 5 days up to weeks to withdraw the funds.",
+      "human_labels": {
+        "timing_category": "unclear",
+        "timing_rationale": "The stated withdrawal delay is “at least 5 days up to weeks”, a range that spans the seven-day boundary.",
+        "evidence_type": "opinion",
+        "evidence_type_rationale": "An app-store review that warns other users not to pay through the app; under the app-store convention a review with no personal experience event is opinion (not forum advice).",
+        "themes": [
+          "product_friction"
+        ],
+        "theme_rationale": "Slow in-app withdrawal path; the reviewer recommends paying the person outside the app.",
+        "difficulty": "adversarial",
+        "notes": "A range that crosses seven days must stay unclear rather than being forced into within_7 or after_7."
+      }
+    },
+    {
+      "id": "B17",
+      "source": {
+        "source_key": "S202",
+        "url": "https://apps.apple.com/in/app/splitwise/id458023433",
+        "platform": "Apple App Store · Splitwise (India)",
+        "title": "Splitwise — public App Store reviews (India)",
+        "source_type": "app_store_review",
+        "published_date": "2026-01-13"
+      },
+      "external_id": "13628739437",
+      "author_key": "a_96101ab99530cc9c",
+      "text": "4 settlements a day is rubbish, if you don’t want to make your app paid - at least don’t call yourself Free App. You have not improved your app at all & asking for premium, you could have added more features but you did not. Paying only for split is stupidity.",
+      "human_labels": {
+        "timing_category": "unclear",
+        "timing_rationale": "“A day” is the free daily allowance of entries/settlements, not the duration of a settlement.",
+        "evidence_type": "opinion",
+        "evidence_type_rationale": "A complaint and critique of the free limits and subscription model; no personal experience event.",
+        "themes": [
+          "product_friction"
+        ],
+        "theme_rationale": "Daily free limits and premium paywall are product friction.",
+        "difficulty": "adversarial",
+        "notes": "Contains the word “settlements” next to “a day”; still not settlement timing."
+      }
+    },
+    {
+      "id": "B18",
+      "source": {
+        "source_key": "S202",
+        "url": "https://apps.apple.com/in/app/splitwise/id458023433",
+        "platform": "Apple App Store · Splitwise (India)",
+        "title": "Splitwise — public App Store reviews (India)",
+        "source_type": "app_store_review",
+        "published_date": "2025-11-01"
+      },
+      "external_id": "13341026874",
+      "author_key": "a_4127bf6218de1f15",
+      "text": "Good app to maintain your monthly expenses and group among friends. \nFew features I feel could be added\n1. No feature to add Recurring expenses like rent to new group every month\n2. Once settled there is no option to see the history of group expenses\n\nPlease improve the app",
+      "human_labels": {
+        "timing_category": "unclear",
+        "timing_rationale": "“Every month” describes rent frequency and a desired recurring-expense feature; no repayment duration is stated.",
+        "evidence_type": "opinion",
+        "evidence_type_rationale": "Feature request and evaluation (“Few features I feel could be added”); no personal experience event.",
+        "themes": [
+          "product_friction"
+        ],
+        "theme_rationale": "Missing recurring-expense support and no history view after settling are missing product functionality.",
+        "difficulty": "clear",
+        "notes": "Has a first-person pronoun (“I feel”) but is a feature request, not a first-hand experience event; the deterministic App Store rule is expected to over-predict first-hand here."
+      }
+    },
+    {
+      "id": "B19",
+      "source": {
+        "source_key": "S005",
+        "url": "https://news.ycombinator.com/item?id=5342354",
+        "platform": "Hacker News",
+        "title": "GroupMe: Split the Bill",
+        "source_type": "forum_thread",
+        "published_date": "2013-03-08"
+      },
+      "external_id": "5342354",
+      "author_key": "a_bd0c65073acb0f9b",
+      "text": "Yeah, really. For one, no one in the house carries cash, and no one wants to - that was even more true in college when a lot was paid for via campus ID. Not everyone has transportation to an ATM, either. More importantly though, when people are splitting bills more than twice a week (often with different subsets of the group), getting paid back isn't just a pain, it gets to be a source of tension in the house - really quickly no one wants to split bills, because no one wants to have to harass their friends about money. With the bill split app, the person who pays racks up reward points on their credit card, and all they have to do is type in how much everyone owes, and that's the end of it. Everyone else clicks a button and they're paid up.",
+      "human_labels": {
+        "timing_category": "unclear",
+        "timing_rationale": "No settlement duration is stated; “more than twice a week” is how often bills are split, and “clicks a button and they're paid up” describes a product flow without a time.",
+        "evidence_type": "commenter_experience",
+        "evidence_type_rationale": "A generic third-person observation about housemates (“no one in the house…”, “when people are splitting bills…”); no personal experience event is reported.",
+        "themes": [
+          "social_discomfort"
+        ],
+        "theme_rationale": "Getting paid back becomes “a source of tension in the house” and people do not want to “harass their friends about money”.",
+        "difficulty": "adversarial",
+        "notes": "“More than twice a week” is expense frequency, not a settlement cadence; the claimed app benefit is not taken as evidence of actual timing."
+      }
+    },
+    {
+      "id": "B20",
+      "source": {
+        "source_key": "S007",
+        "url": "https://news.ycombinator.com/item?id=14834676",
+        "platform": "Hacker News",
+        "title": "Thanks to Venmo, We Now All Know How Cheap Our Friends Are",
+        "source_type": "forum_thread",
+        "published_date": "2017-07-23"
+      },
+      "external_id": "14834676",
+      "author_key": "a_0f34c96ee1933eaf",
+      "text": "I live in a transplant city dominated by young professionals. Multiple roommates (paying for utilities, grocery shopping together, house-shopping), many nights out a week with friends, etc. all yield to a multitude of spotting cash/credit for everyone. The only assholes are the ones who freeload often. venmo keeps everyone in check. What is your neck of the woods, partner?",
+      "human_labels": {
+        "timing_category": "unclear",
+        "timing_rationale": "“Many nights out a week” describes how often the author goes out, not how long repayment takes.",
+        "evidence_type": "first_hand_experience",
+        "evidence_type_rationale": "The commenter describes their own city, roommates and nights out (“I live…”).",
+        "themes": [
+          "trust_and_accountability"
+        ],
+        "theme_rationale": "Freeloaders are called out (“The only assholes are the ones who freeload often”) and Venmo is said to keep everyone in check.",
+        "difficulty": "adversarial",
+        "notes": "A weekly activity frequency must not be read as weekly settlement."
+      }
+    },
+    {
+      "id": "B21",
+      "source": {
+        "source_key": "S204",
+        "url": "https://apps.apple.com/us/app/tricount-split-settle-bills/id349866256",
+        "platform": "Apple App Store · Tricount (US)",
+        "title": "Tricount — public App Store reviews (United States)",
+        "source_type": "app_store_review",
+        "published_date": "2026-06-06"
+      },
+      "external_id": "14152302505",
+      "author_key": "a_253c338ca248ea75",
+      "text": "I loved everything about this app until I realized that it was NOT calculating the final figure correctly. If two people take a trip and person A pays $100 and person B pays $50, the app says person B owes person A $50. That is not correct. Once the balance of $50 is paid, person A has paid $50 and person B has paid $100. The app should be taking $100-$50=$50.00 and dividing that total in half. Half of $50 is $25. That is what person B owes. Now both parties have paid $75. The app is doing the math wrong and one of the parties is getting screwed. Please fix it, so it can be worthy of the 5 stars people are giving it. It gets more complicated when you add more people. Please",
+      "human_labels": {
+        "timing_category": "unclear",
+        "timing_rationale": "No settlement duration is stated; “once the balance of $50 is paid” is a hypothetical illustration of the calculation error.",
+        "evidence_type": "first_hand_experience",
+        "evidence_type_rationale": "The reviewer reports their own trip and what they discovered about the app's calculation.",
+        "themes": [
+          "incorrect_expense_records"
+        ],
+        "theme_rationale": "The reviewer argues the split calculation is mathematically wrong and “one of the parties is getting screwed”.",
+        "difficulty": "clear",
+        "notes": "The label records the reported miscalculation, not whether the reviewer's arithmetic is itself right."
+      }
+    },
+    {
+      "id": "B22",
+      "source": {
+        "source_key": "S005",
+        "url": "https://news.ycombinator.com/item?id=5340614",
+        "platform": "Hacker News",
+        "title": "GroupMe: Split the Bill",
+        "source_type": "forum_thread",
+        "published_date": "2013-03-07"
+      },
+      "external_id": "5340614",
+      "author_key": "a_cdce84514bab045c",
+      "text": "What's the problem that this is solving? Paying friends with credit cards isn't the way to go. Cash, if you don't have this week (it happens) I'll /you'll wait for a week or x weeks. People hang with people with similar values so it's extremely rare for friends to screw friends and when that happens, it happens once.",
+      "human_labels": {
+        "timing_category": "unclear",
+        "timing_rationale": "“Wait for a week or x weeks” is a hypothetical, open-ended range that spans the seven-day boundary; no actual repayment is reported.",
+        "evidence_type": "opinion",
+        "evidence_type_rationale": "A general argument about paying friends in cash (“isn't the way to go”); “I'll /you'll wait” is hypothetical, not a reported experience.",
+        "themes": [
+          "cash_flow_constraints"
+        ],
+        "theme_rationale": "Waiting to be paid is tied to not having money “this week”; the remark that friends rarely “screw friends” is reassurance, not a reliability complaint.",
+        "difficulty": "adversarial",
+        "notes": "Open-ended range and hypothetical scenario: must stay unclear rather than within_7 or after_7."
+      }
+    }
+  ]
+}

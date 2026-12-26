@@ -1,0 +1,3492 @@
+{
+  "metadata": {
+    "title": "Splitwise golden set - deterministic engine evaluation (author-confirmed labels)",
+    "evaluated_at": "2026-12-25T12:32:35+00:00",
+    "golden_set_version": "1.0",
+    "golden_set_built_at": "2026-12-25",
+    "label_source": "author_confirmed_ai_drafts",
+    "labeler": "AI assistant drafted the labels from the verbatim excerpt using the engine taxonomy; the study author reviewed the 22 draft labels (excerpt, labels and flags) and confirmed all 22 as drafted on 2026-12-25. Single labeler; no independent second annotator; not blind hand-labelling from scratch.",
+    "author_verified": true,
+    "author_verified_at": "2026-12-25T12:29:52+00:00",
+    "status": "FINAL for golden set v1.0. The 22 labels were AI-drafted from the verbatim excerpts, then reviewed and confirmed as drafted by the study author on 2026-12-25 (all 22 items, no label changes; single labeler, no independent second annotator). Results are not persisted to data/engine.db. Any later label or rule change is a new version with a before/after note.",
+    "engine_mode": "deterministic_heuristic",
+    "use_llm": false,
+    "llm_calls": 0,
+    "persisted_in_db": false,
+    "tuned_on_golden_set": false,
+    "framing": "Splitwise",
+    "sha256": {
+      "engine/analyzer.py": "f1563c35655ab38f79bbe4c07638f85b397cb6f4ec4907270e2d7a9e02b6174b",
+      "engine/config.py": "270c13aeca50787ffae9522c546aaa643f9d6b3c451154e037b77c2eef2815c0",
+      "engine/evaluation.py": "e66de8334e12eb6de4691214a3d471315e1a58fd17cb9a1ac4b205457cb67c68",
+      "scripts/build_golden_set.py": "ec70235a5918075b0ce865fb643d0e6f8431eec310665a8083999a196fcba3ee",
+      "data/research_golden_set.json": "ecf41d4ceef771d3172b360218a7ccaac1a1ee961766301026f00bce4d436811"
+    },
+    "caveats": [
+      "Labels were AI-drafted from verbatim text and then confirmed as drafted by the study author on 2026-12-25 (single labeler, no label changes). There is no independent second annotator and no inter-annotator agreement; the confirmation is not blind hand-labelling from scratch.",
+      "Small non-probability sample (22): no prevalence or population accuracy claims.",
+      "13/22 items are one random draw from a complaint-skewed public corpus and all 13 carry timing label unclear; 9/22 are targeted for timing-class coverage / adversarial value and are not random.",
+      "Per-class n is tiny (fast 1, within_7 2, after_7 2, periodic 2, unclear 15): per-class figures are descriptive only.",
+      "The analyzer was frozen before this set was drawn; it was not tuned on the golden set. Any later rule change must be logged as a before/after revision.",
+      "G14 is non-India context (RS068); G15 is product_agnostic scope; G16 is multi_product scope.",
+      "Results measure agreement with the author-confirmed labels, not whether settlement timing causes any outcome."
+    ]
+  },
+  "summary": {
+    "n": 22,
+    "timing": {
+      "correct": 19,
+      "n": 22,
+      "pct": 86.4,
+      "ci95": {
+        "low_pct": 66.7,
+        "high_pct": 95.3,
+        "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+      }
+    },
+    "evidence_type": {
+      "correct": 15,
+      "n": 22,
+      "pct": 68.2,
+      "ci95": {
+        "low_pct": 47.3,
+        "high_pct": 83.6,
+        "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+      }
+    },
+    "themes_exact": {
+      "correct": 10,
+      "n": 22,
+      "pct": 45.5,
+      "ci95": {
+        "low_pct": 26.9,
+        "high_pct": 65.3,
+        "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+      }
+    },
+    "outcomes": {
+      "agreement": 6,
+      "partial": 13,
+      "disagreement": 3,
+      "error": 0
+    },
+    "outcome_pct": {
+      "agreement": 27.3,
+      "partial": 59.1,
+      "disagreement": 13.6,
+      "error": 0.0
+    },
+    "theme_overlap": {
+      "exact": 10,
+      "partial": 1,
+      "disjoint": 11
+    },
+    "macro_jaccard_pct": 48.5
+  },
+  "by_selection": [
+    {
+      "key": "stratified_random",
+      "label": "Stratified random (13)",
+      "n": 13,
+      "timing": {
+        "correct": 13,
+        "n": 13,
+        "pct": 100.0,
+        "ci95": {
+          "low_pct": 77.2,
+          "high_pct": 100.0,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "evidence_type": {
+        "correct": 6,
+        "n": 13,
+        "pct": 46.2,
+        "ci95": {
+          "low_pct": 23.2,
+          "high_pct": 70.9,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "themes_exact": {
+        "correct": 5,
+        "n": 13,
+        "pct": 38.5,
+        "ci95": {
+          "low_pct": 17.7,
+          "high_pct": 64.5,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "outcomes": {
+        "agreement": 3,
+        "partial": 10,
+        "disagreement": 0,
+        "error": 0
+      },
+      "outcome_pct": {
+        "agreement": 23.1,
+        "partial": 76.9,
+        "disagreement": 0.0,
+        "error": 0.0
+      },
+      "theme_overlap": {
+        "exact": 5,
+        "partial": 0,
+        "disjoint": 8
+      },
+      "macro_jaccard_pct": 38.5,
+      "example_ids": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12",
+        "G13"
+      ]
+    },
+    {
+      "key": "targeted",
+      "label": "Targeted (9)",
+      "n": 9,
+      "timing": {
+        "correct": 6,
+        "n": 9,
+        "pct": 66.7,
+        "ci95": {
+          "low_pct": 35.4,
+          "high_pct": 87.9,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "evidence_type": {
+        "correct": 9,
+        "n": 9,
+        "pct": 100.0,
+        "ci95": {
+          "low_pct": 70.1,
+          "high_pct": 100.0,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "themes_exact": {
+        "correct": 5,
+        "n": 9,
+        "pct": 55.6,
+        "ci95": {
+          "low_pct": 26.7,
+          "high_pct": 81.1,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "outcomes": {
+        "agreement": 3,
+        "partial": 3,
+        "disagreement": 3,
+        "error": 0
+      },
+      "outcome_pct": {
+        "agreement": 33.3,
+        "partial": 33.3,
+        "disagreement": 33.3,
+        "error": 0.0
+      },
+      "theme_overlap": {
+        "exact": 5,
+        "partial": 1,
+        "disjoint": 3
+      },
+      "macro_jaccard_pct": 63.0,
+      "example_ids": [
+        "G14",
+        "G15",
+        "G16",
+        "G17",
+        "G18",
+        "G19",
+        "G20",
+        "G21",
+        "G22"
+      ]
+    }
+  ],
+  "by_stratum": [
+    {
+      "key": "review_core",
+      "label": "review_core",
+      "n": 5,
+      "timing": {
+        "correct": 5,
+        "n": 5,
+        "pct": 100.0,
+        "ci95": {
+          "low_pct": 56.6,
+          "high_pct": 100.0,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "evidence_type": {
+        "correct": 2,
+        "n": 5,
+        "pct": 40.0,
+        "ci95": {
+          "low_pct": 11.8,
+          "high_pct": 76.9,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "themes_exact": {
+        "correct": 3,
+        "n": 5,
+        "pct": 60.0,
+        "ci95": {
+          "low_pct": 23.1,
+          "high_pct": 88.2,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "outcomes": {
+        "agreement": 2,
+        "partial": 3,
+        "disagreement": 0,
+        "error": 0
+      },
+      "outcome_pct": {
+        "agreement": 40.0,
+        "partial": 60.0,
+        "disagreement": 0.0,
+        "error": 0.0
+      },
+      "theme_overlap": {
+        "exact": 3,
+        "partial": 0,
+        "disjoint": 2
+      },
+      "macro_jaccard_pct": 60.0,
+      "example_ids": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05"
+      ]
+    },
+    {
+      "key": "review_adjacent",
+      "label": "review_adjacent",
+      "n": 1,
+      "timing": {
+        "correct": 1,
+        "n": 1,
+        "pct": 100.0,
+        "ci95": {
+          "low_pct": 20.7,
+          "high_pct": 100.0,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "evidence_type": {
+        "correct": 1,
+        "n": 1,
+        "pct": 100.0,
+        "ci95": {
+          "low_pct": 20.7,
+          "high_pct": 100.0,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "themes_exact": {
+        "correct": 1,
+        "n": 1,
+        "pct": 100.0,
+        "ci95": {
+          "low_pct": 20.7,
+          "high_pct": 100.0,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "outcomes": {
+        "agreement": 1,
+        "partial": 0,
+        "disagreement": 0,
+        "error": 0
+      },
+      "outcome_pct": {
+        "agreement": 100.0,
+        "partial": 0.0,
+        "disagreement": 0.0,
+        "error": 0.0
+      },
+      "theme_overlap": {
+        "exact": 1,
+        "partial": 0,
+        "disjoint": 0
+      },
+      "macro_jaccard_pct": 100.0,
+      "example_ids": [
+        "G06"
+      ]
+    },
+    {
+      "key": "reddit_core",
+      "label": "reddit_core",
+      "n": 5,
+      "timing": {
+        "correct": 5,
+        "n": 5,
+        "pct": 100.0,
+        "ci95": {
+          "low_pct": 56.6,
+          "high_pct": 100.0,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "evidence_type": {
+        "correct": 3,
+        "n": 5,
+        "pct": 60.0,
+        "ci95": {
+          "low_pct": 23.1,
+          "high_pct": 88.2,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "themes_exact": {
+        "correct": 1,
+        "n": 5,
+        "pct": 20.0,
+        "ci95": {
+          "low_pct": 3.6,
+          "high_pct": 62.4,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "outcomes": {
+        "agreement": 0,
+        "partial": 5,
+        "disagreement": 0,
+        "error": 0
+      },
+      "outcome_pct": {
+        "agreement": 0.0,
+        "partial": 100.0,
+        "disagreement": 0.0,
+        "error": 0.0
+      },
+      "theme_overlap": {
+        "exact": 1,
+        "partial": 0,
+        "disjoint": 4
+      },
+      "macro_jaccard_pct": 20.0,
+      "example_ids": [
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11"
+      ]
+    },
+    {
+      "key": "youtube",
+      "label": "youtube",
+      "n": 1,
+      "timing": {
+        "correct": 1,
+        "n": 1,
+        "pct": 100.0,
+        "ci95": {
+          "low_pct": 20.7,
+          "high_pct": 100.0,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "evidence_type": {
+        "correct": 0,
+        "n": 1,
+        "pct": 0.0,
+        "ci95": {
+          "low_pct": 0.0,
+          "high_pct": 79.3,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "themes_exact": {
+        "correct": 0,
+        "n": 1,
+        "pct": 0.0,
+        "ci95": {
+          "low_pct": 0.0,
+          "high_pct": 79.3,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "outcomes": {
+        "agreement": 0,
+        "partial": 1,
+        "disagreement": 0,
+        "error": 0
+      },
+      "outcome_pct": {
+        "agreement": 0.0,
+        "partial": 100.0,
+        "disagreement": 0.0,
+        "error": 0.0
+      },
+      "theme_overlap": {
+        "exact": 0,
+        "partial": 0,
+        "disjoint": 1
+      },
+      "macro_jaccard_pct": 0.0,
+      "example_ids": [
+        "G12"
+      ]
+    },
+    {
+      "key": "news",
+      "label": "news",
+      "n": 1,
+      "timing": {
+        "correct": 1,
+        "n": 1,
+        "pct": 100.0,
+        "ci95": {
+          "low_pct": 20.7,
+          "high_pct": 100.0,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "evidence_type": {
+        "correct": 0,
+        "n": 1,
+        "pct": 0.0,
+        "ci95": {
+          "low_pct": 0.0,
+          "high_pct": 79.3,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "themes_exact": {
+        "correct": 0,
+        "n": 1,
+        "pct": 0.0,
+        "ci95": {
+          "low_pct": 0.0,
+          "high_pct": 79.3,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "outcomes": {
+        "agreement": 0,
+        "partial": 1,
+        "disagreement": 0,
+        "error": 0
+      },
+      "outcome_pct": {
+        "agreement": 0.0,
+        "partial": 100.0,
+        "disagreement": 0.0,
+        "error": 0.0
+      },
+      "theme_overlap": {
+        "exact": 0,
+        "partial": 0,
+        "disjoint": 1
+      },
+      "macro_jaccard_pct": 0.0,
+      "example_ids": [
+        "G13"
+      ]
+    },
+    {
+      "key": "targeted",
+      "label": "targeted",
+      "n": 9,
+      "timing": {
+        "correct": 6,
+        "n": 9,
+        "pct": 66.7,
+        "ci95": {
+          "low_pct": 35.4,
+          "high_pct": 87.9,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "evidence_type": {
+        "correct": 9,
+        "n": 9,
+        "pct": 100.0,
+        "ci95": {
+          "low_pct": 70.1,
+          "high_pct": 100.0,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "themes_exact": {
+        "correct": 5,
+        "n": 9,
+        "pct": 55.6,
+        "ci95": {
+          "low_pct": 26.7,
+          "high_pct": 81.1,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "outcomes": {
+        "agreement": 3,
+        "partial": 3,
+        "disagreement": 3,
+        "error": 0
+      },
+      "outcome_pct": {
+        "agreement": 33.3,
+        "partial": 33.3,
+        "disagreement": 33.3,
+        "error": 0.0
+      },
+      "theme_overlap": {
+        "exact": 5,
+        "partial": 1,
+        "disjoint": 3
+      },
+      "macro_jaccard_pct": 63.0,
+      "example_ids": [
+        "G14",
+        "G15",
+        "G16",
+        "G17",
+        "G18",
+        "G19",
+        "G20",
+        "G21",
+        "G22"
+      ]
+    }
+  ],
+  "by_source_type": [
+    {
+      "key": "app_store_review",
+      "label": "app_store_review",
+      "n": 7,
+      "timing": {
+        "correct": 7,
+        "n": 7,
+        "pct": 100.0,
+        "ci95": {
+          "low_pct": 64.6,
+          "high_pct": 100.0,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "evidence_type": {
+        "correct": 4,
+        "n": 7,
+        "pct": 57.1,
+        "ci95": {
+          "low_pct": 25.0,
+          "high_pct": 84.2,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "themes_exact": {
+        "correct": 4,
+        "n": 7,
+        "pct": 57.1,
+        "ci95": {
+          "low_pct": 25.0,
+          "high_pct": 84.2,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "outcomes": {
+        "agreement": 3,
+        "partial": 4,
+        "disagreement": 0,
+        "error": 0
+      },
+      "outcome_pct": {
+        "agreement": 42.9,
+        "partial": 57.1,
+        "disagreement": 0.0,
+        "error": 0.0
+      },
+      "theme_overlap": {
+        "exact": 4,
+        "partial": 0,
+        "disjoint": 3
+      },
+      "macro_jaccard_pct": 57.1,
+      "example_ids": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G22"
+      ]
+    },
+    {
+      "key": "forum_comment",
+      "label": "forum_comment",
+      "n": 11,
+      "timing": {
+        "correct": 9,
+        "n": 11,
+        "pct": 81.8,
+        "ci95": {
+          "low_pct": 52.3,
+          "high_pct": 94.9,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "evidence_type": {
+        "correct": 9,
+        "n": 11,
+        "pct": 81.8,
+        "ci95": {
+          "low_pct": 52.3,
+          "high_pct": 94.9,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "themes_exact": {
+        "correct": 6,
+        "n": 11,
+        "pct": 54.5,
+        "ci95": {
+          "low_pct": 28.0,
+          "high_pct": 78.7,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "outcomes": {
+        "agreement": 3,
+        "partial": 6,
+        "disagreement": 2,
+        "error": 0
+      },
+      "outcome_pct": {
+        "agreement": 27.3,
+        "partial": 54.5,
+        "disagreement": 18.2,
+        "error": 0.0
+      },
+      "theme_overlap": {
+        "exact": 6,
+        "partial": 0,
+        "disjoint": 5
+      },
+      "macro_jaccard_pct": 54.5,
+      "example_ids": [
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G14",
+        "G15",
+        "G16",
+        "G17",
+        "G18",
+        "G20",
+        "G21"
+      ]
+    },
+    {
+      "key": "forum_thread",
+      "label": "forum_thread",
+      "n": 2,
+      "timing": {
+        "correct": 1,
+        "n": 2,
+        "pct": 50.0,
+        "ci95": {
+          "low_pct": 9.5,
+          "high_pct": 90.5,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "evidence_type": {
+        "correct": 2,
+        "n": 2,
+        "pct": 100.0,
+        "ci95": {
+          "low_pct": 34.2,
+          "high_pct": 100.0,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "themes_exact": {
+        "correct": 0,
+        "n": 2,
+        "pct": 0.0,
+        "ci95": {
+          "low_pct": 0.0,
+          "high_pct": 65.8,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "outcomes": {
+        "agreement": 0,
+        "partial": 1,
+        "disagreement": 1,
+        "error": 0
+      },
+      "outcome_pct": {
+        "agreement": 0.0,
+        "partial": 50.0,
+        "disagreement": 50.0,
+        "error": 0.0
+      },
+      "theme_overlap": {
+        "exact": 0,
+        "partial": 1,
+        "disjoint": 1
+      },
+      "macro_jaccard_pct": 33.3,
+      "example_ids": [
+        "G11",
+        "G19"
+      ]
+    },
+    {
+      "key": "youtube_comment",
+      "label": "youtube_comment",
+      "n": 1,
+      "timing": {
+        "correct": 1,
+        "n": 1,
+        "pct": 100.0,
+        "ci95": {
+          "low_pct": 20.7,
+          "high_pct": 100.0,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "evidence_type": {
+        "correct": 0,
+        "n": 1,
+        "pct": 0.0,
+        "ci95": {
+          "low_pct": 0.0,
+          "high_pct": 79.3,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "themes_exact": {
+        "correct": 0,
+        "n": 1,
+        "pct": 0.0,
+        "ci95": {
+          "low_pct": 0.0,
+          "high_pct": 79.3,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "outcomes": {
+        "agreement": 0,
+        "partial": 1,
+        "disagreement": 0,
+        "error": 0
+      },
+      "outcome_pct": {
+        "agreement": 0.0,
+        "partial": 100.0,
+        "disagreement": 0.0,
+        "error": 0.0
+      },
+      "theme_overlap": {
+        "exact": 0,
+        "partial": 0,
+        "disjoint": 1
+      },
+      "macro_jaccard_pct": 0.0,
+      "example_ids": [
+        "G12"
+      ]
+    },
+    {
+      "key": "news_article",
+      "label": "news_article",
+      "n": 1,
+      "timing": {
+        "correct": 1,
+        "n": 1,
+        "pct": 100.0,
+        "ci95": {
+          "low_pct": 20.7,
+          "high_pct": 100.0,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "evidence_type": {
+        "correct": 0,
+        "n": 1,
+        "pct": 0.0,
+        "ci95": {
+          "low_pct": 0.0,
+          "high_pct": 79.3,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "themes_exact": {
+        "correct": 0,
+        "n": 1,
+        "pct": 0.0,
+        "ci95": {
+          "low_pct": 0.0,
+          "high_pct": 79.3,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "outcomes": {
+        "agreement": 0,
+        "partial": 1,
+        "disagreement": 0,
+        "error": 0
+      },
+      "outcome_pct": {
+        "agreement": 0.0,
+        "partial": 100.0,
+        "disagreement": 0.0,
+        "error": 0.0
+      },
+      "theme_overlap": {
+        "exact": 0,
+        "partial": 0,
+        "disjoint": 1
+      },
+      "macro_jaccard_pct": 0.0,
+      "example_ids": [
+        "G13"
+      ]
+    }
+  ],
+  "by_difficulty": [
+    {
+      "key": "clear",
+      "label": "clear",
+      "n": 6,
+      "timing": {
+        "correct": 5,
+        "n": 6,
+        "pct": 83.3,
+        "ci95": {
+          "low_pct": 43.6,
+          "high_pct": 97.0,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "evidence_type": {
+        "correct": 3,
+        "n": 6,
+        "pct": 50.0,
+        "ci95": {
+          "low_pct": 18.8,
+          "high_pct": 81.2,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "themes_exact": {
+        "correct": 4,
+        "n": 6,
+        "pct": 66.7,
+        "ci95": {
+          "low_pct": 30.0,
+          "high_pct": 90.3,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "outcomes": {
+        "agreement": 2,
+        "partial": 3,
+        "disagreement": 1,
+        "error": 0
+      },
+      "outcome_pct": {
+        "agreement": 33.3,
+        "partial": 50.0,
+        "disagreement": 16.7,
+        "error": 0.0
+      },
+      "theme_overlap": {
+        "exact": 4,
+        "partial": 0,
+        "disjoint": 2
+      },
+      "macro_jaccard_pct": 66.7,
+      "example_ids": [
+        "G01",
+        "G02",
+        "G04",
+        "G06",
+        "G14",
+        "G20"
+      ]
+    },
+    {
+      "key": "ambiguous",
+      "label": "ambiguous",
+      "n": 12,
+      "timing": {
+        "correct": 10,
+        "n": 12,
+        "pct": 83.3,
+        "ci95": {
+          "low_pct": 55.2,
+          "high_pct": 95.3,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "evidence_type": {
+        "correct": 9,
+        "n": 12,
+        "pct": 75.0,
+        "ci95": {
+          "low_pct": 46.8,
+          "high_pct": 91.1,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "themes_exact": {
+        "correct": 4,
+        "n": 12,
+        "pct": 33.3,
+        "ci95": {
+          "low_pct": 13.8,
+          "high_pct": 60.9,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "outcomes": {
+        "agreement": 3,
+        "partial": 7,
+        "disagreement": 2,
+        "error": 0
+      },
+      "outcome_pct": {
+        "agreement": 25.0,
+        "partial": 58.3,
+        "disagreement": 16.7,
+        "error": 0.0
+      },
+      "theme_overlap": {
+        "exact": 4,
+        "partial": 1,
+        "disjoint": 7
+      },
+      "macro_jaccard_pct": 38.9,
+      "example_ids": [
+        "G03",
+        "G05",
+        "G07",
+        "G08",
+        "G10",
+        "G11",
+        "G12",
+        "G13",
+        "G15",
+        "G16",
+        "G18",
+        "G19"
+      ]
+    },
+    {
+      "key": "adversarial",
+      "label": "adversarial",
+      "n": 4,
+      "timing": {
+        "correct": 4,
+        "n": 4,
+        "pct": 100.0,
+        "ci95": {
+          "low_pct": 51.0,
+          "high_pct": 100.0,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "evidence_type": {
+        "correct": 3,
+        "n": 4,
+        "pct": 75.0,
+        "ci95": {
+          "low_pct": 30.1,
+          "high_pct": 95.4,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "themes_exact": {
+        "correct": 2,
+        "n": 4,
+        "pct": 50.0,
+        "ci95": {
+          "low_pct": 15.0,
+          "high_pct": 85.0,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "outcomes": {
+        "agreement": 1,
+        "partial": 3,
+        "disagreement": 0,
+        "error": 0
+      },
+      "outcome_pct": {
+        "agreement": 25.0,
+        "partial": 75.0,
+        "disagreement": 0.0,
+        "error": 0.0
+      },
+      "theme_overlap": {
+        "exact": 2,
+        "partial": 0,
+        "disjoint": 2
+      },
+      "macro_jaccard_pct": 50.0,
+      "example_ids": [
+        "G09",
+        "G17",
+        "G21",
+        "G22"
+      ]
+    }
+  ],
+  "by_gold_timing": [
+    {
+      "key": "fast",
+      "label": "fast",
+      "n": 1,
+      "timing": {
+        "correct": 1,
+        "n": 1,
+        "pct": 100.0,
+        "ci95": {
+          "low_pct": 20.7,
+          "high_pct": 100.0,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "evidence_type": {
+        "correct": 1,
+        "n": 1,
+        "pct": 100.0,
+        "ci95": {
+          "low_pct": 20.7,
+          "high_pct": 100.0,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "themes_exact": {
+        "correct": 1,
+        "n": 1,
+        "pct": 100.0,
+        "ci95": {
+          "low_pct": 20.7,
+          "high_pct": 100.0,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "outcomes": {
+        "agreement": 1,
+        "partial": 0,
+        "disagreement": 0,
+        "error": 0
+      },
+      "outcome_pct": {
+        "agreement": 100.0,
+        "partial": 0.0,
+        "disagreement": 0.0,
+        "error": 0.0
+      },
+      "theme_overlap": {
+        "exact": 1,
+        "partial": 0,
+        "disjoint": 0
+      },
+      "macro_jaccard_pct": 100.0,
+      "example_ids": [
+        "G14"
+      ]
+    },
+    {
+      "key": "within_7",
+      "label": "within_7",
+      "n": 2,
+      "timing": {
+        "correct": 2,
+        "n": 2,
+        "pct": 100.0,
+        "ci95": {
+          "low_pct": 34.2,
+          "high_pct": 100.0,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "evidence_type": {
+        "correct": 2,
+        "n": 2,
+        "pct": 100.0,
+        "ci95": {
+          "low_pct": 34.2,
+          "high_pct": 100.0,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "themes_exact": {
+        "correct": 1,
+        "n": 2,
+        "pct": 50.0,
+        "ci95": {
+          "low_pct": 9.5,
+          "high_pct": 90.5,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "outcomes": {
+        "agreement": 1,
+        "partial": 1,
+        "disagreement": 0,
+        "error": 0
+      },
+      "outcome_pct": {
+        "agreement": 50.0,
+        "partial": 50.0,
+        "disagreement": 0.0,
+        "error": 0.0
+      },
+      "theme_overlap": {
+        "exact": 1,
+        "partial": 0,
+        "disjoint": 1
+      },
+      "macro_jaccard_pct": 50.0,
+      "example_ids": [
+        "G15",
+        "G16"
+      ]
+    },
+    {
+      "key": "after_7",
+      "label": "after_7",
+      "n": 2,
+      "timing": {
+        "correct": 0,
+        "n": 2,
+        "pct": 0.0,
+        "ci95": {
+          "low_pct": 0.0,
+          "high_pct": 65.8,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "evidence_type": {
+        "correct": 2,
+        "n": 2,
+        "pct": 100.0,
+        "ci95": {
+          "low_pct": 34.2,
+          "high_pct": 100.0,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "themes_exact": {
+        "correct": 1,
+        "n": 2,
+        "pct": 50.0,
+        "ci95": {
+          "low_pct": 9.5,
+          "high_pct": 90.5,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "outcomes": {
+        "agreement": 0,
+        "partial": 0,
+        "disagreement": 2,
+        "error": 0
+      },
+      "outcome_pct": {
+        "agreement": 0.0,
+        "partial": 0.0,
+        "disagreement": 100.0,
+        "error": 0.0
+      },
+      "theme_overlap": {
+        "exact": 1,
+        "partial": 1,
+        "disjoint": 0
+      },
+      "macro_jaccard_pct": 83.3,
+      "example_ids": [
+        "G19",
+        "G20"
+      ]
+    },
+    {
+      "key": "periodic",
+      "label": "periodic",
+      "n": 2,
+      "timing": {
+        "correct": 1,
+        "n": 2,
+        "pct": 50.0,
+        "ci95": {
+          "low_pct": 9.5,
+          "high_pct": 90.5,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "evidence_type": {
+        "correct": 2,
+        "n": 2,
+        "pct": 100.0,
+        "ci95": {
+          "low_pct": 34.2,
+          "high_pct": 100.0,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "themes_exact": {
+        "correct": 1,
+        "n": 2,
+        "pct": 50.0,
+        "ci95": {
+          "low_pct": 9.5,
+          "high_pct": 90.5,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "outcomes": {
+        "agreement": 0,
+        "partial": 1,
+        "disagreement": 1,
+        "error": 0
+      },
+      "outcome_pct": {
+        "agreement": 0.0,
+        "partial": 50.0,
+        "disagreement": 50.0,
+        "error": 0.0
+      },
+      "theme_overlap": {
+        "exact": 1,
+        "partial": 0,
+        "disjoint": 1
+      },
+      "macro_jaccard_pct": 50.0,
+      "example_ids": [
+        "G17",
+        "G18"
+      ]
+    },
+    {
+      "key": "unclear",
+      "label": "unclear",
+      "n": 15,
+      "timing": {
+        "correct": 15,
+        "n": 15,
+        "pct": 100.0,
+        "ci95": {
+          "low_pct": 79.6,
+          "high_pct": 100.0,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "evidence_type": {
+        "correct": 8,
+        "n": 15,
+        "pct": 53.3,
+        "ci95": {
+          "low_pct": 30.1,
+          "high_pct": 75.2,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "themes_exact": {
+        "correct": 6,
+        "n": 15,
+        "pct": 40.0,
+        "ci95": {
+          "low_pct": 19.8,
+          "high_pct": 64.3,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "outcomes": {
+        "agreement": 4,
+        "partial": 11,
+        "disagreement": 0,
+        "error": 0
+      },
+      "outcome_pct": {
+        "agreement": 26.7,
+        "partial": 73.3,
+        "disagreement": 0.0,
+        "error": 0.0
+      },
+      "theme_overlap": {
+        "exact": 6,
+        "partial": 0,
+        "disjoint": 9
+      },
+      "macro_jaccard_pct": 40.0,
+      "example_ids": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11",
+        "G12",
+        "G13",
+        "G21",
+        "G22"
+      ]
+    }
+  ],
+  "by_gold_evidence_type": [
+    {
+      "key": "first_hand_experience",
+      "label": "first_hand_experience",
+      "n": 13,
+      "timing": {
+        "correct": 11,
+        "n": 13,
+        "pct": 84.6,
+        "ci95": {
+          "low_pct": 57.8,
+          "high_pct": 95.7,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "evidence_type": {
+        "correct": 11,
+        "n": 13,
+        "pct": 84.6,
+        "ci95": {
+          "low_pct": 57.8,
+          "high_pct": 95.7,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "themes_exact": {
+        "correct": 6,
+        "n": 13,
+        "pct": 46.2,
+        "ci95": {
+          "low_pct": 23.2,
+          "high_pct": 70.9,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "outcomes": {
+        "agreement": 5,
+        "partial": 6,
+        "disagreement": 2,
+        "error": 0
+      },
+      "outcome_pct": {
+        "agreement": 38.5,
+        "partial": 46.2,
+        "disagreement": 15.4,
+        "error": 0.0
+      },
+      "theme_overlap": {
+        "exact": 6,
+        "partial": 1,
+        "disjoint": 6
+      },
+      "macro_jaccard_pct": 51.3,
+      "example_ids": [
+        "G03",
+        "G05",
+        "G07",
+        "G08",
+        "G11",
+        "G12",
+        "G13",
+        "G14",
+        "G16",
+        "G17",
+        "G19",
+        "G20",
+        "G21"
+      ]
+    },
+    {
+      "key": "advice",
+      "label": "advice",
+      "n": 4,
+      "timing": {
+        "correct": 3,
+        "n": 4,
+        "pct": 75.0,
+        "ci95": {
+          "low_pct": 30.1,
+          "high_pct": 95.4,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "evidence_type": {
+        "correct": 2,
+        "n": 4,
+        "pct": 50.0,
+        "ci95": {
+          "low_pct": 15.0,
+          "high_pct": 85.0,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "themes_exact": {
+        "correct": 2,
+        "n": 4,
+        "pct": 50.0,
+        "ci95": {
+          "low_pct": 15.0,
+          "high_pct": 85.0,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "outcomes": {
+        "agreement": 0,
+        "partial": 3,
+        "disagreement": 1,
+        "error": 0
+      },
+      "outcome_pct": {
+        "agreement": 0.0,
+        "partial": 75.0,
+        "disagreement": 25.0,
+        "error": 0.0
+      },
+      "theme_overlap": {
+        "exact": 2,
+        "partial": 0,
+        "disjoint": 2
+      },
+      "macro_jaccard_pct": 50.0,
+      "example_ids": [
+        "G09",
+        "G10",
+        "G15",
+        "G18"
+      ]
+    },
+    {
+      "key": "opinion",
+      "label": "opinion",
+      "n": 5,
+      "timing": {
+        "correct": 5,
+        "n": 5,
+        "pct": 100.0,
+        "ci95": {
+          "low_pct": 56.6,
+          "high_pct": 100.0,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "evidence_type": {
+        "correct": 2,
+        "n": 5,
+        "pct": 40.0,
+        "ci95": {
+          "low_pct": 11.8,
+          "high_pct": 76.9,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "themes_exact": {
+        "correct": 2,
+        "n": 5,
+        "pct": 40.0,
+        "ci95": {
+          "low_pct": 11.8,
+          "high_pct": 76.9,
+          "note": "Wilson 95% interval; with a small convenience sample it is wide and does not remove sampling bias."
+        }
+      },
+      "outcomes": {
+        "agreement": 1,
+        "partial": 4,
+        "disagreement": 0,
+        "error": 0
+      },
+      "outcome_pct": {
+        "agreement": 20.0,
+        "partial": 80.0,
+        "disagreement": 0.0,
+        "error": 0.0
+      },
+      "theme_overlap": {
+        "exact": 2,
+        "partial": 0,
+        "disjoint": 3
+      },
+      "macro_jaccard_pct": 40.0,
+      "example_ids": [
+        "G01",
+        "G02",
+        "G04",
+        "G06",
+        "G22"
+      ]
+    }
+  ],
+  "timing_confusion_matrix": {
+    "labels": [
+      "fast",
+      "within_7",
+      "after_7",
+      "periodic",
+      "unclear"
+    ],
+    "label_names": {
+      "fast": "Fast (0–1 day)",
+      "within_7": "Within 7 days",
+      "after_7": "After 7 days",
+      "periodic": "Periodic by design",
+      "unclear": "Unclear"
+    },
+    "rows_gold": {
+      "fast": {
+        "fast": 1,
+        "within_7": 0,
+        "after_7": 0,
+        "periodic": 0,
+        "unclear": 0
+      },
+      "within_7": {
+        "fast": 0,
+        "within_7": 2,
+        "after_7": 0,
+        "periodic": 0,
+        "unclear": 0
+      },
+      "after_7": {
+        "fast": 0,
+        "within_7": 0,
+        "after_7": 0,
+        "periodic": 0,
+        "unclear": 2
+      },
+      "periodic": {
+        "fast": 0,
+        "within_7": 0,
+        "after_7": 0,
+        "periodic": 1,
+        "unclear": 1
+      },
+      "unclear": {
+        "fast": 0,
+        "within_7": 0,
+        "after_7": 0,
+        "periodic": 0,
+        "unclear": 15
+      }
+    },
+    "row_totals": {
+      "fast": 1,
+      "within_7": 2,
+      "after_7": 2,
+      "periodic": 2,
+      "unclear": 15
+    },
+    "col_totals": {
+      "fast": 1,
+      "within_7": 2,
+      "after_7": 0,
+      "periodic": 1,
+      "unclear": 18
+    },
+    "correct": 19,
+    "note": "Rows are human labels; columns are engine predictions. Off-diagonal cells are the errors listed in the examples table."
+  },
+  "theme_metrics": {
+    "micro": {
+      "tp": 8,
+      "fp": 5,
+      "fn": 15,
+      "precision_pct": 61.5,
+      "recall_pct": 34.8,
+      "f1_pct": 44.4,
+      "n_theme_labels": 23,
+      "note": "Micro-averaged over (example, theme) pairs. Empty theme sets count as correct when the engine also predicts none."
+    },
+    "per_theme": [
+      {
+        "theme": "social_discomfort",
+        "label": "Social discomfort",
+        "gold": 3,
+        "predicted": 3,
+        "tp": 2,
+        "fp": 1,
+        "fn": 1,
+        "precision_pct": 66.7,
+        "recall_pct": 66.7
+      },
+      {
+        "theme": "cash_flow_constraints",
+        "label": "Cash-flow constraints",
+        "gold": 1,
+        "predicted": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision_pct": 100.0,
+        "recall_pct": 100.0
+      },
+      {
+        "theme": "forgetfulness",
+        "label": "Forgetfulness",
+        "gold": 1,
+        "predicted": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision_pct": null,
+        "recall_pct": 0.0
+      },
+      {
+        "theme": "incorrect_expense_records",
+        "label": "Incorrect expense records",
+        "gold": 2,
+        "predicted": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision_pct": null,
+        "recall_pct": 0.0
+      },
+      {
+        "theme": "group_expectations",
+        "label": "Group expectations",
+        "gold": 5,
+        "predicted": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 5,
+        "precision_pct": 0.0,
+        "recall_pct": 0.0
+      },
+      {
+        "theme": "trust_and_accountability",
+        "label": "Trust and accountability",
+        "gold": 1,
+        "predicted": 3,
+        "tp": 1,
+        "fp": 2,
+        "fn": 0,
+        "precision_pct": 33.3,
+        "recall_pct": 100.0
+      },
+      {
+        "theme": "convenience_and_fewer_transfers",
+        "label": "Convenience and fewer transfers",
+        "gold": 1,
+        "predicted": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision_pct": null,
+        "recall_pct": 0.0
+      },
+      {
+        "theme": "product_friction",
+        "label": "Product friction",
+        "gold": 9,
+        "predicted": 5,
+        "tp": 4,
+        "fp": 1,
+        "fn": 5,
+        "precision_pct": 80.0,
+        "recall_pct": 44.4
+      }
+    ],
+    "exact_set_matches": 10,
+    "macro_jaccard_pct": 48.5
+  },
+  "theme_capture": {
+    "social_discomfort": {
+      "gold_ids": [
+        "G15",
+        "G18",
+        "G19"
+      ],
+      "predicted_ids": [
+        "G11",
+        "G18",
+        "G19"
+      ],
+      "true_positive_ids": [
+        "G18",
+        "G19"
+      ],
+      "missed_ids": [
+        "G15"
+      ],
+      "false_positive_ids": [
+        "G11"
+      ]
+    },
+    "cash_flow_constraints": {
+      "gold_ids": [
+        "G20"
+      ],
+      "predicted_ids": [
+        "G20"
+      ],
+      "true_positive_ids": [
+        "G20"
+      ],
+      "missed_ids": [],
+      "false_positive_ids": []
+    },
+    "forgetfulness": {
+      "gold_ids": [
+        "G11"
+      ],
+      "predicted_ids": [],
+      "true_positive_ids": [],
+      "missed_ids": [
+        "G11"
+      ],
+      "false_positive_ids": []
+    },
+    "disagreements": {
+      "gold_ids": [],
+      "predicted_ids": [],
+      "true_positive_ids": [],
+      "missed_ids": [],
+      "false_positive_ids": []
+    },
+    "incorrect_expense_records": {
+      "gold_ids": [
+        "G07",
+        "G08"
+      ],
+      "predicted_ids": [],
+      "true_positive_ids": [],
+      "missed_ids": [
+        "G07",
+        "G08"
+      ],
+      "false_positive_ids": []
+    },
+    "group_expectations": {
+      "gold_ids": [
+        "G07",
+        "G08",
+        "G10",
+        "G13",
+        "G17"
+      ],
+      "predicted_ids": [
+        "G15"
+      ],
+      "true_positive_ids": [],
+      "missed_ids": [
+        "G07",
+        "G08",
+        "G10",
+        "G13",
+        "G17"
+      ],
+      "false_positive_ids": [
+        "G15"
+      ]
+    },
+    "trust_and_accountability": {
+      "gold_ids": [
+        "G19"
+      ],
+      "predicted_ids": [
+        "G08",
+        "G11",
+        "G19"
+      ],
+      "true_positive_ids": [
+        "G19"
+      ],
+      "missed_ids": [],
+      "false_positive_ids": [
+        "G08",
+        "G11"
+      ]
+    },
+    "convenience_and_fewer_transfers": {
+      "gold_ids": [
+        "G17"
+      ],
+      "predicted_ids": [],
+      "true_positive_ids": [],
+      "missed_ids": [
+        "G17"
+      ],
+      "false_positive_ids": []
+    },
+    "product_friction": {
+      "gold_ids": [
+        "G01",
+        "G02",
+        "G04",
+        "G05",
+        "G06",
+        "G11",
+        "G12",
+        "G21",
+        "G22"
+      ],
+      "predicted_ids": [
+        "G01",
+        "G05",
+        "G06",
+        "G19",
+        "G21"
+      ],
+      "true_positive_ids": [
+        "G01",
+        "G05",
+        "G06",
+        "G21"
+      ],
+      "missed_ids": [
+        "G02",
+        "G04",
+        "G11",
+        "G12",
+        "G22"
+      ],
+      "false_positive_ids": [
+        "G19"
+      ]
+    }
+  },
+  "timing_evidence_summary": {
+    "correct_timing_items": [
+      {
+        "id": "G14",
+        "gold": "fast",
+        "engine": "fast",
+        "timing_evidence": "within an hour",
+        "timing_basis": "duration_0_1_day",
+        "days": [
+          0.0,
+          0.04
+        ]
+      },
+      {
+        "id": "G15",
+        "gold": "within_7",
+        "engine": "within_7",
+        "timing_evidence": "within a week",
+        "timing_basis": "duration_2_7_days",
+        "days": [
+          0.0,
+          7.0
+        ]
+      },
+      {
+        "id": "G16",
+        "gold": "within_7",
+        "engine": "within_7",
+        "timing_evidence": "for a week",
+        "timing_basis": "duration_2_7_days",
+        "days": [
+          7.0,
+          7.0
+        ]
+      },
+      {
+        "id": "G17",
+        "gold": "periodic",
+        "engine": "periodic",
+        "timing_evidence": "monthly once settle",
+        "timing_basis": "periodic_phrase:monthly cadence",
+        "days": [
+          null,
+          null
+        ]
+      }
+    ],
+    "no_timing_signal_items": [
+      "G01",
+      "G02",
+      "G03",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G10",
+      "G11",
+      "G12",
+      "G13",
+      "G18",
+      "G20",
+      "G21",
+      "G22"
+    ]
+  },
+  "evidence_log_candidates": [
+    {
+      "rank": 1,
+      "kind": "timing_disagreement",
+      "id": "G18",
+      "evidence_id": "RE-2945fd36",
+      "source_id": "RS041",
+      "url": "https://www.reddit.com/r/india/comments/11685ct/comment/j95ilqu/",
+      "published_date": "2023-02-19",
+      "text": "You should use splitwise and clear your dues periodically. Avoids awkward conversations like this.",
+      "ai_output": {
+        "engine": "deterministic analyzer (frozen; no LLM)",
+        "timing_category": "unclear",
+        "timing_evidence": "",
+        "timing_basis": "no_timing_signal",
+        "unsettled": false,
+        "evidence_type": "advice",
+        "themes": [
+          "social_discomfort"
+        ]
+      },
+      "what_was_wrong": "'clear your dues periodically' describes an intentional recurring clearing rhythm.",
+      "corrected_output": {
+        "timing_category": "periodic",
+        "evidence_type": "advice",
+        "themes": [
+          "social_discomfort"
+        ]
+      },
+      "rationale": {
+        "timing": "'clear your dues periodically' describes an intentional recurring clearing rhythm.",
+        "evidence_type": "Second-person recommendation to the OP ('You should use splitwise and clear your dues...').",
+        "themes": "'Avoids awkward conversations like this' - asking for money is socially awkward."
+      },
+      "status": "gold label author-confirmed as drafted on 2026-12-25 (AI-drafted, then confirmed by the study author; single labeler)",
+      "note": "Advice; timing is a recommended rhythm, not an observed duration."
+    },
+    {
+      "rank": 2,
+      "kind": "timing_disagreement",
+      "id": "G19",
+      "evidence_id": "RE-9584df9e",
+      "source_id": "RS049",
+      "url": "https://www.reddit.com/r/AskIndia/comments/1g8msmf/few_friends_havent_paid_and_cleared_their",
+      "published_date": "2024-10-21",
+      "text": "I have a huge friend circle. For any payment splitting, tracking and settlement, we use Spltwise.\n\nI am a kind of person who generally gets forward to pay for the group (or atleast I used to do earlier). Most of my friends pay back in few weeks, few in months.\n\nBut then there are a few who havent paid me back in a while (>1 year). These expenses are from common expenses we incur whenever we went partying, attended a marriage, etc.\n\nI have tried sending nudges through Spltiwise app and email reminders but no luck. I dont want to look cheap by asking few of friends who owe me couple of thousand bucks at the same time, i want them to clear this up.\n\nI hate the fact that there are people who always gets behind while paying for a group. Worst are those, who doesnt even care for paying back.\n\nAny suggestions guys!",
+      "ai_output": {
+        "engine": "deterministic analyzer (frozen; no LLM)",
+        "timing_category": "unclear",
+        "timing_evidence": "",
+        "timing_basis": "unsettled_without_duration",
+        "unsettled": true,
+        "evidence_type": "first_hand_experience",
+        "themes": [
+          "social_discomfort",
+          "trust_and_accountability",
+          "product_friction"
+        ]
+      },
+      "what_was_wrong": "'Most of my friends pay back in few weeks, few in months... a few who haven't paid me back in a while (>1 year)' - all stated durations exceed 7 days.",
+      "corrected_output": {
+        "timing_category": "after_7",
+        "evidence_type": "first_hand_experience",
+        "themes": [
+          "social_discomfort",
+          "trust_and_accountability"
+        ]
+      },
+      "rationale": {
+        "timing": "'Most of my friends pay back in few weeks, few in months... a few who haven't paid me back in a while (>1 year)' - all stated durations exceed 7 days.",
+        "evidence_type": "Describes own friend circle and own follow-up attempts ('I have tried sending nudges...').",
+        "themes": "'I don't want to look cheap by asking' (social discomfort); friends who have not paid for >1 year and 'doesn't even care for paying back' (trust / accountability)."
+      },
+      "status": "gold label author-confirmed as drafted on 2026-12-25 (AI-drafted, then confirmed by the study author; single labeler)",
+      "note": "Timing: 'few weeks' is read as more than 7 days (>= 3 weeks); author confirmed after_7 on 2026-12-25. Records nudges 'no luck' and email reminders - relevant to the no-reminders constraint."
+    },
+    {
+      "rank": 3,
+      "kind": "timing_disagreement",
+      "id": "G20",
+      "evidence_id": "RE-022da486",
+      "source_id": "RS069",
+      "url": "https://www.reddit.com/r/personalfinanceindia/comments/1yk0t7c/comment/19u3kzqlbljy9/",
+      "published_date": "2026-12-14",
+      "text": "I prefer anyone paying the bill. If you have paid a lot and have liquidity issue, just back off and ask the group to pay, no looking at splitwise always. Update all in splitwise. Settle at the end of the trip.\n\nI have even paid for whole trips and waited till next month for every one to settle (when salary arrives) when I had surplus cash. Trip members would politely ask if its okay to do it before delaying. Some close friends would even disclose upfront that they cash crunch and they would repay on next or next to next month's salary.",
+      "ai_output": {
+        "engine": "deterministic analyzer (frozen; no LLM)",
+        "timing_category": "unclear",
+        "timing_evidence": "",
+        "timing_basis": "no_timing_signal",
+        "unsettled": false,
+        "evidence_type": "first_hand_experience",
+        "themes": [
+          "cash_flow_constraints"
+        ]
+      },
+      "what_was_wrong": "'waited till next month for every one to settle (when salary arrives)' and 'repay on next or next to next month's salary' = well beyond 7 days. 'Settle at the end of the trip' alone gives no duration.",
+      "corrected_output": {
+        "timing_category": "after_7",
+        "evidence_type": "first_hand_experience",
+        "themes": [
+          "cash_flow_constraints"
+        ]
+      },
+      "rationale": {
+        "timing": "'waited till next month for every one to settle (when salary arrives)' and 'repay on next or next to next month's salary' = well beyond 7 days. 'Settle at the end of the trip' alone gives no duration.",
+        "evidence_type": "Own practice ('I have even paid for whole trips and waited till next month... when I had surplus cash').",
+        "themes": "Waiting for salary and friends disclosing a cash crunch; repayment on next / next-to-next month's salary."
+      },
+      "status": "gold label author-confirmed as drafted on 2026-12-25 (AI-drafted, then confirmed by the study author; single labeler)",
+      "note": "Delay is explicitly tied to salary timing / liquidity, not unwillingness - supports KF2."
+    }
+  ],
+  "alternate_partial_cards": [
+    {
+      "id": "G07",
+      "evidence_id": "RE-0c42687b",
+      "issues": [
+        "themes"
+      ],
+      "gold": {
+        "timing_category": "unclear",
+        "evidence_type": "first_hand_experience",
+        "themes": [
+          "incorrect_expense_records",
+          "group_expectations"
+        ]
+      },
+      "engine": {
+        "timing_category": "unclear",
+        "evidence_type": "first_hand_experience",
+        "themes": []
+      },
+      "theme_rationale": "Bill retention / auditing and attaching receipts to expenses (record accuracy) plus an assumed settle-at-end-of-trip routine."
+    },
+    {
+      "id": "G08",
+      "evidence_id": "RE-87b8207a",
+      "issues": [
+        "themes"
+      ],
+      "gold": {
+        "timing_category": "unclear",
+        "evidence_type": "first_hand_experience",
+        "themes": [
+          "incorrect_expense_records",
+          "group_expectations"
+        ]
+      },
+      "engine": {
+        "timing_category": "unclear",
+        "evidence_type": "first_hand_experience",
+        "themes": [
+          "trust_and_accountability"
+        ]
+      },
+      "theme_rationale": "Manual bill attribution (initials next to items) codes record accuracy; common-vs-personal rules and equal-split norms code group expectations. No problem is complained about ('pretty easy to do'), so an empty theme set is also defensible."
+    },
+    {
+      "id": "G11",
+      "evidence_id": "RE-df94465c",
+      "issues": [
+        "themes"
+      ],
+      "gold": {
+        "timing_category": "unclear",
+        "evidence_type": "first_hand_experience",
+        "themes": [
+          "product_friction",
+          "forgetfulness"
+        ]
+      },
+      "engine": {
+        "timing_category": "unclear",
+        "evidence_type": "first_hand_experience",
+        "themes": [
+          "social_discomfort",
+          "trust_and_accountability"
+        ]
+      },
+      "theme_rationale": "Apps do not fit couples' half-merged money and Excel is the workaround (product friction); 'nobody remembers who owes what' (forgetfulness)."
+    },
+    {
+      "id": "G15",
+      "evidence_id": "RE-dfcf8992",
+      "issues": [
+        "themes"
+      ],
+      "gold": {
+        "timing_category": "within_7",
+        "evidence_type": "advice",
+        "themes": [
+          "social_discomfort"
+        ]
+      },
+      "engine": {
+        "timing_category": "within_7",
+        "evidence_type": "advice",
+        "themes": [
+          "group_expectations"
+        ]
+      },
+      "theme_rationale": "Reason given is relational: after longer, people 'only remember you asking them money' - aversion to chasing / appearing petty. 'Forget the fun' is social memory, not forgetting to pay."
+    },
+    {
+      "id": "G17",
+      "evidence_id": "RE-e553e6f9",
+      "issues": [
+        "themes"
+      ],
+      "gold": {
+        "timing_category": "periodic",
+        "evidence_type": "first_hand_experience",
+        "themes": [
+          "group_expectations",
+          "convenience_and_fewer_transfers"
+        ]
+      },
+      "engine": {
+        "timing_category": "periodic",
+        "evidence_type": "first_hand_experience",
+        "themes": []
+      },
+      "theme_rationale": "Monthly settling routine and friends insisting on the app (group expectations); cycling payments so balances stay low (netting / fewer transfers)."
+    },
+    {
+      "id": "G22",
+      "evidence_id": "RE-742d64d6",
+      "issues": [
+        "themes"
+      ],
+      "gold": {
+        "timing_category": "unclear",
+        "evidence_type": "opinion",
+        "themes": [
+          "product_friction"
+        ]
+      },
+      "engine": {
+        "timing_category": "unclear",
+        "evidence_type": "opinion",
+        "themes": []
+      },
+      "theme_rationale": "Payout / withdrawal delays, app-only access, personal details and bank connection required."
+    }
+  ],
+  "adjudication_candidates": [
+    {
+      "id": "G19",
+      "type": "engine extra theme (not adopted)",
+      "detail": "Engine added product_friction from 'email reminders but no luck'; gold has [social_discomfort, trust_and_accountability]. 'Nudges through the app and email reminders' failing is a defensible product-friction reading (theme definition includes 'notification fatigue'). Flagged at review; the author confirmed the drafted label without product_friction on 2026-12-25."
+    },
+    {
+      "id": "G15",
+      "type": "theme substitution (not adopted)",
+      "detail": "Engine predicted group_expectations (from 'settle up within a week'); gold has social_discomfort (the stated reason: 'only remember you asking them money'). The advised weekly norm is arguably a group expectation; the reason given is social discomfort. Flagged at review; the author confirmed the drafted social_discomfort on 2026-12-25."
+    },
+    {
+      "id": "G08",
+      "type": "theme substitution (not adopted)",
+      "detail": "Engine predicted trust_and_accountability from the word 'trust'. In the text, 'mutual trust and respect between us' is positive (why sharing is easy), not a problem; gold has [incorrect_expense_records, group_expectations]. Flagged at review; the author confirmed the drafted themes on 2026-12-25."
+    },
+    {
+      "id": "G11",
+      "type": "theme substitution (not adopted)",
+      "detail": "Engine predicted social_discomfort ('it's embarrassing honestly') and trust_and_accountability ('Just vibes and trust?'); gold has [product_friction, forgetfulness]. 'Embarrassing' (about being on Excel for a year) may be a social-discomfort cue; 'trust' there is rhetorical, not a problem. Flagged at review; the author confirmed the drafted themes on 2026-12-25."
+    },
+    {
+      "id": "G16",
+      "type": "timing boundary (engine agreed with confirmed label)",
+      "detail": "Gold is within_7 for 'do it for a week and settle by end of week'; periodic (a weekly clearing rhythm) is a competing reading. The engine said within_7 (7.0-7.0 days). Flagged at review; the author confirmed within_7 on 2026-12-25 (had it been changed to periodic, this would be a timing disagreement)."
+    },
+    {
+      "id": "G13",
+      "type": "evidence-type convention edge (confirmed as drafted)",
+      "detail": "Mint paragraph quoting a named user. Gold is first_hand_experience (quoted speaker's own account); alternative is secondary_research (the item comes from a secondary news article). The engine returned unknown. Author confirmed first_hand_experience on 2026-12-25."
+    },
+    {
+      "id": "G03",
+      "type": "evidence-type edge (confirmed as drafted)",
+      "detail": "Positive review with no explicit event. Gold is first_hand_experience ('I love how your subscription model works'); a general-praise reading would give opinion. The engine said first_hand_experience. Author confirmed first_hand_experience on 2026-12-25."
+    },
+    {
+      "id": "G09",
+      "type": "evidence-type edge (confirmed as drafted)",
+      "detail": "Content-free meta comment offering help to a founder. Gold is advice; alternatives are opinion or unknown. Engine said unknown. Author confirmed advice on 2026-12-25."
+    },
+    {
+      "id": "G12",
+      "type": "theme edge (confirmed as drafted)",
+      "detail": "Hinglish comment about collecting contributions before going out. Gold theme is product_friction (app only logs expenses); group_expectations (pre-collection routine) is a plausible addition. Engine returned unknown / no themes. Author confirmed product_friction on 2026-12-25."
+    },
+    {
+      "id": "G07 / G08",
+      "type": "theme convention (confirmed as drafted)",
+      "detail": "Both are practice descriptions rather than complaints. Gold codes the practices (bill attribution -> incorrect_expense_records; common-vs-personal rules -> group_expectations). Alternatives ([group_expectations] only or [] for G08) were flagged at review; the author confirmed the drafted themes on 2026-12-25."
+    }
+  ],
+  "per_item": [
+    {
+      "id": "G01",
+      "evidence_id": "RE-78411cb4",
+      "selection": "stratified_random",
+      "stratum": "review_core",
+      "source_id": "RS006",
+      "source_type": "app_store_review",
+      "product_scope": "splitwise",
+      "relevance": "core",
+      "published_date": "2026-05-16",
+      "url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&hl=en_IN&gl=IN#review-e2bb9a0a-6b43-405e-b4e7-fdf7989ba8dc",
+      "difficulty": "clear",
+      "text": "it's good, anytime you can add expenses and split with friends But unable to find how much total expenses incurred during months by me & total expenses of Months, I am using free version but it should be there, it is very important",
+      "gold": {
+        "timing_category": "unclear",
+        "evidence_type": "opinion",
+        "themes": [
+          "product_friction"
+        ],
+        "timing_rationale": "'during months' and 'total expenses of Months' describe a monthly expense-reporting window the reviewer wants; no settlement duration is stated.",
+        "evidence_type_rationale": "Feature request ('it should be there, it is very important') about monthly totals; no settlement event is reported, so the app-store convention gives opinion.",
+        "theme_rationale": "Missing monthly totals in the free version is a product gap / feature request.",
+        "notes": "Timing decoy: 'months' is a reporting window, not settlement timing."
+      },
+      "engine": {
+        "timing_category": "unclear",
+        "timing_evidence": "",
+        "timing_basis": "no_timing_signal",
+        "timing_days_min": null,
+        "timing_days_max": null,
+        "unsettled": false,
+        "evidence_type": "first_hand_experience",
+        "evidence_type_basis": "app_store_review_personal_experience",
+        "themes": [
+          "product_friction"
+        ],
+        "theme_evidence": {
+          "product_friction": [
+            "free version"
+          ]
+        },
+        "role": "unknown",
+        "segment": "friends",
+        "confidence": 0.78
+      },
+      "outcome": "partial",
+      "issues": [
+        "evidence_type"
+      ],
+      "timing_match": true,
+      "evidence_type_match": false,
+      "themes_match": true,
+      "theme_overlap": "exact",
+      "theme_jaccard": 1.0,
+      "false_positive_themes": [],
+      "missed_themes": [],
+      "error": ""
+    },
+    {
+      "id": "G02",
+      "evidence_id": "RE-18807f92",
+      "selection": "stratified_random",
+      "stratum": "review_core",
+      "source_id": "RS006",
+      "source_type": "app_store_review",
+      "product_scope": "splitwise",
+      "relevance": "core",
+      "published_date": "2023-12-28",
+      "url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&hl=en_IN&gl=IN#review-dc16adfe-a48f-469e-8deb-4d9ddd1ebec4",
+      "difficulty": "clear",
+      "text": "Splitwise has become super greedy. A normal splitting bills app has become such a nuisance that we just don't want to use it anymore. I am just looking for alternatives to switch to if they keep asking for money. I am not paying for Pro to just split bills, that's the stupidest thing ever",
+      "gold": {
+        "timing_category": "unclear",
+        "evidence_type": "opinion",
+        "themes": [
+          "product_friction"
+        ],
+        "timing_rationale": "No duration or settlement timing is stated; the complaint is about pricing and Pro.",
+        "evidence_type_rationale": "General complaint about monetisation ('super greedy', 'not paying for Pro') with no specific personal settlement event.",
+        "theme_rationale": "Paywall / Pro-pricing complaint.",
+        "notes": "Tests that a monetisation complaint does not trigger a timing label."
+      },
+      "engine": {
+        "timing_category": "unclear",
+        "timing_evidence": "",
+        "timing_basis": "no_timing_signal",
+        "timing_days_min": null,
+        "timing_days_max": null,
+        "unsettled": false,
+        "evidence_type": "first_hand_experience",
+        "evidence_type_basis": "app_store_review_personal_pronoun",
+        "themes": [],
+        "theme_evidence": {},
+        "role": "unknown",
+        "segment": "unknown",
+        "confidence": 0.65
+      },
+      "outcome": "partial",
+      "issues": [
+        "evidence_type",
+        "themes"
+      ],
+      "timing_match": true,
+      "evidence_type_match": false,
+      "themes_match": false,
+      "theme_overlap": "disjoint",
+      "theme_jaccard": 0.0,
+      "false_positive_themes": [],
+      "missed_themes": [
+        "product_friction"
+      ],
+      "error": ""
+    },
+    {
+      "id": "G03",
+      "evidence_id": "RE-f994332b",
+      "selection": "stratified_random",
+      "stratum": "review_core",
+      "source_id": "RS003",
+      "source_type": "app_store_review",
+      "product_scope": "splitwise",
+      "relevance": "core",
+      "published_date": "2024-08-05",
+      "url": "https://apps.apple.com/in/app/splitwise/id458023433?review_id=11573996622",
+      "difficulty": "ambiguous",
+      "text": "Spiltwise makes it so easy to settle up any group spends and lets you easily add expenses covers all the scenarios of splitting expenses great work and I love how your subscription model works. Great Idea!\nUI is intuitive as well. Keep updating!",
+      "gold": {
+        "timing_category": "unclear",
+        "evidence_type": "first_hand_experience",
+        "themes": [],
+        "timing_rationale": "No duration is stated; 'settle up any group spends' is praise for the app with no time frame.",
+        "evidence_type_rationale": "Reviewer praises the app from own use ('makes it so easy to settle up any group spends... I love how your subscription model works'). A general-praise reading would give opinion.",
+        "theme_rationale": "Pure praise; no problem theme is stated.",
+        "notes": "Positive review with no timing cue; evidence-type edge (first_hand_experience vs opinion) flagged at review. Author confirmed the drafted first_hand_experience on 2026-12-25."
+      },
+      "engine": {
+        "timing_category": "unclear",
+        "timing_evidence": "",
+        "timing_basis": "no_timing_signal",
+        "timing_days_min": null,
+        "timing_days_max": null,
+        "unsettled": false,
+        "evidence_type": "first_hand_experience",
+        "evidence_type_basis": "app_store_review_personal_experience",
+        "themes": [],
+        "theme_evidence": {},
+        "role": "unknown",
+        "segment": "unknown",
+        "confidence": 0.65
+      },
+      "outcome": "agreement",
+      "issues": [],
+      "timing_match": true,
+      "evidence_type_match": true,
+      "themes_match": true,
+      "theme_overlap": "exact",
+      "theme_jaccard": 1.0,
+      "false_positive_themes": [],
+      "missed_themes": [],
+      "error": ""
+    },
+    {
+      "id": "G04",
+      "evidence_id": "RE-fcfa91ed",
+      "selection": "stratified_random",
+      "stratum": "review_core",
+      "source_id": "RS006",
+      "source_type": "app_store_review",
+      "product_scope": "splitwise",
+      "relevance": "core",
+      "published_date": "2026-09-16",
+      "url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&hl=en_IN&gl=IN#review-3a03b2df-7f6e-4bc3-8d7f-5d8a79e8638c",
+      "difficulty": "clear",
+      "text": "The functionality is fine, but the limits get more and more annoying. The pro version around 40Eur/year does not justifies my needs. For similar users I recommend a bank app with simple split options like Revolut.",
+      "gold": {
+        "timing_category": "unclear",
+        "evidence_type": "opinion",
+        "themes": [
+          "product_friction"
+        ],
+        "timing_rationale": "No settlement duration; 'limits' refers to free-tier usage limits, not timing.",
+        "evidence_type_rationale": "General complaint and recommendation about limits and Pro pricing; no personal settlement event.",
+        "theme_rationale": "Free-tier limits and Pro price; recommends switching to a bank app.",
+        "notes": "Monetisation friction; no timing content."
+      },
+      "engine": {
+        "timing_category": "unclear",
+        "timing_evidence": "",
+        "timing_basis": "no_timing_signal",
+        "timing_days_min": null,
+        "timing_days_max": null,
+        "unsettled": false,
+        "evidence_type": "first_hand_experience",
+        "evidence_type_basis": "app_store_review_personal_pronoun",
+        "themes": [],
+        "theme_evidence": {},
+        "role": "unknown",
+        "segment": "unknown",
+        "confidence": 0.65
+      },
+      "outcome": "partial",
+      "issues": [
+        "evidence_type",
+        "themes"
+      ],
+      "timing_match": true,
+      "evidence_type_match": false,
+      "themes_match": false,
+      "theme_overlap": "disjoint",
+      "theme_jaccard": 0.0,
+      "false_positive_themes": [],
+      "missed_themes": [
+        "product_friction"
+      ],
+      "error": ""
+    },
+    {
+      "id": "G05",
+      "evidence_id": "RE-b6aeb9df",
+      "selection": "stratified_random",
+      "stratum": "review_core",
+      "source_id": "RS006",
+      "source_type": "app_store_review",
+      "product_scope": "splitwise",
+      "relevance": "core",
+      "published_date": "2024-06-24",
+      "url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&hl=en_IN&gl=IN#review-5877d5f6-6b10-4dfa-96b0-a51cfb17b8e6",
+      "difficulty": "ambiguous",
+      "text": "I've been using Splitwise for years and I don't use it often, except for the occasional group trip expense. I was surprised to find out that the app is limited to 3x entries per day now, which severely limits usage. As someone who doesn't use it often, I cannot justify getting a subscription for this service. It was a great app, but not so great anymore.",
+      "gold": {
+        "timing_category": "unclear",
+        "evidence_type": "first_hand_experience",
+        "themes": [
+          "product_friction"
+        ],
+        "timing_rationale": "'limited to 3x entries per day' is a data-entry limit, not settlement timing.",
+        "evidence_type_rationale": "Reviewer reports own use ('I've been using Splitwise for years... I was surprised to find out...').",
+        "theme_rationale": "Entry-limit and subscription-value complaint.",
+        "notes": "Timing decoy: '3x entries per day' is an entry limit (cf. instruction II-01)."
+      },
+      "engine": {
+        "timing_category": "unclear",
+        "timing_evidence": "",
+        "timing_basis": "no_timing_signal",
+        "timing_days_min": null,
+        "timing_days_max": null,
+        "unsettled": false,
+        "evidence_type": "first_hand_experience",
+        "evidence_type_basis": "app_store_review_personal_pronoun",
+        "themes": [
+          "product_friction"
+        ],
+        "theme_evidence": {
+          "product_friction": [
+            "limited to",
+            "entries per day"
+          ]
+        },
+        "role": "unknown",
+        "segment": "travel_groups",
+        "confidence": 0.78
+      },
+      "outcome": "agreement",
+      "issues": [],
+      "timing_match": true,
+      "evidence_type_match": true,
+      "themes_match": true,
+      "theme_overlap": "exact",
+      "theme_jaccard": 1.0,
+      "false_positive_themes": [],
+      "missed_themes": [],
+      "error": ""
+    },
+    {
+      "id": "G06",
+      "evidence_id": "RE-69693265",
+      "selection": "stratified_random",
+      "stratum": "review_adjacent",
+      "source_id": "RS003",
+      "source_type": "app_store_review",
+      "product_scope": "splitwise",
+      "relevance": "adjacent",
+      "published_date": "2024-06-23",
+      "url": "https://apps.apple.com/in/app/splitwise/id458023433?review_id=11413209077",
+      "difficulty": "clear",
+      "text": "There is nothing that you can do if you have the free version. They have no one to promote but still they give ads. Don’t allow you to add more than 2 expenses in a day. Very bad app if you want to use it for free",
+      "gold": {
+        "timing_category": "unclear",
+        "evidence_type": "opinion",
+        "themes": [
+          "product_friction"
+        ],
+        "timing_rationale": "'add more than 2 expenses in a day' is an entry limit, not settlement timing.",
+        "evidence_type_rationale": "Warning / general complaint about the free version ('Very bad app if you want to use it for free') without a specific personal settlement event.",
+        "theme_rationale": "Free-tier limits and ads.",
+        "notes": "The only adjacent-relevance review drawn in the random sample (monetisation friction, not settlement)."
+      },
+      "engine": {
+        "timing_category": "unclear",
+        "timing_evidence": "",
+        "timing_basis": "no_timing_signal",
+        "timing_days_min": null,
+        "timing_days_max": null,
+        "unsettled": false,
+        "evidence_type": "opinion",
+        "evidence_type_basis": "app_store_review_feedback_without_personal_experience",
+        "themes": [
+          "product_friction"
+        ],
+        "theme_evidence": {
+          "product_friction": [
+            "free version",
+            "ads"
+          ]
+        },
+        "role": "unknown",
+        "segment": "unknown",
+        "confidence": 0.78
+      },
+      "outcome": "agreement",
+      "issues": [],
+      "timing_match": true,
+      "evidence_type_match": true,
+      "themes_match": true,
+      "theme_overlap": "exact",
+      "theme_jaccard": 1.0,
+      "false_positive_themes": [],
+      "missed_themes": [],
+      "error": ""
+    },
+    {
+      "id": "G07",
+      "evidence_id": "RE-0c42687b",
+      "selection": "stratified_random",
+      "stratum": "reddit_core",
+      "source_id": "RS069",
+      "source_type": "forum_comment",
+      "product_scope": "splitwise",
+      "relevance": "core",
+      "published_date": "2026-12-14",
+      "url": "https://www.reddit.com/r/personalfinanceindia/comments/1yk0t7c/comment/19u3o7o3lxb2a/",
+      "difficulty": "ambiguous",
+      "text": "I mean we all friends are comfortable to pay for each other as well but mostly we have an understanding by now that if it’s a group trip then each expense is audited and entered into split wise. We retain the bills (mostly I do) and attach in the expense. No one really minds small expenses but everyone is kinda okay if all the group expenses are split.\n\nKisi k Mann mein doubt hone ka chance hi mat do. Keep it clear.\n\nAt the end of the trip, we settle it. But during the trip, mostly it’s me who keeps note of cash or upi expenses by anyone and then later logs in splitwise.",
+      "gold": {
+        "timing_category": "unclear",
+        "evidence_type": "first_hand_experience",
+        "themes": [
+          "incorrect_expense_records",
+          "group_expectations"
+        ],
+        "timing_rationale": "'At the end of the trip, we settle it' gives no trip length or duration, so it cannot be placed on the 0-1 / 2-7 / 8+ day scale.",
+        "evidence_type_rationale": "Describes own group's practice ('we all friends... we have an understanding... mostly I do... mostly it's me who keeps note').",
+        "theme_rationale": "Bill retention / auditing and attaching receipts to expenses (record accuracy) plus an assumed settle-at-end-of-trip routine.",
+        "notes": "Hinglish line 'Kisi k Mann mein doubt hone ka chance hi mat do. Keep it clear.' = 'give no room for doubt'; supports the record-clarity reading. No duration stated."
+      },
+      "engine": {
+        "timing_category": "unclear",
+        "timing_evidence": "",
+        "timing_basis": "no_timing_signal",
+        "timing_days_min": null,
+        "timing_days_max": null,
+        "unsettled": false,
+        "evidence_type": "first_hand_experience",
+        "evidence_type_basis": "first_person_experience_or_behaviour",
+        "themes": [],
+        "theme_evidence": {},
+        "role": "unknown",
+        "segment": "friends",
+        "confidence": 0.65
+      },
+      "outcome": "partial",
+      "issues": [
+        "themes"
+      ],
+      "timing_match": true,
+      "evidence_type_match": true,
+      "themes_match": false,
+      "theme_overlap": "disjoint",
+      "theme_jaccard": 0.0,
+      "false_positive_themes": [],
+      "missed_themes": [
+        "incorrect_expense_records",
+        "group_expectations"
+      ],
+      "error": ""
+    },
+    {
+      "id": "G08",
+      "evidence_id": "RE-87b8207a",
+      "selection": "stratified_random",
+      "stratum": "reddit_core",
+      "source_id": "RS072",
+      "source_type": "forum_comment",
+      "product_scope": "splitwise",
+      "relevance": "core",
+      "published_date": "2022-03-10",
+      "url": "https://www.reddit.com/r/TwoXIndia/comments/tav8io/comment/i03r23r/",
+      "difficulty": "ambiguous",
+      "text": "I live with my friends. Since we all joined the company together from college, our salaries are more or less similar, so we've never had financial imbalances. Our parents sent most of the utensils, curtains, bedding, etc so we don't share that.\n\nThe few utensils we did buy, we split equally. We also split the cost to buy jhaadu, mops, utensil drying stand, etc while moving in. For groceries and all, I'm usually the person who goes through the bill and adds it to splitwise. I just sit with a pen and the bill and write our initials next to the items so i know who to divide it amongst. Items like floor cleaner, detergent, bathroom cleaner, dishwasher, atta, rice, sugar, dal, milk, bread, fruits and veggies all are divided equally. Basically, anything that's going to be used by all of us is divided equally. If only 2 of us consume Maggie or ketchup, we divide it between ourselves. If someone buys exotic fruit or expensive noodles we don't want to eat or anything for personal use, they put it in their tab. You'd think it takes a lot of time but it's actually pretty easy to do.\n\nI think it's easier because we're friends and we have mutual trust and respect between us to be open with each other.",
+      "gold": {
+        "timing_category": "unclear",
+        "evidence_type": "first_hand_experience",
+        "themes": [
+          "incorrect_expense_records",
+          "group_expectations"
+        ],
+        "timing_rationale": "No settlement timing or duration is mentioned; the comment describes how bills are allocated.",
+        "evidence_type_rationale": "Describes own flatmate practice ('I live with my friends... I'm usually the person who goes through the bill and adds it to splitwise').",
+        "theme_rationale": "Manual bill attribution (initials next to items) codes record accuracy; common-vs-personal rules and equal-split norms code group expectations. No problem is complained about ('pretty easy to do'), so an empty theme set is also defensible.",
+        "notes": "Theme judgement call: themes describe practices, not a stated complaint. Alternatives considered were [group_expectations] and []. Author confirmed the drafted [incorrect_expense_records, group_expectations] on 2026-12-25."
+      },
+      "engine": {
+        "timing_category": "unclear",
+        "timing_evidence": "",
+        "timing_basis": "no_timing_signal",
+        "timing_days_min": null,
+        "timing_days_max": null,
+        "unsettled": false,
+        "evidence_type": "first_hand_experience",
+        "evidence_type_basis": "first_person_experience_or_behaviour",
+        "themes": [
+          "trust_and_accountability"
+        ],
+        "theme_evidence": {
+          "trust_and_accountability": [
+            "trust"
+          ]
+        },
+        "role": "unknown",
+        "segment": "friends",
+        "confidence": 0.78
+      },
+      "outcome": "partial",
+      "issues": [
+        "themes"
+      ],
+      "timing_match": true,
+      "evidence_type_match": true,
+      "themes_match": false,
+      "theme_overlap": "disjoint",
+      "theme_jaccard": 0.0,
+      "false_positive_themes": [
+        "trust_and_accountability"
+      ],
+      "missed_themes": [
+        "incorrect_expense_records",
+        "group_expectations"
+      ],
+      "error": ""
+    },
+    {
+      "id": "G09",
+      "evidence_id": "RE-3aa4fd93",
+      "selection": "stratified_random",
+      "stratum": "reddit_core",
+      "source_id": "RS055",
+      "source_type": "forum_comment",
+      "product_scope": "splitwise",
+      "relevance": "core",
+      "published_date": "2026-05-05",
+      "url": "https://www.reddit.com/r/developersIndia/comments/1t4d0pu/comment/ok2ml1m/",
+      "difficulty": "adversarial",
+      "text": "I haven't tried hisaab but shared why as a current user of Splitwise would I switch to something different.\n\nMay be this will help you launch offers or marketing strategies. Ignore if it's not useful.",
+      "gold": {
+        "timing_category": "unclear",
+        "evidence_type": "advice",
+        "themes": [],
+        "timing_rationale": "No timing content at all; the comment only offers feedback to a founder.",
+        "evidence_type_rationale": "Offers help to the founder ('may help you launch offers or marketing strategies'); it is not a first-hand settlement account despite 'current user of Splitwise'.",
+        "theme_rationale": "No problem theme is stated in this excerpt.",
+        "notes": "Content-free meta comment; 'Haven't tried hisaab' and 'current user of Splitwise' are evidence-type traps. Alternative reading: opinion or unknown. Author confirmed the drafted advice on 2026-12-25."
+      },
+      "engine": {
+        "timing_category": "unclear",
+        "timing_evidence": "",
+        "timing_basis": "no_timing_signal",
+        "timing_days_min": null,
+        "timing_days_max": null,
+        "unsettled": false,
+        "evidence_type": "unknown",
+        "evidence_type_basis": "no_evidence_type_signal",
+        "themes": [],
+        "theme_evidence": {},
+        "role": "unknown",
+        "segment": "unknown",
+        "confidence": 0.55
+      },
+      "outcome": "partial",
+      "issues": [
+        "evidence_type"
+      ],
+      "timing_match": true,
+      "evidence_type_match": false,
+      "themes_match": true,
+      "theme_overlap": "exact",
+      "theme_jaccard": 1.0,
+      "false_positive_themes": [],
+      "missed_themes": [],
+      "error": ""
+    },
+    {
+      "id": "G10",
+      "evidence_id": "RE-c2f996a0",
+      "selection": "stratified_random",
+      "stratum": "reddit_core",
+      "source_id": "RS058",
+      "source_type": "forum_comment",
+      "product_scope": "splitwise",
+      "relevance": "core",
+      "published_date": "2026-08-24",
+      "url": "https://www.reddit.com/r/gurgaon/comments/1vxa341/comment/p5n89kh/",
+      "difficulty": "ambiguous",
+      "text": "For things that are consumed jointly, use Splitwise and keep personal things separate, it's easy.",
+      "gold": {
+        "timing_category": "unclear",
+        "evidence_type": "advice",
+        "themes": [
+          "group_expectations"
+        ],
+        "timing_rationale": "No duration or timing is stated.",
+        "evidence_type_rationale": "Second-person recommendation to the OP ('use Splitwise and keep personal things separate').",
+        "theme_rationale": "Names a common-vs-personal allocation rule ('consumed jointly' vs 'personal things separate').",
+        "notes": "Short comment; theme is a judgement call (group_expectations vs empty). Author confirmed the drafted group_expectations on 2026-12-25."
+      },
+      "engine": {
+        "timing_category": "unclear",
+        "timing_evidence": "",
+        "timing_basis": "no_timing_signal",
+        "timing_days_min": null,
+        "timing_days_max": null,
+        "unsettled": false,
+        "evidence_type": "unknown",
+        "evidence_type_basis": "no_evidence_type_signal",
+        "themes": [],
+        "theme_evidence": {},
+        "role": "unknown",
+        "segment": "unknown",
+        "confidence": 0.55
+      },
+      "outcome": "partial",
+      "issues": [
+        "evidence_type",
+        "themes"
+      ],
+      "timing_match": true,
+      "evidence_type_match": false,
+      "themes_match": false,
+      "theme_overlap": "disjoint",
+      "theme_jaccard": 0.0,
+      "false_positive_themes": [],
+      "missed_themes": [
+        "group_expectations"
+      ],
+      "error": ""
+    },
+    {
+      "id": "G11",
+      "evidence_id": "RE-df94465c",
+      "selection": "stratified_random",
+      "stratum": "reddit_core",
+      "source_id": "RS056",
+      "source_type": "forum_thread",
+      "product_scope": "splitwise",
+      "relevance": "core",
+      "published_date": "2026-05-14",
+      "url": "https://www.reddit.com/r/personalfinanceindia/comments/1td814y/every_expense_splitting_app_is_built_for_friends",
+      "difficulty": "ambiguous",
+      "text": "How do you and your partner actually track shared expenses — not just splitting bills, but the messy in-between?\n\nMost apps assume money is either fully shared or fully separate. But real life isn't like that.\n\nSometimes I pay for myself. Sometimes we split. Sometimes one of us just covers the other completely. And credit cards make it worse — the swipe happens in week 1, the bill comes in week 3, and by then nobody remembers who owes what.\n\nSplitwise works great for friends. For a couple where money is already half-merged? It feels like overkill for some things and missing the point for others.\n\nWe've been stuck on a shared Excel sheet for a year and it's embarrassing honestly.\n\nSpreadsheet? An app? Just vibes and trust? What actually works for you?",
+      "gold": {
+        "timing_category": "unclear",
+        "evidence_type": "first_hand_experience",
+        "themes": [
+          "product_friction",
+          "forgetfulness"
+        ],
+        "timing_rationale": "'week 1 / week 3' is the credit-card statement cycle and 'a year' is how long the couple used Excel; neither is a settlement duration.",
+        "evidence_type_rationale": "'We've been stuck on a shared Excel sheet for a year'; describes the author's own couple practice.",
+        "theme_rationale": "Apps do not fit couples' half-merged money and Excel is the workaround (product friction); 'nobody remembers who owes what' (forgetfulness).",
+        "notes": "Timing decoys: week 1 / week 3 (card cycle), 'a year' (Excel use). The post ends with a question; first-person experience dominates. Theme alternatives (social_discomfort for 'embarrassing'; trust_and_accountability) were flagged at review; author confirmed the drafted themes on 2026-12-25."
+      },
+      "engine": {
+        "timing_category": "unclear",
+        "timing_evidence": "",
+        "timing_basis": "no_timing_signal",
+        "timing_days_min": null,
+        "timing_days_max": null,
+        "unsettled": false,
+        "evidence_type": "first_hand_experience",
+        "evidence_type_basis": "first_person_experience_or_behaviour",
+        "themes": [
+          "social_discomfort",
+          "trust_and_accountability"
+        ],
+        "theme_evidence": {
+          "social_discomfort": [
+            "embarrassing"
+          ],
+          "trust_and_accountability": [
+            "trust"
+          ]
+        },
+        "role": "payer",
+        "segment": "couples",
+        "confidence": 0.86
+      },
+      "outcome": "partial",
+      "issues": [
+        "themes"
+      ],
+      "timing_match": true,
+      "evidence_type_match": true,
+      "themes_match": false,
+      "theme_overlap": "disjoint",
+      "theme_jaccard": 0.0,
+      "false_positive_themes": [
+        "social_discomfort",
+        "trust_and_accountability"
+      ],
+      "missed_themes": [
+        "forgetfulness",
+        "product_friction"
+      ],
+      "error": ""
+    },
+    {
+      "id": "G12",
+      "evidence_id": "RE-3d858d22",
+      "selection": "stratified_random",
+      "stratum": "youtube",
+      "source_id": "RS011",
+      "source_type": "youtube_comment",
+      "product_scope": "product_agnostic",
+      "relevance": "core",
+      "published_date": "",
+      "url": "https://www.youtube.com/watch?v=DKJ4aqhz_Rw&lc=UgzPbQyG4VYknroAd4Z4AaABAg",
+      "difficulty": "ambiguous",
+      "text": "Bhai yaar ye App sirf expenses allow karti hai.... But hum log to nikal ane se pehele contri. Collect karte hai uska kya...",
+      "gold": {
+        "timing_category": "unclear",
+        "evidence_type": "first_hand_experience",
+        "themes": [
+          "product_friction"
+        ],
+        "timing_rationale": "'before going out' describes when the group collects contributions, not how long a repayment takes; no duration is stated.",
+        "evidence_type_rationale": "Own group's practice ('hum log... collect karte hai' = 'we collect').",
+        "theme_rationale": "The app only logs expenses and does not fit their pre-collection / pooling workflow.",
+        "notes": "Hinglish: 'this app only allows expenses... but we collect contribution before going out, what about that'. Theme could also be group_expectations (pre-collection routine). Author confirmed the drafted theme on 2026-12-25."
+      },
+      "engine": {
+        "timing_category": "unclear",
+        "timing_evidence": "",
+        "timing_basis": "no_timing_signal",
+        "timing_days_min": null,
+        "timing_days_max": null,
+        "unsettled": false,
+        "evidence_type": "unknown",
+        "evidence_type_basis": "no_evidence_type_signal",
+        "themes": [],
+        "theme_evidence": {},
+        "role": "unknown",
+        "segment": "unknown",
+        "confidence": 0.55
+      },
+      "outcome": "partial",
+      "issues": [
+        "evidence_type",
+        "themes"
+      ],
+      "timing_match": true,
+      "evidence_type_match": false,
+      "themes_match": false,
+      "theme_overlap": "disjoint",
+      "theme_jaccard": 0.0,
+      "false_positive_themes": [],
+      "missed_themes": [
+        "product_friction"
+      ],
+      "error": ""
+    },
+    {
+      "id": "G13",
+      "evidence_id": "RE-de75a982",
+      "selection": "stratified_random",
+      "stratum": "news",
+      "source_id": "RS027",
+      "source_type": "news_article",
+      "product_scope": "splitwise",
+      "relevance": "core",
+      "published_date": "2025-03-19",
+      "url": "https://www.livemint.com/mint-lounge/business-of-life/splitwise-app-expense-tracking-sharing-india-competitors-11742293866967.html",
+      "difficulty": "ambiguous",
+      "text": "Splitwise has made trip planning easier for Gauri Bansal, a product and strategy manager at a consumer internet company. A user for nearly a decade, she, too, discovered the app in college. “While I enjoy organising travel, I wouldn’t take on the role of the orchestrator of a trip without the app,” she admits. “It takes off the burden of accountability of the individual and puts it on the entire group to some extent.”",
+      "gold": {
+        "timing_category": "unclear",
+        "evidence_type": "first_hand_experience",
+        "themes": [
+          "group_expectations"
+        ],
+        "timing_rationale": "'A user for nearly a decade' is tenure of app use, not settlement timing.",
+        "evidence_type_rationale": "Quoted user speaks about her own practice ('I enjoy organising travel, I wouldn't take on the role of the orchestrator of a trip without the app').",
+        "theme_rationale": "Shifts the 'burden of accountability' from the individual to the whole group - a shared accountability norm.",
+        "notes": "Convention edge: Mint is a secondary_source in the corpus; evidence_type labels the quoted speaker's account. Alternative: secondary_research. Themes could also include trust_and_accountability. Author confirmed the drafted first_hand_experience and group_expectations on 2026-12-25."
+      },
+      "engine": {
+        "timing_category": "unclear",
+        "timing_evidence": "",
+        "timing_basis": "no_timing_signal",
+        "timing_days_min": null,
+        "timing_days_max": null,
+        "unsettled": false,
+        "evidence_type": "unknown",
+        "evidence_type_basis": "no_evidence_type_signal",
+        "themes": [],
+        "theme_evidence": {},
+        "role": "unknown",
+        "segment": "travel_groups",
+        "confidence": 0.55
+      },
+      "outcome": "partial",
+      "issues": [
+        "evidence_type",
+        "themes"
+      ],
+      "timing_match": true,
+      "evidence_type_match": false,
+      "themes_match": false,
+      "theme_overlap": "disjoint",
+      "theme_jaccard": 0.0,
+      "false_positive_themes": [],
+      "missed_themes": [
+        "group_expectations"
+      ],
+      "error": ""
+    },
+    {
+      "id": "G14",
+      "evidence_id": "RE-f0d2a70c",
+      "selection": "targeted",
+      "stratum": "targeted",
+      "source_id": "RS068",
+      "source_type": "forum_comment",
+      "product_scope": "splitwise",
+      "relevance": "core",
+      "published_date": "2026-12-11",
+      "url": "https://www.reddit.com/r/Travel_Hack/comments/1yi9gzb/comment/19tysjjusuev9/",
+      "difficulty": "clear",
+      "text": "Bad friends. My last group trip was 12 people and we used Splitwise and every balance was paid within an hour of the final receipt being entered. But we are also mostly all solo travelers who were meeting up for a week, so very comfortable doing our own things. I think the problem with most group trips is that people seem to think that because you came together you're now joined at the hip.",
+      "gold": {
+        "timing_category": "fast",
+        "evidence_type": "first_hand_experience",
+        "themes": [],
+        "timing_rationale": "'every balance was paid within an hour of the final receipt being entered' = same day, 0 days. 'meeting up for a week' is trip length, not settlement.",
+        "evidence_type_rationale": "Describes own group trip ('my last group trip... we used Splitwise and every balance was paid...').",
+        "theme_rationale": "Describes a trip that settled promptly; the closing remark about group-trip expectations is not a mapped problem theme.",
+        "notes": "Non-India context (RS068); used for timing-class coverage only. 'A week' is trip duration: a timing decoy."
+      },
+      "engine": {
+        "timing_category": "fast",
+        "timing_evidence": "within an hour",
+        "timing_basis": "duration_0_1_day",
+        "timing_days_min": 0.0,
+        "timing_days_max": 0.04,
+        "unsettled": false,
+        "evidence_type": "first_hand_experience",
+        "evidence_type_basis": "first_person_experience_or_behaviour",
+        "themes": [],
+        "theme_evidence": {},
+        "role": "unknown",
+        "segment": "friends",
+        "confidence": 0.8
+      },
+      "outcome": "agreement",
+      "issues": [],
+      "timing_match": true,
+      "evidence_type_match": true,
+      "themes_match": true,
+      "theme_overlap": "exact",
+      "theme_jaccard": 1.0,
+      "false_positive_themes": [],
+      "missed_themes": [],
+      "error": ""
+    },
+    {
+      "id": "G15",
+      "evidence_id": "RE-dfcf8992",
+      "selection": "targeted",
+      "stratum": "targeted",
+      "source_id": "RS049",
+      "source_type": "forum_comment",
+      "product_scope": "product_agnostic",
+      "relevance": "core",
+      "published_date": "2024-10-21",
+      "url": "https://www.reddit.com/r/AskIndia/comments/1g8msmf/comment/lt0khgh/",
+      "difficulty": "ambiguous",
+      "text": "Next time, make sure you settle up within a week. Anything more, and they forget all the fun they had and only remember you asking them money.",
+      "gold": {
+        "timing_category": "within_7",
+        "evidence_type": "advice",
+        "themes": [
+          "social_discomfort"
+        ],
+        "timing_rationale": "'settle up within a week' = 7 days inclusive.",
+        "evidence_type_rationale": "Second-person recommendation ('Next time, make sure you...'), no personal event.",
+        "theme_rationale": "Reason given is relational: after longer, people 'only remember you asking them money' - aversion to chasing / appearing petty. 'Forget the fun' is social memory, not forgetting to pay.",
+        "notes": "Timing is an advised norm, not observed behaviour. Theme edge (social_discomfort only vs also forgetfulness / group_expectations) flagged at review; author confirmed social_discomfort on 2026-12-25."
+      },
+      "engine": {
+        "timing_category": "within_7",
+        "timing_evidence": "within a week",
+        "timing_basis": "duration_2_7_days",
+        "timing_days_min": 0.0,
+        "timing_days_max": 7.0,
+        "unsettled": false,
+        "evidence_type": "advice",
+        "evidence_type_basis": "advice_language_without_first_hand_event",
+        "themes": [
+          "group_expectations"
+        ],
+        "theme_evidence": {
+          "group_expectations": [
+            "settle up within a week"
+          ]
+        },
+        "role": "unknown",
+        "segment": "unknown",
+        "confidence": 0.93
+      },
+      "outcome": "partial",
+      "issues": [
+        "themes"
+      ],
+      "timing_match": true,
+      "evidence_type_match": true,
+      "themes_match": false,
+      "theme_overlap": "disjoint",
+      "theme_jaccard": 0.0,
+      "false_positive_themes": [
+        "group_expectations"
+      ],
+      "missed_themes": [
+        "social_discomfort"
+      ],
+      "error": ""
+    },
+    {
+      "id": "G16",
+      "evidence_id": "RE-71f9d7eb",
+      "selection": "targeted",
+      "stratum": "targeted",
+      "source_id": "RS041",
+      "source_type": "forum_comment",
+      "product_scope": "multi_product",
+      "relevance": "core",
+      "published_date": "2023-02-19",
+      "url": "https://www.reddit.com/r/india/comments/11685ct/comment/j969fpz/",
+      "difficulty": "ambiguous",
+      "text": "we 6 people shared 3 rooms in a house.we used splitwise . it ws actually nice .just enter how much you spent and how many people were involved. do it for a week and sit settle by end if week.it tells you how much you owe to each and every person.it is very easy.can even pay thru gpay from that app directly",
+      "gold": {
+        "timing_category": "within_7",
+        "evidence_type": "first_hand_experience",
+        "themes": [],
+        "timing_rationale": "'do it for a week and settle by end of week' = settle at 7 days. A competing reading is periodic (a weekly clearing rhythm); labelled within_7 because the text states a single end-of-week horizon (author confirmed within_7 on 2026-12-25).",
+        "evidence_type_rationale": "Reports own house practice ('we 6 people shared 3 rooms... we used splitwise... it ws actually nice') with an advisory tail.",
+        "theme_rationale": "Positive description and advice; no problem theme is stated. group_expectations is a plausible addition if the weekly settling routine is read as a norm.",
+        "notes": "Multi-product scope: mentions Splitwise and paying through GPay from the app. Timing edge (within_7 vs periodic) and themes edge ([] vs group_expectations) flagged at review; author confirmed within_7 and [] on 2026-12-25."
+      },
+      "engine": {
+        "timing_category": "within_7",
+        "timing_evidence": "for a week",
+        "timing_basis": "duration_2_7_days",
+        "timing_days_min": 7.0,
+        "timing_days_max": 7.0,
+        "unsettled": false,
+        "evidence_type": "first_hand_experience",
+        "evidence_type_basis": "first_person_experience_or_behaviour",
+        "themes": [],
+        "theme_evidence": {},
+        "role": "unknown",
+        "segment": "unknown",
+        "confidence": 0.8
+      },
+      "outcome": "agreement",
+      "issues": [],
+      "timing_match": true,
+      "evidence_type_match": true,
+      "themes_match": true,
+      "theme_overlap": "exact",
+      "theme_jaccard": 1.0,
+      "false_positive_themes": [],
+      "missed_themes": [],
+      "error": ""
+    },
+    {
+      "id": "G17",
+      "evidence_id": "RE-e553e6f9",
+      "selection": "targeted",
+      "stratum": "targeted",
+      "source_id": "RS042",
+      "source_type": "forum_comment",
+      "product_scope": "splitwise",
+      "relevance": "core",
+      "published_date": "2023-08-15",
+      "url": "https://www.reddit.com/r/Chennai/comments/15rgw8i/comment/jw8r91t/",
+      "difficulty": "adversarial",
+      "text": "My friends LITERALLY insist me to use this app called Splitwise\n\nYou just enter payment stuff and it automatically sets off against payables and shows your balance\n\nEven when I don't use it, they just upload it on my behalf or they remind me that I didn't do it lol.\n\nDo we immediately settle up? Nah, we go out too frequently so monthly once settle pannuvom. Still, we cycle payments among ourselves so balance avvlo varaadhu tbh.",
+      "gold": {
+        "timing_category": "periodic",
+        "evidence_type": "first_hand_experience",
+        "themes": [
+          "group_expectations",
+          "convenience_and_fewer_transfers"
+        ],
+        "timing_rationale": "'Do we immediately settle up? Nah... monthly once settle pannuvom' = we settle once a month by design. 'Immediately' is negated and must not be read as fast.",
+        "evidence_type_rationale": "Own group's practice ('My friends insist me to use... we go out too frequently... monthly once settle pannuvom... we cycle payments among ourselves').",
+        "theme_rationale": "Monthly settling routine and friends insisting on the app (group expectations); cycling payments so balances stay low (netting / fewer transfers).",
+        "notes": "Adversarial: negated 'immediately'; Tamil-English ('monthly once settle pannuvom' = 'we settle monthly once'; 'balance avvlo varaadhu' = 'balance does not build up')."
+      },
+      "engine": {
+        "timing_category": "periodic",
+        "timing_evidence": "monthly once settle",
+        "timing_basis": "periodic_phrase:monthly cadence",
+        "timing_days_min": null,
+        "timing_days_max": null,
+        "unsettled": false,
+        "evidence_type": "first_hand_experience",
+        "evidence_type_basis": "first_person_experience_or_behaviour",
+        "themes": [],
+        "theme_evidence": {},
+        "role": "unknown",
+        "segment": "friends",
+        "confidence": 0.8
+      },
+      "outcome": "partial",
+      "issues": [
+        "themes"
+      ],
+      "timing_match": true,
+      "evidence_type_match": true,
+      "themes_match": false,
+      "theme_overlap": "disjoint",
+      "theme_jaccard": 0.0,
+      "false_positive_themes": [],
+      "missed_themes": [
+        "group_expectations",
+        "convenience_and_fewer_transfers"
+      ],
+      "error": ""
+    },
+    {
+      "id": "G18",
+      "evidence_id": "RE-2945fd36",
+      "selection": "targeted",
+      "stratum": "targeted",
+      "source_id": "RS041",
+      "source_type": "forum_comment",
+      "product_scope": "splitwise",
+      "relevance": "core",
+      "published_date": "2023-02-19",
+      "url": "https://www.reddit.com/r/india/comments/11685ct/comment/j95ilqu/",
+      "difficulty": "ambiguous",
+      "text": "You should use splitwise and clear your dues periodically. Avoids awkward conversations like this.",
+      "gold": {
+        "timing_category": "periodic",
+        "evidence_type": "advice",
+        "themes": [
+          "social_discomfort"
+        ],
+        "timing_rationale": "'clear your dues periodically' describes an intentional recurring clearing rhythm.",
+        "evidence_type_rationale": "Second-person recommendation to the OP ('You should use splitwise and clear your dues...').",
+        "theme_rationale": "'Avoids awkward conversations like this' - asking for money is socially awkward.",
+        "notes": "Advice; timing is a recommended rhythm, not an observed duration."
+      },
+      "engine": {
+        "timing_category": "unclear",
+        "timing_evidence": "",
+        "timing_basis": "no_timing_signal",
+        "timing_days_min": null,
+        "timing_days_max": null,
+        "unsettled": false,
+        "evidence_type": "advice",
+        "evidence_type_basis": "advice_language_without_first_hand_event",
+        "themes": [
+          "social_discomfort"
+        ],
+        "theme_evidence": {
+          "social_discomfort": [
+            "awkward"
+          ]
+        },
+        "role": "unknown",
+        "segment": "unknown",
+        "confidence": 0.78
+      },
+      "outcome": "disagreement",
+      "issues": [
+        "timing_category"
+      ],
+      "timing_match": false,
+      "evidence_type_match": true,
+      "themes_match": true,
+      "theme_overlap": "exact",
+      "theme_jaccard": 1.0,
+      "false_positive_themes": [],
+      "missed_themes": [],
+      "error": ""
+    },
+    {
+      "id": "G19",
+      "evidence_id": "RE-9584df9e",
+      "selection": "targeted",
+      "stratum": "targeted",
+      "source_id": "RS049",
+      "source_type": "forum_thread",
+      "product_scope": "splitwise",
+      "relevance": "core",
+      "published_date": "2024-10-21",
+      "url": "https://www.reddit.com/r/AskIndia/comments/1g8msmf/few_friends_havent_paid_and_cleared_their",
+      "difficulty": "ambiguous",
+      "text": "I have a huge friend circle. For any payment splitting, tracking and settlement, we use Spltwise.\n\nI am a kind of person who generally gets forward to pay for the group (or atleast I used to do earlier). Most of my friends pay back in few weeks, few in months.\n\nBut then there are a few who havent paid me back in a while (>1 year). These expenses are from common expenses we incur whenever we went partying, attended a marriage, etc.\n\nI have tried sending nudges through Spltiwise app and email reminders but no luck. I dont want to look cheap by asking few of friends who owe me couple of thousand bucks at the same time, i want them to clear this up.\n\nI hate the fact that there are people who always gets behind while paying for a group. Worst are those, who doesnt even care for paying back.\n\nAny suggestions guys!",
+      "gold": {
+        "timing_category": "after_7",
+        "evidence_type": "first_hand_experience",
+        "themes": [
+          "social_discomfort",
+          "trust_and_accountability"
+        ],
+        "timing_rationale": "'Most of my friends pay back in few weeks, few in months... a few who haven't paid me back in a while (>1 year)' - all stated durations exceed 7 days.",
+        "evidence_type_rationale": "Describes own friend circle and own follow-up attempts ('I have tried sending nudges...').",
+        "theme_rationale": "'I don't want to look cheap by asking' (social discomfort); friends who have not paid for >1 year and 'doesn't even care for paying back' (trust / accountability).",
+        "notes": "Timing: 'few weeks' is read as more than 7 days (>= 3 weeks); author confirmed after_7 on 2026-12-25. Records nudges 'no luck' and email reminders - relevant to the no-reminders constraint."
+      },
+      "engine": {
+        "timing_category": "unclear",
+        "timing_evidence": "",
+        "timing_basis": "unsettled_without_duration",
+        "timing_days_min": null,
+        "timing_days_max": null,
+        "unsettled": true,
+        "evidence_type": "first_hand_experience",
+        "evidence_type_basis": "first_person_experience_or_behaviour",
+        "themes": [
+          "social_discomfort",
+          "trust_and_accountability",
+          "product_friction"
+        ],
+        "theme_evidence": {
+          "social_discomfort": [
+            "dont want to look cheap",
+            "look cheap"
+          ],
+          "trust_and_accountability": [
+            "doesnt even care for paying back",
+            "havent paid me back in a while"
+          ],
+          "product_friction": [
+            "email reminders but no luck"
+          ]
+        },
+        "role": "payer",
+        "segment": "friends",
+        "confidence": 0.86
+      },
+      "outcome": "disagreement",
+      "issues": [
+        "timing_category",
+        "themes"
+      ],
+      "timing_match": false,
+      "evidence_type_match": true,
+      "themes_match": false,
+      "theme_overlap": "partial",
+      "theme_jaccard": 0.6667,
+      "false_positive_themes": [
+        "product_friction"
+      ],
+      "missed_themes": [],
+      "error": ""
+    },
+    {
+      "id": "G20",
+      "evidence_id": "RE-022da486",
+      "selection": "targeted",
+      "stratum": "targeted",
+      "source_id": "RS069",
+      "source_type": "forum_comment",
+      "product_scope": "splitwise",
+      "relevance": "core",
+      "published_date": "2026-12-14",
+      "url": "https://www.reddit.com/r/personalfinanceindia/comments/1yk0t7c/comment/19u3kzqlbljy9/",
+      "difficulty": "clear",
+      "text": "I prefer anyone paying the bill. If you have paid a lot and have liquidity issue, just back off and ask the group to pay, no looking at splitwise always. Update all in splitwise. Settle at the end of the trip.\n\nI have even paid for whole trips and waited till next month for every one to settle (when salary arrives) when I had surplus cash. Trip members would politely ask if its okay to do it before delaying. Some close friends would even disclose upfront that they cash crunch and they would repay on next or next to next month's salary.",
+      "gold": {
+        "timing_category": "after_7",
+        "evidence_type": "first_hand_experience",
+        "themes": [
+          "cash_flow_constraints"
+        ],
+        "timing_rationale": "'waited till next month for every one to settle (when salary arrives)' and 'repay on next or next to next month's salary' = well beyond 7 days. 'Settle at the end of the trip' alone gives no duration.",
+        "evidence_type_rationale": "Own practice ('I have even paid for whole trips and waited till next month... when I had surplus cash').",
+        "theme_rationale": "Waiting for salary and friends disclosing a cash crunch; repayment on next / next-to-next month's salary.",
+        "notes": "Delay is explicitly tied to salary timing / liquidity, not unwillingness - supports KF2."
+      },
+      "engine": {
+        "timing_category": "unclear",
+        "timing_evidence": "",
+        "timing_basis": "no_timing_signal",
+        "timing_days_min": null,
+        "timing_days_max": null,
+        "unsettled": false,
+        "evidence_type": "first_hand_experience",
+        "evidence_type_basis": "first_person_experience_or_behaviour",
+        "themes": [
+          "cash_flow_constraints"
+        ],
+        "theme_evidence": {
+          "cash_flow_constraints": [
+            "cash crunch"
+          ]
+        },
+        "role": "unknown",
+        "segment": "travel_groups",
+        "confidence": 0.78
+      },
+      "outcome": "disagreement",
+      "issues": [
+        "timing_category"
+      ],
+      "timing_match": false,
+      "evidence_type_match": true,
+      "themes_match": true,
+      "theme_overlap": "exact",
+      "theme_jaccard": 1.0,
+      "false_positive_themes": [],
+      "missed_themes": [],
+      "error": ""
+    },
+    {
+      "id": "G21",
+      "evidence_id": "RE-73c140e3",
+      "selection": "targeted",
+      "stratum": "targeted",
+      "source_id": "RS055",
+      "source_type": "forum_comment",
+      "product_scope": "splitwise",
+      "relevance": "core",
+      "published_date": "2026-05-05",
+      "url": "https://www.reddit.com/r/developersIndia/comments/1t4d0pu/comment/ok2m2mf/",
+      "difficulty": "adversarial",
+      "text": "The only reason I would look for an alternative for Splitwise as an Indian would be the daily limits that has been put in place. Even edits are counted as part of those edits.\n\nRecently I was on a trip and I introduced this to my group of friends and it took us 2 days after the trip to just add everything.",
+      "gold": {
+        "timing_category": "unclear",
+        "evidence_type": "first_hand_experience",
+        "themes": [
+          "product_friction"
+        ],
+        "timing_rationale": "'took us 2 days after the trip to just add everything' is logging / entry lag, not settlement timing.",
+        "evidence_type_rationale": "Own trip ('I introduced this to my group of friends and it took us 2 days...').",
+        "theme_rationale": "Daily limits, edits counted as entries, and slow post-trip entry. incorrect_expense_records (late entries) is a plausible extra theme.",
+        "notes": "Adversarial timing decoy: '2 days' refers to recording after the trip, not repayment."
+      },
+      "engine": {
+        "timing_category": "unclear",
+        "timing_evidence": "",
+        "timing_basis": "no_timing_signal",
+        "timing_days_min": null,
+        "timing_days_max": null,
+        "unsettled": false,
+        "evidence_type": "first_hand_experience",
+        "evidence_type_basis": "first_person_experience_or_behaviour",
+        "themes": [
+          "product_friction"
+        ],
+        "theme_evidence": {
+          "product_friction": [
+            "daily limits"
+          ]
+        },
+        "role": "unknown",
+        "segment": "travel_groups",
+        "confidence": 0.78
+      },
+      "outcome": "agreement",
+      "issues": [],
+      "timing_match": true,
+      "evidence_type_match": true,
+      "themes_match": true,
+      "theme_overlap": "exact",
+      "theme_jaccard": 1.0,
+      "false_positive_themes": [],
+      "missed_themes": [],
+      "error": ""
+    },
+    {
+      "id": "G22",
+      "evidence_id": "RE-742d64d6",
+      "selection": "targeted",
+      "stratum": "targeted",
+      "source_id": "RS006",
+      "source_type": "app_store_review",
+      "product_scope": "splitwise",
+      "relevance": "core",
+      "published_date": "2026-06-18",
+      "url": "https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&hl=en_IN&gl=IN#review-33aaa930-12f5-401c-b09e-63e7c57ce187",
+      "difficulty": "adversarial",
+      "text": "Do you owe money to a mortal enemy? Use splitwise pay! They'll have to download this app, because it's not available on the website. They'll have to provide personal details and connect their bank account (assuming they want the money). Once you send the money, it'll stay \"pending\" for 3-5 business days (yeah yeah yeah, \"it's standard ACH\", but competitors don't make you wait the same way) before they can initiate a withdrawal which will ALSO take 3-5 business days. Well done yall.",
+      "gold": {
+        "timing_category": "unclear",
+        "evidence_type": "opinion",
+        "themes": [
+          "product_friction"
+        ],
+        "timing_rationale": "Payout legs: pending '3-5 business days' then withdrawal '3-5 business days' - the combined 6-10 business days crosses the 7-day boundary, and the delay is a payout/product delay, not debtor settlement.",
+        "evidence_type_rationale": "Sarcastic warning about Splitwise Pay ('Use splitwise pay!') without a clear personal transaction event.",
+        "theme_rationale": "Payout / withdrawal delays, app-only access, personal details and bank connection required.",
+        "notes": "Adversarial: two 3-5 business-day legs; the range crosses 7 days -> unclear (cf. II-02, II-03). No clear first-person event, so opinion."
+      },
+      "engine": {
+        "timing_category": "unclear",
+        "timing_evidence": "",
+        "timing_basis": "no_timing_signal",
+        "timing_days_min": null,
+        "timing_days_max": null,
+        "unsettled": false,
+        "evidence_type": "opinion",
+        "evidence_type_basis": "app_store_review_feedback_without_personal_experience",
+        "themes": [],
+        "theme_evidence": {},
+        "role": "unknown",
+        "segment": "unknown",
+        "confidence": 0.65
+      },
+      "outcome": "partial",
+      "issues": [
+        "themes"
+      ],
+      "timing_match": true,
+      "evidence_type_match": true,
+      "themes_match": false,
+      "theme_overlap": "disjoint",
+      "theme_jaccard": 0.0,
+      "false_positive_themes": [],
+      "missed_themes": [
+        "product_friction"
+      ],
+      "error": ""
+    }
+  ]
+}

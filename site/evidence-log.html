@@ -1,0 +1,1307 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="AI Evidence Log for the Splitwise shared-expense study: public sources and volume, 22-item author-confirmed golden-set evaluation, and rejected/corrected AI outputs.">
+<meta name="color-scheme" content="light">
+<title>AI Evidence Log · Splitwise shared-expense study</title>
+<style>
+:root{
+  --paper:#faf7f0; --panel:#ffffff; --ink:#1b2a22; --muted:#4b5a52; --line:#d8d2c4;
+  --green:#14532d; --green-soft:#e3f0e6; --teal:#0f5c63; --amber:#8a4b08; --amber-soft:#fdf0d8;
+  --red:#9a2a1f; --red-soft:#fbe6e1; --blue:#1e3a8a; --blue-soft:#e7ecfb; --purple:#5b2a86; --purple-soft:#f0e7fa;
+  --radius:12px; --maxw:1080px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+a{color:var(--teal);text-underline-offset:2px}
+a:hover{color:var(--green)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+header.hero{background:linear-gradient(160deg,#0f3d2a 0%,#134e36 55%,#0f5c63 100%);color:#fff;padding:34px 0 26px}
+header.hero .kicker{margin:0 0 8px;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#f6c667;font-weight:700}
+header.hero h1{margin:0 0 10px;font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1.15;letter-spacing:-.01em;max-width:26ch}
+header.hero .lede{margin:0;max-width:78ch;color:#e9f3ec;font-size:1.05rem}
+.hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:20px 0 0;padding:0;list-style:none}
+.hero-stats li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:10px 12px}
+.hero-stats b{display:block;font-size:1.45rem;line-height:1.2;color:#fff}
+.hero-stats span{font-size:14px;color:#dcebe0}
+.hero .meta{margin:14px 0 0;font-size:14px;color:#c9dfd0}
+nav.toc{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav.toc ul{display:flex;flex-wrap:wrap;gap:4px 6px;margin:0 auto;padding:8px 20px;max-width:var(--maxw);list-style:none}
+nav.toc a{display:inline-block;padding:6px 10px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600;color:var(--green)}
+nav.toc a:hover{background:var(--green-soft)}
+main{padding:10px 0 40px}
+section{padding:26px 0 6px;scroll-margin-top:64px}
+h2{font-size:clamp(1.35rem,2.4vw,1.8rem);line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+h3{font-size:1.15rem;margin:22px 0 8px}
+h4{font-size:1rem;margin:0 0 6px}
+p{margin:8px 0}
+.sub{color:var(--muted);max-width:82ch}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.mono{font-family:"Cascadia Mono",Consolas,"Courier New",monospace;font-size:.88em}
+.callout{border-radius:var(--radius);padding:14px 16px;margin:14px 0;border:1px solid var(--line);background:var(--panel)}
+.callout h3{margin:0 0 6px;font-size:1.02rem}
+.callout.warn{background:var(--amber-soft);border-color:#e3bf7a}
+.callout.info{background:var(--blue-soft);border-color:#b9c6ef}
+.callout.ok{background:var(--green-soft);border-color:#a9cdb4}
+.callout ul{margin:6px 0 0;padding-left:20px}
+.callout li{margin:4px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+.stat b{display:block;font-size:1.55rem;line-height:1.15;color:var(--green)}
+.stat span{font-size:14px;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:12px 0}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+caption{caption-side:top;text-align:left;padding:10px 12px 6px;font-weight:700;color:var(--ink)}
+th,td{padding:8px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{background:#f1ede2;font-size:14px;letter-spacing:.01em;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tfoot td{font-weight:700;background:#f7f4ec}
+.chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:13.5px;line-height:1.45;border:1px solid transparent;white-space:nowrap;margin:1px 2px 1px 0}
+.chip-theme{background:#eef2f7;border-color:#c9d4e2;color:#1f3350}
+.chip-neutral{background:#f1ede2;border-color:var(--line);color:var(--ink)}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;font-size:13.5px;font-weight:700;white-space:nowrap}
+.badge-ok{background:var(--green-soft);color:var(--green);border:1px solid #9cc7a9}
+.badge-warn{background:var(--amber-soft);color:var(--amber);border:1px solid #dfba72}
+.badge-bad{background:var(--red-soft);color:var(--red);border:1px solid #e3a79e}
+.badge-err{background:var(--purple-soft);color:var(--purple);border:1px solid #c9aee6}
+.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0}
+.metric{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px}
+.metric .k{font-size:13.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.metric .v{font-size:1.65rem;font-weight:800;line-height:1.2;color:var(--green);margin-top:2px}
+.metric .d{font-size:14px;color:var(--muted)}
+.bar{display:flex;height:14px;border-radius:999px;overflow:hidden;margin:8px 0 6px;border:1px solid var(--line)}
+.bar span{display:block}
+.seg-ok{background:#2f7d4f}.seg-warn{background:#d99a2b}.seg-bad{background:#c0453a}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;padding:0;margin:6px 0 0;font-size:14px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+table.matrix td{text-align:center;font-variant-numeric:tabular-nums}
+table.matrix th[scope=row]{white-space:nowrap}
+table.matrix td.diag{background:var(--green-soft);font-weight:700}
+table.matrix td.off{background:var(--red-soft);color:var(--red);font-weight:700}
+table.matrix td.zero{color:#8a938d}
+table.matrix tfoot td,table.matrix tfoot th{background:#f7f4ec;font-weight:700}
+details.item{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);margin:8px 0;padding:0}
+details.item>summary{cursor:pointer;padding:11px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;list-style:none}
+details.item>summary::-webkit-details-marker{display:none}
+details.item>summary::before{content:"\25B8";font-size:14px;color:var(--muted);display:inline-block;transition:transform .15s ease}
+details.item[open]>summary::before{transform:rotate(90deg)}
+details.item>summary .gid{font-weight:800;min-width:2.6em}
+details.item>summary .sumtext{color:var(--muted);font-size:14.5px;flex:1 1 320px}
+details.item .body{padding:2px 16px 14px;border-top:1px solid var(--line)}
+details.ledger{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:0;margin:12px 0}
+details.ledger>summary{cursor:pointer;padding:11px 14px;font-weight:700;color:var(--green)}
+details.ledger .pad{padding:0 14px 12px}
+blockquote{margin:10px 0;padding:10px 14px;border-left:4px solid var(--teal);background:#f4f8f8;border-radius:0 8px 8px 0;overflow-wrap:anywhere}
+blockquote p{margin:0}
+.label-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:8px 0}
+.label-grid div{background:#f7f4ec;border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+.label-grid dt{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+.label-grid dd{margin:2px 0 0;font-weight:600}
+.correct-card{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);margin:16px 0;overflow:hidden}
+.correct-card .head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:13px 16px;background:#f1ede2;border-bottom:1px solid var(--line)}
+.correct-card .head .rank{font-weight:800;color:var(--red)}
+.correct-card .pad{padding:14px 16px}
+.side-by-side{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:10px 0}
+.panel-ai,.panel-gold{border:1px solid var(--line);border-radius:10px;padding:12px 13px}
+.panel-ai{background:var(--red-soft);border-color:#e3a79e}
+.panel-gold{background:var(--green-soft);border-color:#9cc7a9}
+.panel-ai h4,.panel-gold h4{margin:0 0 8px}
+.panel-ai dl,.panel-gold dl{margin:0}
+.panel-ai dt,.panel-gold dt{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700;margin-top:8px}
+.panel-ai dd,.panel-gold dd{margin:2px 0 0}
+ul.clean{margin:6px 0;padding-left:20px}
+ul.clean li{margin:4px 0}
+.kv{display:grid;grid-template-columns:minmax(170px,230px) 1fr;gap:4px 14px;font-size:15px}
+.kv dt{font-weight:700;color:var(--muted)}
+.kv dd{margin:0;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);background:#f1ede2;padding:20px 0 30px;color:var(--muted);font-size:14.5px}
+.totop{font-size:14px}
+@media (max-width:640px){
+  .wrap{padding:0 14px}
+  nav.toc ul{padding:6px 14px}
+  .kv{grid-template-columns:1fr}
+  th,td{padding:7px 8px}
+}
+@media print{
+  nav.toc{position:static}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+<a class="visually-hidden" href="#main" style="position:absolute;left:-9999px;top:auto" onfocus="this.style.left='12px';this.style.top='12px';this.style.background='#fff';this.style.padding='8px';this.style.zIndex='99'" onblur="this.style.left='-9999px'">Skip to main content</a>
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">PM case · Splitwise · AI Evidence Log</p>
+    <h1>AI Evidence Log: what was collected, how it was labelled, where the AI was wrong</h1>
+    <p class="lede">A public record for a study of why shared expenses do — or do not — get fully settled within seven days. Every finding traces to a public source; AI-drafted labels are disclosed as such; rejected AI outputs are kept in view.</p>
+    <ul class="hero-stats" aria-label="Key figures">
+      <li><b>2,229</b><span>public evidence items</span></li>
+      <li><b>73 <span aria-hidden="true">·</span> 59</b><span>sources in ledger · contributing</span></li>
+      <li><b>22</b><span>golden-set items (13 random + 9 targeted)</span></li>
+      <li><b>19/22</b><span>timing agreement (86.4%)</span></li>
+      <li><b>6 / 13 / 3</b><span>agreement / partial / disagreement</span></li>
+    </ul>
+    <p class="meta">Golden set v1.0 · labels AI-drafted then author-confirmed as drafted on 2026-12-25 · frozen deterministic analyzer, no LLM · page built 2026-12-25 13:21 UTC from the study data files</p>
+  </div>
+</header>
+<nav class="toc" aria-label="On this page">
+  <ul>
+    <li><a href="#disclosure">How to read this log</a></li>
+    <li><a href="#sources">1. Sources &amp; volume</a></li>
+    <li><a href="#golden">2. Golden-set evaluation</a></li>
+    <li><a href="#corrected">3. Corrected AI outputs</a></li>
+    <li><a href="#limits">4. Limits &amp; audit trail</a></li>
+  </ul>
+</nav>
+<main id="main">
+<section id="disclosure" aria-labelledby="disclosure-h">
+  <div class="wrap">
+    <h2 id="disclosure-h">How to read this log</h2>
+    <div class="grid-2">
+      <div class="callout ok">
+        <h3><span aria-hidden="true">✓</span> What is labelled, and how</h3>
+        <ul class="small">
+          <li><strong>Research corpus labels</strong> in the engine (timing, evidence type, themes) come from a transparent rule-based analyzer with a verbatim quote or stated basis for each label; <span class="mono">unclear</span> is returned when no duration is stated.</li>
+          <li><strong>Golden-set gold labels</strong> were drafted by the AI assistant from the verbatim excerpts using the engine taxonomy, then reviewed and <strong>confirmed as drafted by the study author on 2026-12-25</strong> (all 22, no changes). Single labeler; no independent second annotator; no inter-annotator agreement.</li>
+          <li><strong>Frozen before the draw:</strong> the analyzer was not tuned on the golden set; evaluation used no LLM and was not written to the engine database.</li>
+        </ul>
+      </div>
+      <div class="callout info">
+        <h3><span aria-hidden="true">ⓘ</span> Three kinds of claim in the wider study</h3>
+        <ul class="small">
+          <li><strong>Direct evidence</strong> — what a named public source actually says, with its <span class="mono">RE-</span> evidence ID and public URL (verbatim excerpts, PII redacted).</li>
+          <li><strong>AI interpretation</strong> — synthesis written by the analyst; labelled as interpretation wherever it appears.</li>
+          <li><strong>Unvalidated hypothesis</strong> — testable propositions for primary research and the MVP test; never presented as findings.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small muted">Public online voices are self-selected and complaint-skewed. Nothing in this log is a prevalence estimate, a settlement rate, a product ranking, or a claim that delayed payment means unwillingness to pay.</p>
+  </div>
+</section>
+
+<section id="sources" aria-labelledby="sources-h">
+  <div class="wrap">
+    <h2 id="sources-h">1. Sources and volume</h2>
+    <p class="sub">The research corpus is a <strong>convenience / purposeful sample</strong> of public Indian shared-expense content, built on 2026-12-24. Every included item has a source ID (<span class="mono">RSxxx</span>), an evidence ID (<span class="mono">RE-xxxxxxxx</span>) and a public URL. Public text is verbatim after PII redaction; author handles are irreversibly hashed and raw handles are never stored.</p>
+
+    <div class="stats" role="list">
+      <div class="stat" role="listitem"><b>9,080</b><span>raw items fetched / captured</span></div>
+      <div class="stat" role="listitem"><b>2,229</b><span>included evidence items</span></div>
+      <div class="stat" role="listitem"><b>73</b><span>sources in ledger (59 contributing)</span></div>
+      <div class="stat" role="listitem"><b>2,089</b><span>first-hand public items (vs 140 secondary)</span></div>
+      <div class="stat" role="listitem"><b>2017-09-27 → 2026-12-23</b><span>published-date range of included items</span></div>
+      <div class="stat" role="listitem"><b>1,900</b><span>items mentioning / about Splitwise</span></div>
+    </div>
+
+    <h3>Where the evidence comes from</h3>
+    <div class="table-wrap">
+      <table>
+        <caption>Source families: sources, contributing sources and included items</caption>
+        <thead><tr><th scope="col">Family</th><th scope="col" class="num">Sources in ledger</th><th scope="col" class="num">Contributing ≥1 item</th><th scope="col" class="num">Included items</th><th scope="col">What it covers</th></tr></thead>
+        <tbody><tr><td><strong>App reviews (India)</strong></td><td class="num">6</td><td class="num">6</td><td class="num">1,819</td><td>Apple App Store (India storefront) and Google Play (India) public reviews for Splitwise, Google Pay and PhonePe.</td></tr><tr><td><strong>Reddit</strong></td><td class="num">33</td><td class="num">31</td><td class="num">257</td><td>Public logged-out threads discovered via public search in Indian communities and related finance/product subreddits (posts + rendered comments).</td></tr><tr><td><strong>YouTube</strong></td><td class="num">20</td><td class="num">8</td><td class="num">13</td><td>Public top-level comments on purposefully selected India-relevant videos about splitting expenses.</td></tr><tr><td><strong>Articles / blogs</strong></td><td class="num">14</td><td class="num">14</td><td class="num">140</td><td>Indian news articles and commercial product/competitor blog paragraphs (secondary sources, never counted as first-hand).</td></tr></tbody>
+        <tfoot><tr><td>Total</td><td class="num">73</td><td class="num">59</td><td class="num">2,229</td><td>Convenience sample, not representative of any market</td></tr></tfoot>
+      </table>
+    </div>
+
+    <div class="grid-2">
+      <div class="table-wrap">
+        <table>
+          <caption>Included items by source type</caption>
+          <thead><tr><th scope="col">Source type</th><th scope="col" class="num">Items</th></tr></thead>
+          <tbody><tr><td>App-store review <span class="mono muted">app_store_review</span></td><td class="num">1,819</td></tr><tr><td>Forum comment <span class="mono muted">forum_comment</span></td><td class="num">226</td></tr><tr><td>Blog article <span class="mono muted">product_blog</span></td><td class="num">120</td></tr><tr><td>Forum thread / post <span class="mono muted">forum_thread</span></td><td class="num">31</td></tr><tr><td>News article <span class="mono muted">news_article</span></td><td class="num">20</td></tr><tr><td>YouTube comment <span class="mono muted">youtube_comment</span></td><td class="num">13</td></tr></tbody>
+          <tfoot><tr><td>Total</td><td class="num">2,229</td></tr></tfoot>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption>Included items by product scope (mention-based, not a usage measure)</caption>
+          <thead><tr><th scope="col">Product scope</th><th scope="col" class="num">Items</th></tr></thead>
+          <tbody><tr><td>Mentions or is about Splitwise <span class="mono muted">splitwise</span></td><td class="num">1,900</td></tr><tr><td>Product-agnostic (no product named) <span class="mono muted">product_agnostic</span></td><td class="num">278</td></tr><tr><td>Mentions or is about Google Pay <span class="mono muted">gpay</span></td><td class="num">30</td></tr><tr><td>Mentions more than one product <span class="mono muted">multi_product</span></td><td class="num">11</td></tr><tr><td>Mentions or is about PhonePe <span class="mono muted">phonepe</span></td><td class="num">10</td></tr></tbody>
+          <tfoot><tr><td>Total</td><td class="num">2,229</td></tr></tfoot>
+        </table>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <h3>Collection cautions (read before quoting any count)</h3>
+      <ul><li>Public online voices are self-selected and heavily skew toward complaints and strongly felt experiences.</li><li>App-store review feeds are recent/helpful windows, not random or historical samples.</li><li>Product blogs and news articles are secondary sources and commercially interested; they are flagged evidence_tier=secondary_source and are not first-hand respondent evidence.</li><li>Silent settlements and people who never post are not observable here; primary research is needed for true settlement rates and non-posting behaviour.</li><li>Petitions/products are not endorsed; inclusion in the corpus is not verification of factual claims.</li></ul>
+    </div>
+
+    <details class="ledger">
+      <summary>Full source ledger — all 73 sources with public URLs and included-item counts</summary>
+      <div class="pad table-wrap">
+        <table>
+          <caption>Source ledger (sorted by source ID)</caption>
+          <thead><tr><th scope="col">ID</th><th scope="col">Platform</th><th scope="col">Title</th><th scope="col">Type</th><th scope="col">Published</th><th scope="col" class="num">Items</th><th scope="col">URL</th></tr></thead>
+          <tbody><tr><td class="mono">RS001</td><td>Apple App Store — Google Pay (India)</td><td>Google Pay — public App Store reviews (India storefront)</td><td>app_store_review</td><td>—</td><td class="num">3</td><td><a href="https://apps.apple.com/in/app/google-pay-upi-cards-loans/id1193357041" target="_blank" rel="noopener noreferrer" title="https://apps.apple.com/in/app/google-pay-upi-cards-loans/id1193357041">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS002</td><td>Apple App Store — PhonePe (India)</td><td>PhonePe — public App Store reviews (India storefront)</td><td>app_store_review</td><td>—</td><td class="num">3</td><td><a href="https://apps.apple.com/in/app/phonepe-upi-payment-recharge/id1170055821" target="_blank" rel="noopener noreferrer" title="https://apps.apple.com/in/app/phonepe-upi-payment-recharge/id1170055821">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS003</td><td>Apple App Store — Splitwise (India)</td><td>Splitwise — public App Store reviews (India storefront)</td><td>app_store_review</td><td>—</td><td class="num">536</td><td><a href="https://apps.apple.com/in/app/splitwise/id458023433" target="_blank" rel="noopener noreferrer" title="https://apps.apple.com/in/app/splitwise/id458023433">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS004</td><td>Google Play — Google Pay (India)</td><td>Google Pay — public Google Play reviews (India)</td><td>app_store_review</td><td>—</td><td class="num">16</td><td><a href="https://play.google.com/store/apps/details?id=com.google.android.apps.nbu.paisa.user&amp;hl=en_IN&amp;gl=IN" target="_blank" rel="noopener noreferrer" title="https://play.google.com/store/apps/details?id=com.google.android.apps.nbu.paisa.user&amp;hl=en_IN&amp;gl=IN">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS005</td><td>Google Play — PhonePe (India)</td><td>PhonePe — public Google Play reviews (India)</td><td>app_store_review</td><td>—</td><td class="num">2</td><td><a href="https://play.google.com/store/apps/details?id=com.phonepe.app&amp;hl=en_IN&amp;gl=IN" target="_blank" rel="noopener noreferrer" title="https://play.google.com/store/apps/details?id=com.phonepe.app&amp;hl=en_IN&amp;gl=IN">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS006</td><td>Google Play — Splitwise (India)</td><td>Splitwise — public Google Play reviews (India)</td><td>app_store_review</td><td>—</td><td class="num">1,259</td><td><a href="https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&amp;hl=en_IN&amp;gl=IN" target="_blank" rel="noopener noreferrer" title="https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&amp;hl=en_IN&amp;gl=IN">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS007</td><td>YouTube</td><td>How to Split Expenses on PhonePe 🔥 | Easy Bill Split Feature Explained Step-by-Step</td><td>youtube_video_comments</td><td>—</td><td class="num">0</td><td><a href="https://www.youtube.com/watch?v=-HbZg76ZIPU" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=-HbZg76ZIPU">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS008</td><td>YouTube</td><td>PhonePe Split Group Kaise Banaye? How to Create Split Group in PhonePe | Complete Tutorial in Hindi</td><td>youtube_video_comments</td><td>—</td><td class="num">0</td><td><a href="https://www.youtube.com/watch?v=1AdYCGlsKx8" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=1AdYCGlsKx8">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS009</td><td>YouTube</td><td>Split Expenses Phonepe Group Delete Kaise Kare | How to deactivate Split Group In Phonepe</td><td>youtube_video_comments</td><td>—</td><td class="num">1</td><td><a href="https://www.youtube.com/watch?v=5qfdJfKO558" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=5qfdJfKO558">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS010</td><td>YouTube</td><td>How to Deactivate Split Group in Phonepe | Phonepe Split Group Kaise Delete Kare</td><td>youtube_video_comments</td><td>—</td><td class="num">1</td><td><a href="https://www.youtube.com/watch?v=Bm5P2BPkgMI" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=Bm5P2BPkgMI">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS011</td><td>YouTube</td><td>How to Use Splitwise App to Split Travel Expenses with Friends</td><td>youtube_video_comments</td><td>—</td><td class="num">2</td><td><a href="https://www.youtube.com/watch?v=DKJ4aqhz_Rw" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=DKJ4aqhz_Rw">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS012</td><td>YouTube</td><td>Phonepe Split Bills |How to Use split bill in Phonepe Telugu|Phonepe Split Bills</td><td>youtube_video_comments</td><td>—</td><td class="num">1</td><td><a href="https://www.youtube.com/watch?v=IS6wbztZrjA" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=IS6wbztZrjA">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS013</td><td>YouTube</td><td>How to Split Expenses with Friends — Splitkaro Tutorial (Splitwise Alternative)</td><td>youtube_video_comments</td><td>—</td><td class="num">0</td><td><a href="https://www.youtube.com/watch?v=PxtJdu2N_aQ" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=PxtJdu2N_aQ">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS014</td><td>YouTube</td><td>SPILITWISE APP KAISE USE KARE FULL TUTORIAL IN HINDI</td><td>youtube_video_comments</td><td>—</td><td class="num">0</td><td><a href="https://www.youtube.com/watch?v=SWrJIf7cXYk" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=SWrJIf7cXYk">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS015</td><td>YouTube</td><td>Roommates Ke Saath Expense Split Karna Hua Aasaan! | PG FinTrack #Shorts</td><td>youtube_video_comments</td><td>—</td><td class="num">0</td><td><a href="https://www.youtube.com/watch?v=WE9jI_GF6sc" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=WE9jI_GF6sc">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS016</td><td>YouTube</td><td>Splitwise App Review 2025 – Best App for Splitting Bills?</td><td>youtube_video_comments</td><td>—</td><td class="num">0</td><td><a href="https://www.youtube.com/watch?v=WHi__Fjxo1A" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=WHi__Fjxo1A">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS017</td><td>YouTube</td><td>What is Split Expenses in Phonepe | Phonepe me split expenses kya hota hai</td><td>youtube_video_comments</td><td>—</td><td class="num">2</td><td><a href="https://www.youtube.com/watch?v=YcRVbJds9os" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=YcRVbJds9os">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS018</td><td>YouTube</td><td>How to Split Bills with Roommates Without Ruining the Friendship</td><td>youtube_video_comments</td><td>—</td><td class="num">0</td><td><a href="https://www.youtube.com/watch?v=ZC2sZ1oBtEY" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=ZC2sZ1oBtEY">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS019</td><td>YouTube</td><td>How to Create Split Payment Group on Google pay 2025</td><td>youtube_video_comments</td><td>—</td><td class="num">0</td><td><a href="https://www.youtube.com/watch?v=iSmgpmQvMVw" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=iSmgpmQvMVw">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS020</td><td>YouTube</td><td>Group shared expense Calculator | How to split Group Expenses</td><td>youtube_video_comments</td><td>—</td><td class="num">1</td><td><a href="https://www.youtube.com/watch?v=q199NnPCChk" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=q199NnPCChk">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS021</td><td>YouTube</td><td>Google Pay Par Group Kaise Banaye? How To Make Payment Group In Gpay?</td><td>youtube_video_comments</td><td>—</td><td class="num">0</td><td><a href="https://www.youtube.com/watch?v=qfs0coHxm6I" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=qfs0coHxm6I">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS022</td><td>YouTube</td><td>Track group expenses, split costs fairly</td><td>youtube_video_comments</td><td>—</td><td class="num">0</td><td><a href="https://www.youtube.com/watch?v=r6SsFS8OtcM" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=r6SsFS8OtcM">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS023</td><td>YouTube</td><td>Is Splitting Expenses 50/50 With Your Partner Fair? | Couples Budgeting and Finances</td><td>youtube_video_comments</td><td>—</td><td class="num">4</td><td><a href="https://www.youtube.com/watch?v=w7ulGBcJVEw" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=w7ulGBcJVEw">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS024</td><td>YouTube</td><td>How to Split Expenses With Roommates Smartly (Without Fighting)</td><td>youtube_video_comments</td><td>—</td><td class="num">0</td><td><a href="https://www.youtube.com/watch?v=wX2gYhY8bVw" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=wX2gYhY8bVw">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS025</td><td>YouTube</td><td>Google Pay Par Split Payment Kaise Kare? How To Create Split Group in GPay? सिखए हिंदी में</td><td>youtube_video_comments</td><td>—</td><td class="num">0</td><td><a href="https://www.youtube.com/watch?v=xyIsm_g1_ME" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=xyIsm_g1_ME">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS026</td><td>YouTube</td><td>Google Pay Split Bills | How to Use split bill in Google Pay | Google pay Split An Expense</td><td>youtube_video_comments</td><td>—</td><td class="num">1</td><td><a href="https://www.youtube.com/watch?v=yOi8euKT8UA" target="_blank" rel="noopener noreferrer" title="https://www.youtube.com/watch?v=yOi8euKT8UA">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS027</td><td>Mint (Livemint)</td><td>Splitwise dominates its category, but a few Indian founders want to disrupt it</td><td>news_article</td><td>2025-03-19</td><td class="num">10</td><td><a href="https://www.livemint.com/mint-lounge/business-of-life/splitwise-app-expense-tracking-sharing-india-competitors-11742293866967.html" target="_blank" rel="noopener noreferrer" title="https://www.livemint.com/mint-lounge/business-of-life/splitwise-app-expense-tracking-sharing-india-competitors-11742293866967.html">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS028</td><td>The Indian Express</td><td>Splitting bills made easy: 4 apps to help you do the math</td><td>news_article</td><td>2023-11-14</td><td class="num">10</td><td><a href="https://indianexpress.com/article/technology/tech-news-technology/best-apps-for-splitting-bills-friends-9026400/" target="_blank" rel="noopener noreferrer" title="https://indianexpress.com/article/technology/tech-news-technology/best-apps-for-splitting-bills-friends-9026400/">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS029</td><td>Tricount India Blog</td><td>How do you split travel expenses with friends in India? (Goa, Manali, Jaipur)</td><td>product_blog</td><td>2025-09-25</td><td class="num">10</td><td><a href="https://tricount.com/en-in/blog/how-do-you-split-travel-expenses-with-friends-in-india-goa-manali-jaipur" target="_blank" rel="noopener noreferrer" title="https://tricount.com/en-in/blog/how-do-you-split-travel-expenses-with-friends-in-india-goa-manali-jaipur">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS030</td><td>The Hisaab Blog</td><td>How to Split Trip Expenses with Friends (India 2026 Guide)</td><td>product_blog</td><td>2026-05-01</td><td class="num">10</td><td><a href="https://thehisaab.com/blog/how-to-split-trip-expenses-friends" target="_blank" rel="noopener noreferrer" title="https://thehisaab.com/blog/how-to-split-trip-expenses-friends">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS031</td><td>TripSynk Blog</td><td>How to Settle Group Trip Expenses Over UPI</td><td>product_blog</td><td>2026-09-02</td><td class="num">10</td><td><a href="https://tripsynk.in/blog/settle-group-trip-expenses-upi" target="_blank" rel="noopener noreferrer" title="https://tripsynk.in/blog/settle-group-trip-expenses-upi">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS032</td><td>Kubear Learn</td><td>Splitting Flat Expenses With Flatmates by UPI</td><td>product_blog</td><td>2026-11-30</td><td class="num">10</td><td><a href="https://www.kuberos.in/learn/split-flat-expenses-flatmates" target="_blank" rel="noopener noreferrer" title="https://www.kuberos.in/learn/split-flat-expenses-flatmates">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS033</td><td>PennyWise AI Blog</td><td>How to Split Bills With Flatmates on UPI (2026 Guide)</td><td>product_blog</td><td>2026-10-26</td><td class="num">10</td><td><a href="https://www.pennywiseai.app/blog/split-bills-flatmates-upi" target="_blank" rel="noopener noreferrer" title="https://www.pennywiseai.app/blog/split-bills-flatmates-upi">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS034</td><td>Lekhhaa Blog</td><td>How to Split Rent and Bills With Roommates in India (2026 Guide)</td><td>product_blog</td><td>2026-06-15</td><td class="num">10</td><td><a href="https://lekhhaa.com/blog/how-to-split-rent-and-bills-with-roommates-india" target="_blank" rel="noopener noreferrer" title="https://lekhhaa.com/blog/how-to-split-rent-and-bills-with-roommates-india">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS035</td><td>Aviary Blog</td><td>How to Split Expenses With Flatmates in India (Without the Fights)</td><td>product_blog</td><td>2026-11-02</td><td class="num">10</td><td><a href="https://www.useaviary.com/blog/split-expenses-with-flatmates" target="_blank" rel="noopener noreferrer" title="https://www.useaviary.com/blog/split-expenses-with-flatmates">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS036</td><td>Coupl Blog</td><td>UPI Tips for Indian Couples: How to Budget and Track Shared Spending</td><td>product_blog</td><td>2026-05-10</td><td class="num">10</td><td><a href="https://coupl.money/blog/upi-budgeting-couples-india" target="_blank" rel="noopener noreferrer" title="https://coupl.money/blog/upi-budgeting-couples-india">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS037</td><td>Niptao Blog</td><td>Couple Expense Split India 2026: 50/50 vs Income-Proportional vs His-Hers-Ours</td><td>product_blog</td><td>2026-05-09</td><td class="num">10</td><td><a href="https://niptao.app/en/blog/couple-expense-split-india-2026" target="_blank" rel="noopener noreferrer" title="https://niptao.app/en/blog/couple-expense-split-india-2026">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS038</td><td>Splitify Blog</td><td>How Couples Should Split Expenses in India</td><td>product_blog</td><td>2026-08-26</td><td class="num">10</td><td><a href="https://getsplitify.com/expense-tracker-for-couples" target="_blank" rel="noopener noreferrer" title="https://getsplitify.com/expense-tracker-for-couples">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS039</td><td>Qubera Blog</td><td>Best Bill Splitting Apps in India With UPI (2026)</td><td>product_blog</td><td>2026-09-19</td><td class="num">10</td><td><a href="https://qubera.club/blog/best-expense-splitting-app-india-upi" target="_blank" rel="noopener noreferrer" title="https://qubera.club/blog/best-expense-splitting-app-india-upi">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS040</td><td>Myfolios Blog</td><td>How to Split Expenses as a Couple Without Fighting</td><td>product_blog</td><td>2026-11-08</td><td class="num">10</td><td><a href="https://www.myfolios.in/blog/how-to-split-expenses-as-a-couple" target="_blank" rel="noopener noreferrer" title="https://www.myfolios.in/blog/how-to-split-expenses-as-a-couple">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS041</td><td>Reddit — r/india</td><td>Asked my roommate to repay my money back</td><td>forum_thread</td><td>2023-02-19</td><td class="num">13</td><td><a href="https://www.reddit.com/r/india/comments/11685ct/asked_my_roommate_to_repay_my_money_back" target="_blank" rel="noopener noreferrer" title="https://www.reddit.com/r/india/comments/11685ct/asked_my_roommate_to_repay_my_money_back">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS042</td><td>Reddit — r/Chennai</td><td>Rant post: Why does it hurt for some people to split bills?</td><td>forum_thread</td><td>2023-08-15</td><td class="num">8</td><td><a href="https://www.reddit.com/r/Chennai/comments/15rgw8i/rant_post_why_does_it_hurt_for_some_people_to" target="_blank" rel="noopener noreferrer" title="https://www.reddit.com/r/Chennai/comments/15rgw8i/rant_post_why_does_it_hurt_for_some_people_to">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS043</td><td>Reddit — r/IndiaTech</td><td>Splitwise is useless now!!!</td><td>forum_thread</td><td>2023-12-18</td><td class="num">11</td><td><a href="https://www.reddit.com/r/IndiaTech/comments/18l3wet/splitwise_is_useless_now" target="_blank" rel="noopener noreferrer" title="https://www.reddit.com/r/IndiaTech/comments/18l3wet/splitwise_is_useless_now">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS044</td><td>Reddit — r/AskIndia</td><td>How to deal with roommate who doesn&#x27;t want to spend?</td><td>forum_thread</td><td>2024-05-04</td><td class="num">12</td><td><a href="https://www.reddit.com/r/AskIndia/comments/1cjw34s/how_to_deal_with_roommate_who_doesnt_want_to_spend" target="_blank" rel="noopener noreferrer" title="https://www.reddit.com/r/AskIndia/comments/1cjw34s/how_to_deal_with_roommate_who_doesnt_want_to_spend">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS045</td><td>Reddit — r/Kochi</td><td>how you all deal with splitting expense among your friends?</td><td>forum_thread</td><td>2024-06-08</td><td class="num">20</td><td><a href="https://www.reddit.com/r/Kochi/comments/1db7k79/how_you_all_deal_with_splitting_expense_among" target="_blank" rel="noopener noreferrer" title="https://www.reddit.com/r/Kochi/comments/1db7k79/how_you_all_deal_with_splitting_expense_among">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS046</td><td>Reddit — r/personalfinanceindia</td><td>Payment split or request app </td><td>forum_thread</td><td>2024-07-02</td><td class="num">6</td><td><a href="https://www.reddit.com/r/personalfinanceindia/comments/1dtnlr9/payment_split_or_request_app" target="_blank" rel="noopener noreferrer" title="https://www.reddit.com/r/personalfinanceindia/comments/1dtnlr9/payment_split_or_request_app">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS047</td><td>Reddit — r/bangalore</td><td>People who share apartments, how do you split big expenses when you don&#x27;t know how long everyone might stay there</td><td>forum_thread</td><td>2024-07-28</td><td class="num">9</td><td><a href="https://www.reddit.com/r/bangalore/comments/1ee16um/people_who_share_apartments_how_do_you_split_big" target="_blank" rel="noopener noreferrer" title="https://www.reddit.com/r/bangalore/comments/1ee16um/people_who_share_apartments_how_do_you_split_big">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS048</td><td>Reddit — r/personalfinanceindia</td><td>How to split expenses between husband and wife if my job provides housing?</td><td>forum_thread</td><td>2024-09-27</td><td class="num">13</td><td><a href="https://www.reddit.com/r/personalfinanceindia/comments/1fqtolp/how_to_split_expenses_between_husband_and_wife_if" target="_blank" rel="noopener noreferrer" title="https://www.reddit.com/r/personalfinanceindia/comments/1fqtolp/how_to_split_expenses_between_husband_and_wife_if">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS049</td><td>Reddit — r/AskIndia</td><td>Few friends haven&#x27;t paid and cleared their Splitwise for a while. How to politely get the money back without hurting them?</td><td>forum_thread</td><td>2024-10-21</td><td class="num">6</td><td><a href="https://www.reddit.com/r/AskIndia/comments/1g8msmf/few_friends_havent_paid_and_cleared_their" target="_blank" rel="noopener noreferrer" title="https://www.reddit.com/r/AskIndia/comments/1g8msmf/few_friends_havent_paid_and_cleared_their">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS050</td><td>Reddit — r/personalfinanceindia</td><td>Don’t forget to settle up balances with your homies</td><td>forum_thread</td><td>2024-11-10</td><td class="num">5</td><td><a href="https://www.reddit.com/r/personalfinanceindia/comments/1gnwwph/dont_forget_to_settle_up_balances_with_your_homies" target="_blank" rel="noopener noreferrer" title="https://www.reddit.com/r/personalfinanceindia/comments/1gnwwph/dont_forget_to_settle_up_balances_with_your_homies">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS051</td><td>Reddit — r/Btechtards</td><td>Experience with my roommates in hostel</td><td>forum_thread</td><td>2025-02-27</td><td class="num">3</td><td><a href="https://www.reddit.com/r/Btechtards/comments/1iz8b1o/experience_with_my_roommates_in_hostel" target="_blank" rel="noopener noreferrer" title="https://www.reddit.com/r/Btechtards/comments/1iz8b1o/experience_with_my_roommates_in_hostel">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS052</td><td>Reddit — r/personalfinanceindia</td><td>How do you share expenses with girlfriend?</td><td>forum_thread</td><td>2025-03-30</td><td class="num">14</td><td><a href="https://www.reddit.com/r/personalfinanceindia/comments/1jnnzxr/how_do_you_share_expenses_with_girlfriend" target="_blank" rel="noopener noreferrer" title="https://www.reddit.com/r/personalfinanceindia/comments/1jnnzxr/how_do_you_share_expenses_with_girlfriend">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS053</td><td>Reddit — r/personalfinanceindia</td><td>How do couples fairly split expenses when incomes are unequal? Looking for practical approaches.</td><td>forum_thread</td><td>2025-11-27</td><td class="num">6</td><td><a href="https://www.reddit.com/r/personalfinanceindia/comments/1p7uw1h/how_do_couples_fairly_split_expenses_when_incomes" target="_blank" rel="noopener noreferrer" title="https://www.reddit.com/r/personalfinanceindia/comments/1p7uw1h/how_do_couples_fairly_split_expenses_when_incomes">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS054</td><td>Reddit — r/AskIndianMen</td><td>How do I ask my friends to split the bill without ruining the friendship?</td><td>forum_thread</td><td>2026-02-25</td><td class="num">11</td><td><a href="https://www.reddit.com/r/AskIndianMen/comments/1reidkc/how_do_i_ask_my_friends_to_split_the_bill_without" target="_blank" rel="noopener noreferrer" title="https://www.reddit.com/r/AskIndianMen/comments/1reidkc/how_do_i_ask_my_friends_to_split_the_bill_without">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS055</td><td>Reddit — r/developersIndia</td><td>6 months building an app to compete with Splitwise in India. What I got wrong.</td><td>forum_thread</td><td>2026-05-05</td><td class="num">9</td><td><a href="https://www.reddit.com/r/developersIndia/comments/1t4d0pu/6_months_building_an_app_to_compete_with" target="_blank" rel="noopener noreferrer" title="https://www.reddit.com/r/developersIndia/comments/1t4d0pu/6_months_building_an_app_to_compete_with">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS056</td><td>Reddit — r/personalfinanceindia</td><td>Every expense splitting app is built for friends, not couples — what do you actually use?</td><td>forum_thread</td><td>2026-05-14</td><td class="num">4</td><td><a href="https://www.reddit.com/r/personalfinanceindia/comments/1td814y/every_expense_splitting_app_is_built_for_friends" target="_blank" rel="noopener noreferrer" title="https://www.reddit.com/r/personalfinanceindia/comments/1td814y/every_expense_splitting_app_is_built_for_friends">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS057</td><td>Reddit — r/delhi</td><td>How to manage bills with roomate?</td><td>forum_thread</td><td>2026-06-23</td><td class="num">0</td><td><a href="https://www.reddit.com/r/delhi/comments/1ud3axq/how_to_manage_bills_with_roomate" target="_blank" rel="noopener noreferrer" title="https://www.reddit.com/r/delhi/comments/1ud3axq/how_to_manage_bills_with_roomate">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS058</td><td>Reddit — r/gurgaon</td><td>People who live with flatmates or friends, how do you split expenses?</td><td>forum_thread</td><td>2026-08-24</td><td class="num">8</td><td><a href="https://www.reddit.com/r/gurgaon/comments/1vxa341/people_who_live_with_flatmates_or_friends_how_do" target="_blank" rel="noopener noreferrer" title="https://www.reddit.com/r/gurgaon/comments/1vxa341/people_who_live_with_flatmates_or_friends_how_do">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS059</td><td>Reddit — r/indiasocial</td><td>A friend owes me ₹500 for over a year, and honestly it&#x27;s not even about the money anymore</td><td>forum_thread</td><td>2026-08-30</td><td class="num">5</td><td><a href="https://www.reddit.com/r/indiasocial/comments/1w2ac0b/a_friend_owes_me_500_for_over_a_year_and_honestly" target="_blank" rel="noopener noreferrer" title="https://www.reddit.com/r/indiasocial/comments/1w2ac0b/a_friend_owes_me_500_for_over_a_year_and_honestly">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS060</td><td>Reddit — r/personalfinanceindia</td><td>Married couple splitting expenses?</td><td>forum_thread</td><td>2026-09-02</td><td class="num">7</td><td><a href="https://www.reddit.com/r/personalfinanceindia/comments/1w50idq/married_couple_splitting_expenses" target="_blank" rel="noopener noreferrer" title="https://www.reddit.com/r/personalfinanceindia/comments/1w50idq/married_couple_splitting_expenses">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS061</td><td>Reddit — r/TravelBuddiesIndia</td><td>How do you guys split expenses after a group trip?</td><td>forum_thread</td><td>2026-09-24</td><td class="num">9</td><td><a href="https://www.reddit.com/r/TravelBuddiesIndia/comments/1wox8hj/how_do_you_guys_split_expenses_after_a_group_trip" target="_blank" rel="noopener noreferrer" title="https://www.reddit.com/r/TravelBuddiesIndia/comments/1wox8hj/how_do_you_guys_split_expenses_after_a_group_trip">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS062</td><td>Reddit — r/RelationshipIndia</td><td>Finances after marriage | 29F and 28M. Are we still using Splitwise?</td><td>forum_thread</td><td>2026-09-30</td><td class="num">10</td><td><a href="https://www.reddit.com/r/RelationshipIndia/comments/1wtylpi/finances_after_marriage_29f_and_28m_are_we_still" target="_blank" rel="noopener noreferrer" title="https://www.reddit.com/r/RelationshipIndia/comments/1wtylpi/finances_after_marriage_29f_and_28m_are_we_still">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS063</td><td>Reddit — r/AskIndia</td><td>How do couples split expenses after marriage when they earn different amounts?</td><td>forum_thread</td><td>2026-10-02</td><td class="num">5</td><td><a href="https://www.reddit.com/r/AskIndia/comments/1wvqpg0/how_do_couples_split_expenses_after_marriage_when" target="_blank" rel="noopener noreferrer" title="https://www.reddit.com/r/AskIndia/comments/1wvqpg0/how_do_couples_split_expenses_after_marriage_when">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS064</td><td>Reddit — r/vadodara</td><td>Any decent Indian Splitwise alternatives with ZERO ads? (iOS + Android)</td><td>forum_thread</td><td>2026-10-30</td><td class="num">6</td><td><a href="https://www.reddit.com/r/vadodara/comments/1xjaqqn/any_decent_indian_splitwise_alternatives_with" target="_blank" rel="noopener noreferrer" title="https://www.reddit.com/r/vadodara/comments/1xjaqqn/any_decent_indian_splitwise_alternatives_with">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS065</td><td>Reddit — r/IndianRelationships</td><td>How do couples in India actually split expenses - 50/50, proportional to income, or one partner covers most of it?</td><td>forum_thread</td><td>2026-11-18</td><td class="num">2</td><td><a href="https://www.reddit.com/r/IndianRelationships/comments/1xzjgq6/how_do_couples_in_india_actually_split_expenses" target="_blank" rel="noopener noreferrer" title="https://www.reddit.com/r/IndianRelationships/comments/1xzjgq6/how_do_couples_in_india_actually_split_expenses">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS066</td><td>Reddit — r/indiasocial</td><td>How do you split miscellaneous costs when on trip with group?</td><td>forum_thread</td><td>2026-11-23</td><td class="num">10</td><td><a href="https://www.reddit.com/r/indiasocial/comments/1y3ln8w/how_do_you_split_miscellaneous_costs_when_on_trip" target="_blank" rel="noopener noreferrer" title="https://www.reddit.com/r/indiasocial/comments/1y3ln8w/how_do_you_split_miscellaneous_costs_when_on_trip">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS067</td><td>Reddit — r/TwoXIndia</td><td>My friend had her boyfriend live with us for a month so how do you think i should split the rent?</td><td>forum_thread</td><td>2026-12-05</td><td class="num">2</td><td><a href="https://www.reddit.com/r/TwoXIndia/comments/1ydan25/my_friend_had_her_boyfriend_live_with_us_for_a" target="_blank" rel="noopener noreferrer" title="https://www.reddit.com/r/TwoXIndia/comments/1ydan25/my_friend_had_her_boyfriend_live_with_us_for_a">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS068</td><td>Reddit — r/Travel_Hack</td><td>Nothing ruins a 10 year friendship faster than trying to split bills on a group trip</td><td>forum_thread</td><td>2026-12-11</td><td class="num">8</td><td><a href="https://www.reddit.com/r/Travel_Hack/comments/1yi9gzb/nothing_ruins_a_10_year_friendship_faster_than" target="_blank" rel="noopener noreferrer" title="https://www.reddit.com/r/Travel_Hack/comments/1yi9gzb/nothing_ruins_a_10_year_friendship_faster_than">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS069</td><td>Reddit — r/personalfinanceindia</td><td>Do you split a shared trip as it happens or settle it at the end?</td><td>forum_thread</td><td>2026-12-13</td><td class="num">14</td><td><a href="https://www.reddit.com/r/personalfinanceindia/comments/1yk0t7c/do_you_split_a_shared_trip_as_it_happens_or" target="_blank" rel="noopener noreferrer" title="https://www.reddit.com/r/personalfinanceindia/comments/1yk0t7c/do_you_split_a_shared_trip_as_it_happens_or">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS070</td><td>Reddit — r/Frugal_Ind</td><td>Does anyone else feel this way about splitting bills with friends?</td><td>forum_thread</td><td>2026-12-18</td><td class="num">13</td><td><a href="https://www.reddit.com/r/Frugal_Ind/comments/1ynzna4/does_anyone_else_feel_this_way_about_splitting" target="_blank" rel="noopener noreferrer" title="https://www.reddit.com/r/Frugal_Ind/comments/1ynzna4/does_anyone_else_feel_this_way_about_splitting">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS071</td><td>Reddit — r/UPI</td><td>A few days ago..I asked about the best expense manager apps in this sub...but none of the suggestions felt quite right.Now..I&#x27;ve found these two apps with some of the most minimal and smoothest UIs....If you prefer manual expense tracking..definitely give them a try and share your thoughts!</td><td>forum_thread</td><td>2026-12-23</td><td class="num">0</td><td><a href="https://www.reddit.com/r/UPI/comments/1yrwcig/a_few_days_agoi_asked_about_the_best_expense" target="_blank" rel="noopener noreferrer" title="https://www.reddit.com/r/UPI/comments/1yrwcig/a_few_days_agoi_asked_about_the_best_expense">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS072</td><td>Reddit — r/TwoXIndia</td><td>If you share an apartment with flatmates ---- how do you split expenses?</td><td>forum_thread</td><td>2022-03-10</td><td class="num">7</td><td><a href="https://www.reddit.com/r/TwoXIndia/comments/tav8io/if_you_share_an_apartment_with_flatmates_how_do" target="_blank" rel="noopener noreferrer" title="https://www.reddit.com/r/TwoXIndia/comments/tav8io/if_you_share_an_apartment_with_flatmates_how_do">Open source <span aria-hidden="true">↗</span></a></td></tr><tr><td class="mono">RS073</td><td>Reddit — r/IndiaTax</td><td>Are usual UPI payments between friends taxable? Like to split bill or pay him for a phone he bought for me with his card for discount</td><td>forum_thread</td><td>2022-08-28</td><td class="num">1</td><td><a href="https://www.reddit.com/r/IndiaTax/comments/wzorzk/are_usual_upi_payments_between_friends_taxable" target="_blank" rel="noopener noreferrer" title="https://www.reddit.com/r/IndiaTax/comments/wzorzk/are_usual_upi_payments_between_friends_taxable">Open source <span aria-hidden="true">↗</span></a></td></tr></tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="ledger">
+      <summary>How collection and screening worked</summary>
+      <div class="pad">
+        <p class="small"><strong>Method.</strong> Apple App Store India review RSS; Google Play India public review pages (newest and most relevant); YouTube public top-level comments on purposefully selected India-relevant videos; public logged-out Reddit threads discovered through Google search and captured as rendered public pages; Indian news/blog articles fetched from public URLs.</p>
+        <p class="small"><strong>Access notes.</strong></p>
+        <ul class="clean small"><li>No logged-in pages, private communities, or app-internal data were used.</li><li>Reddit&#x27;s unauthenticated JSON/API endpoints returned 403/login from this network; public thread pages were read in a logged-out browser session. Discovery used public Google search results.</li><li>Reddit and YouTube full comment sets are not guaranteed: Reddit loads only rendered comments; YouTube yields top-level comments, sometimes fewer than displayed or disabled by uploader.</li><li>All public text is verbatim after PII redaction; HTML entities/whitespace normalised.</li><li>Author handles are irreversibly hashed with engine.utils.author_key; no raw handles or avatars are stored.</li><li>Apple/Play review dates are UTC dates derived from the public timestamp; YouTube comment dates are only relative labels shown publicly.</li></ul>
+        <p class="small"><strong>Keyword screening.</strong> Keyword screening is imperfect; relevance has NOT been hand-verified for every included item. Reddit/YouTube/article items use a high-recall screen and include some off-topic false positives. Read the corpus and re-screen before quantitative claims.</p>
+        <p class="small muted">The engine demo also ships a separate 66-item seed corpus from 28 public sources (Hacker News threads, Reddit excerpts, App Store review feeds, Splitwise help docs and one UX case study); it is kept apart from this research corpus.</p>
+      </div>
+    </details>
+    <p class="totop"><a href="#top">↑ Back to top</a></p>
+  </div>
+</section>
+
+
+<section id="golden" aria-labelledby="golden-h">
+  <div class="wrap">
+    <h2 id="golden-h">2. Golden set evaluation — 22 author-confirmed items</h2>
+    <p class="sub">The golden set is the hold-out quality check on real Splitwise-scoped public evidence, separate from the engine's bundled benchmark. It has <strong>22 items: 13 stratified-random + 9 targeted</strong> (targeted items add timing classes the random draw did not contain, plus decoys). The engine was frozen before the set was drawn and was not tuned on it.</p>
+
+    <div class="callout warn">
+      <h3>Label disclosure — state this whenever the numbers are quoted</h3>
+      <p class="small" style="margin-top:0">FINAL for golden set v1.0. The 22 labels were AI-drafted from the verbatim excerpts, then reviewed and confirmed as drafted by the study author on 2026-12-25 (all 22 items, no label changes; single labeler, no independent second annotator). Results are not persisted to data/engine.db. Any later label or rule change is a new version with a before/after note.</p>
+      <ul class="small">
+        <li><strong>Label source:</strong> <span class="mono">author_confirmed_ai_drafts</span> · author confirmed 2026-12-25T12:29:52+00:00.</li>
+        <li><strong>Single labeler:</strong> no independent second annotator and no inter-annotator agreement; the confirmation is not blind hand-labelling from scratch.</li>
+        <li><strong>Small, non-probability sample:</strong> descriptive only. 15 of 22 gold timing labels are <span class="mono">unclear</span> and all 13 random items are <span class="mono">unclear</span>, so the overall timing figure is dominated by correct restraint on absent timing. The 9 targeted items are not random.</li>
+        <li><strong>Engine:</strong> <span class="mono">deterministic_heuristic</span>, <span class="mono">use_llm=false</span>, LLM calls 0; results not persisted to the engine database. No LLM was used for this evaluation.</li>
+      </ul>
+    </div>
+
+    <h3>Headline results</h3>
+    
+    <div class="metric-grid">
+      <div class="metric"><div class="k">Timing agreement</div><div class="v">19/22 · 86.4%</div><div class="d">Wilson 95% CI 66.7%–95.3%</div></div>
+      <div class="metric"><div class="k">Evidence-type agreement</div><div class="v">15/22 · 68.2%</div><div class="d">Wilson 95% CI 47.3%–83.6%</div></div>
+      <div class="metric"><div class="k">Theme set exact match</div><div class="v">10/22 · 45.5%</div><div class="d">Wilson 95% CI 26.9%–65.3%</div></div>
+      <div class="metric"><div class="k">Theme capture (micro)</div><div class="v">F1 44.4%</div><div class="d">P 61.5% · R 34.8%<br>tp 8 · fp 5 · fn 15 · 23 gold labels</div></div>
+      <div class="metric"><div class="k">Macro theme Jaccard</div><div class="v">48.5%</div><div class="d">Overlap: 10 exact · 1 partial · 11 disjoint</div></div>
+      <div class="metric"><div class="k">Outcome</div><div class="v">6 / 13 / 3 / 0</div><div class="d">Agreement / partial / disagreement / error</div></div>
+    </div>
+    
+    <div class="bar" role="img" aria-label="Outcome split: 6 agreement, 13 partial, 3 disagreement, 0 error"><span class="seg-ok" style="width:27.27%"></span><span class="seg-warn" style="width:59.09%"></span><span class="seg-bad" style="width:13.64%"></span><span class="seg-err" style="width:0.00%"></span></div><ul class="legend"><li><i class="seg-ok" style="background:#2f7d4f"></i>Agreement 6 (27.3%)</li><li><i style="background:#d99a2b"></i>Partial 13 (59.1%)</li><li><i style="background:#c0453a"></i>Disagreement 3 (13.6%)</li><li><i style="background:#7c4db0"></i>Error 0 (0.0%)</li></ul>
+
+    <h3>Results by selection (always reported separately)</h3>
+    <div class="table-wrap">
+      <table>
+        <caption>Random 13, targeted 9 and all 22</caption>
+        <thead><tr><th scope="col">Set</th><th scope="col" class="num">n</th><th scope="col" class="num">Timing match</th><th scope="col" class="num">Evidence-type match</th><th scope="col" class="num">Themes exact set</th><th scope="col" class="num">Agree / partial / disagree / error</th><th scope="col" class="num">Macro theme Jaccard</th></tr></thead>
+        <tbody><tr><th scope="row">Stratified random (13)</th><td class="num">13</td><td class="num">13/13 (100.0%)</td><td class="num">6/13 (46.2%)</td><td class="num">5/13 (38.5%)</td><td class="num">3 / 10 / 0 / 0</td><td class="num">38.5%</td></tr><tr><th scope="row">Targeted (9)</th><td class="num">9</td><td class="num">6/9 (66.7%)</td><td class="num">9/9 (100.0%)</td><td class="num">5/9 (55.6%)</td><td class="num">3 / 3 / 3 / 0</td><td class="num">63.0%</td></tr><tr><th scope="row">All 22</th><td class="num">22</td><td class="num">19/22 (86.4%)</td><td class="num">15/22 (68.2%)</td><td class="num">10/22 (45.5%)</td><td class="num">6 / 13 / 3 / 0</td><td class="num">48.5%</td></tr></tbody>
+      </table>
+    </div>
+    <p class="small muted">Wilson 95% intervals and the full per-class breakdown are in the evaluation report. With n = 22 these intervals are wide and do not remove sampling bias.</p>
+
+    <h3>Timing confusion matrix</h3>
+    
+    <div class="table-wrap">
+      <table class="matrix">
+        <caption>Timing confusion matrix — rows are author-confirmed gold labels, columns are engine predictions ✓ correct, ✗ misclassified</caption>
+        <thead><tr><th scope="col">Gold ↓ / Engine →</th><th scope="col" class="num">Fast (0–1 day)</th><th scope="col" class="num">Within 7 days</th><th scope="col" class="num">After 7 days</th><th scope="col" class="num">Periodic by design</th><th scope="col" class="num">Unclear</th><th scope="col" class="num">Gold total</th></tr></thead>
+        <tbody><tr><th scope="row">Fast (0–1 day)</th><td class="diag">1 ✓</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td><td class="num"><strong>1</strong></td></tr><tr><th scope="row">Within 7 days</th><td class="zero">0</td><td class="diag">2 ✓</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td><td class="num"><strong>2</strong></td></tr><tr><th scope="row">After 7 days</th><td class="zero">0</td><td class="zero">0</td><td class="diag">0</td><td class="zero">0</td><td class="off">2 ✗</td><td class="num"><strong>2</strong></td></tr><tr><th scope="row">Periodic by design</th><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td><td class="diag">1 ✓</td><td class="off">1 ✗</td><td class="num"><strong>2</strong></td></tr><tr><th scope="row">Unclear</th><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td><td class="diag">15 ✓</td><td class="num"><strong>15</strong></td></tr></tbody>
+        <tfoot><tr><th scope="row">Engine total</th><td class="num">1</td><td class="num">2</td><td class="num">0</td><td class="num">1</td><td class="num">18</td><td class="num">19 correct</td></tr></tfoot>
+      </table>
+    </div>
+    
+
+    <h3>Theme capture by theme</h3>
+    <div class="table-wrap">
+      <table>
+        <caption>Theme-level counts (tiny per-theme n: read as descriptive only)</caption>
+        <thead><tr><th scope="col">Theme</th><th scope="col" class="num">Gold n</th><th scope="col" class="num">Predicted n</th><th scope="col" class="num">TP</th><th scope="col" class="num">FP</th><th scope="col" class="num">FN</th><th scope="col" class="num">Precision</th><th scope="col" class="num">Recall</th><th scope="col">Item IDs</th></tr></thead>
+        <tbody><tr><th scope="row">Social discomfort <span class="mono muted">social_discomfort</span></th><td class="num">3</td><td class="num">3</td><td class="num">2</td><td class="num">1</td><td class="num">1</td><td class="num">66.7%</td><td class="num">66.7%</td><td class="small">Gold: G15, G18, G19<br>Missed: G15<br>False positives: G11</td></tr><tr><th scope="row">Cash-flow constraints <span class="mono muted">cash_flow_constraints</span></th><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">100.0%</td><td class="num">100.0%</td><td class="small">Gold: G20<br>Missed: —<br>False positives: —</td></tr><tr><th scope="row">Forgetfulness <span class="mono muted">forgetfulness</span></th><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">—</td><td class="num">0.0%</td><td class="small">Gold: G11<br>Missed: G11<br>False positives: —</td></tr><tr><th scope="row">Incorrect expense records <span class="mono muted">incorrect_expense_records</span></th><td class="num">2</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">2</td><td class="num">—</td><td class="num">0.0%</td><td class="small">Gold: G07, G08<br>Missed: G07, G08<br>False positives: —</td></tr><tr><th scope="row">Group expectations <span class="mono muted">group_expectations</span></th><td class="num">5</td><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">5</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="small">Gold: G07, G08, G10, G13, G17<br>Missed: G07, G08, G10, G13, G17<br>False positives: G15</td></tr><tr><th scope="row">Trust and accountability <span class="mono muted">trust_and_accountability</span></th><td class="num">1</td><td class="num">3</td><td class="num">1</td><td class="num">2</td><td class="num">0</td><td class="num">33.3%</td><td class="num">100.0%</td><td class="small">Gold: G19<br>Missed: —<br>False positives: G08, G11</td></tr><tr><th scope="row">Convenience and fewer transfers <span class="mono muted">convenience_and_fewer_transfers</span></th><td class="num">1</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">—</td><td class="num">0.0%</td><td class="small">Gold: G17<br>Missed: G17<br>False positives: —</td></tr><tr><th scope="row">Product friction <span class="mono muted">product_friction</span></th><td class="num">9</td><td class="num">5</td><td class="num">4</td><td class="num">1</td><td class="num">5</td><td class="num">80.0%</td><td class="num">44.4%</td><td class="small">Gold: G01, G02, G04, G05, G06, G11, G12, G21, G22<br>Missed: G02, G04, G11, G12, G22<br>False positives: G19</td></tr></tbody>
+        <tfoot><tr><td colspan="8">Micro-averaged over (example, theme) pairs (empty theme sets count as correct when the engine also predicts none)</td><td class="num">F1 44.4%</td></tr></tfoot>
+      </table>
+    </div>
+
+    <h3>All 22 items at a glance</h3>
+    <div class="table-wrap">
+      <table>
+        <caption>Per-item outcome (click an ID to open the item card below)</caption>
+        <thead><tr><th scope="col">ID</th><th scope="col">Selection</th><th scope="col">Difficulty</th><th scope="col">Gold timing</th><th scope="col">Engine timing</th><th scope="col">Evidence type gold → engine</th><th scope="col">Themes</th><th scope="col">Outcome</th></tr></thead>
+        <tbody><tr><td class="mono"><a href="#item-G01"><strong>G01</strong></a></td><td>Random</td><td>clear</td><td>Unclear</td><td>Unclear</td><td>opinion → first_hand_experience</td><td>Exact</td><td><span class="badge badge-warn"><span aria-hidden="true">◐</span> Partial</span></td></tr><tr><td class="mono"><a href="#item-G02"><strong>G02</strong></a></td><td>Random</td><td>clear</td><td>Unclear</td><td>Unclear</td><td>opinion → first_hand_experience</td><td>Differs</td><td><span class="badge badge-warn"><span aria-hidden="true">◐</span> Partial</span></td></tr><tr><td class="mono"><a href="#item-G03"><strong>G03</strong></a></td><td>Random</td><td>ambiguous</td><td>Unclear</td><td>Unclear</td><td>first_hand_experience → first_hand_experience</td><td>Exact</td><td><span class="badge badge-ok"><span aria-hidden="true">✓</span> Agreement</span></td></tr><tr><td class="mono"><a href="#item-G04"><strong>G04</strong></a></td><td>Random</td><td>clear</td><td>Unclear</td><td>Unclear</td><td>opinion → first_hand_experience</td><td>Differs</td><td><span class="badge badge-warn"><span aria-hidden="true">◐</span> Partial</span></td></tr><tr><td class="mono"><a href="#item-G05"><strong>G05</strong></a></td><td>Random</td><td>ambiguous</td><td>Unclear</td><td>Unclear</td><td>first_hand_experience → first_hand_experience</td><td>Exact</td><td><span class="badge badge-ok"><span aria-hidden="true">✓</span> Agreement</span></td></tr><tr><td class="mono"><a href="#item-G06"><strong>G06</strong></a></td><td>Random</td><td>clear</td><td>Unclear</td><td>Unclear</td><td>opinion → opinion</td><td>Exact</td><td><span class="badge badge-ok"><span aria-hidden="true">✓</span> Agreement</span></td></tr><tr><td class="mono"><a href="#item-G07"><strong>G07</strong></a></td><td>Random</td><td>ambiguous</td><td>Unclear</td><td>Unclear</td><td>first_hand_experience → first_hand_experience</td><td>Differs</td><td><span class="badge badge-warn"><span aria-hidden="true">◐</span> Partial</span></td></tr><tr><td class="mono"><a href="#item-G08"><strong>G08</strong></a></td><td>Random</td><td>ambiguous</td><td>Unclear</td><td>Unclear</td><td>first_hand_experience → first_hand_experience</td><td>Differs</td><td><span class="badge badge-warn"><span aria-hidden="true">◐</span> Partial</span></td></tr><tr><td class="mono"><a href="#item-G09"><strong>G09</strong></a></td><td>Random</td><td>adversarial</td><td>Unclear</td><td>Unclear</td><td>advice → unknown</td><td>Exact</td><td><span class="badge badge-warn"><span aria-hidden="true">◐</span> Partial</span></td></tr><tr><td class="mono"><a href="#item-G10"><strong>G10</strong></a></td><td>Random</td><td>ambiguous</td><td>Unclear</td><td>Unclear</td><td>advice → unknown</td><td>Differs</td><td><span class="badge badge-warn"><span aria-hidden="true">◐</span> Partial</span></td></tr><tr><td class="mono"><a href="#item-G11"><strong>G11</strong></a></td><td>Random</td><td>ambiguous</td><td>Unclear</td><td>Unclear</td><td>first_hand_experience → first_hand_experience</td><td>Differs</td><td><span class="badge badge-warn"><span aria-hidden="true">◐</span> Partial</span></td></tr><tr><td class="mono"><a href="#item-G12"><strong>G12</strong></a></td><td>Random</td><td>ambiguous</td><td>Unclear</td><td>Unclear</td><td>first_hand_experience → unknown</td><td>Differs</td><td><span class="badge badge-warn"><span aria-hidden="true">◐</span> Partial</span></td></tr><tr><td class="mono"><a href="#item-G13"><strong>G13</strong></a></td><td>Random</td><td>ambiguous</td><td>Unclear</td><td>Unclear</td><td>first_hand_experience → unknown</td><td>Differs</td><td><span class="badge badge-warn"><span aria-hidden="true">◐</span> Partial</span></td></tr><tr><td class="mono"><a href="#item-G14"><strong>G14</strong></a></td><td>Targeted</td><td>clear</td><td>Fast (0–1 day)</td><td>Fast (0–1 day)</td><td>first_hand_experience → first_hand_experience</td><td>Exact</td><td><span class="badge badge-ok"><span aria-hidden="true">✓</span> Agreement</span></td></tr><tr><td class="mono"><a href="#item-G15"><strong>G15</strong></a></td><td>Targeted</td><td>ambiguous</td><td>Within 7 days</td><td>Within 7 days</td><td>advice → advice</td><td>Differs</td><td><span class="badge badge-warn"><span aria-hidden="true">◐</span> Partial</span></td></tr><tr><td class="mono"><a href="#item-G16"><strong>G16</strong></a></td><td>Targeted</td><td>ambiguous</td><td>Within 7 days</td><td>Within 7 days</td><td>first_hand_experience → first_hand_experience</td><td>Exact</td><td><span class="badge badge-ok"><span aria-hidden="true">✓</span> Agreement</span></td></tr><tr><td class="mono"><a href="#item-G17"><strong>G17</strong></a></td><td>Targeted</td><td>adversarial</td><td>Periodic by design</td><td>Periodic by design</td><td>first_hand_experience → first_hand_experience</td><td>Differs</td><td><span class="badge badge-warn"><span aria-hidden="true">◐</span> Partial</span></td></tr><tr><td class="mono"><a href="#item-G18"><strong>G18</strong></a></td><td>Targeted</td><td>ambiguous</td><td>Periodic by design</td><td>Unclear</td><td>advice → advice</td><td>Exact</td><td><span class="badge badge-bad"><span aria-hidden="true">✕</span> Disagreement</span></td></tr><tr><td class="mono"><a href="#item-G19"><strong>G19</strong></a></td><td>Targeted</td><td>ambiguous</td><td>After 7 days</td><td>Unclear</td><td>first_hand_experience → first_hand_experience</td><td>Differs</td><td><span class="badge badge-bad"><span aria-hidden="true">✕</span> Disagreement</span></td></tr><tr><td class="mono"><a href="#item-G20"><strong>G20</strong></a></td><td>Targeted</td><td>clear</td><td>After 7 days</td><td>Unclear</td><td>first_hand_experience → first_hand_experience</td><td>Exact</td><td><span class="badge badge-bad"><span aria-hidden="true">✕</span> Disagreement</span></td></tr><tr><td class="mono"><a href="#item-G21"><strong>G21</strong></a></td><td>Targeted</td><td>adversarial</td><td>Unclear</td><td>Unclear</td><td>first_hand_experience → first_hand_experience</td><td>Exact</td><td><span class="badge badge-ok"><span aria-hidden="true">✓</span> Agreement</span></td></tr><tr><td class="mono"><a href="#item-G22"><strong>G22</strong></a></td><td>Targeted</td><td>adversarial</td><td>Unclear</td><td>Unclear</td><td>opinion → opinion</td><td>Differs</td><td><span class="badge badge-warn"><span aria-hidden="true">◐</span> Partial</span></td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>Item-by-item evidence</h3>
+    <p class="small muted">Each card shows the verbatim public excerpt, its public source link, the author-confirmed label (with rationales), the frozen engine output (with the quote or cue behind it) and the outcome. Outcome precedence: error &gt; disagreement (timing differs) &gt; partial (timing agrees, evidence type and/or themes differ) &gt; agreement.</p>
+    
+<details class="item" id="item-G01">
+  <summary>
+    <span class="gid mono">G01</span>
+    <span class="badge badge-warn"><span aria-hidden="true">◐</span> Partial</span>
+    <span class="chip chip-neutral">Random draw · clear</span>
+    <span class="chip chip-neutral">Timing: gold unclear → engine unclear</span>
+    <span class="sumtext">evidence type: gold opinion vs engine first_hand_experience</span>
+  </summary>
+  <div class="body">
+    <blockquote><p>it&#x27;s good, anytime you can add expenses and split with friends But unable to find how much total expenses incurred during months by me &amp; total expenses of Months, I am using free version but it should be there, it is very important</p></blockquote>
+    <p class="small muted">Evidence <span class="mono">RE-78411cb4</span> · Source <span class="mono">RS006</span> · App-store review · published 2026-05-16 · <a href="https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&amp;hl=en_IN&amp;gl=IN#review-e2bb9a0a-6b43-405e-b4e7-fdf7989ba8dc" target="_blank" rel="noopener noreferrer">Open public source <span aria-hidden="true">↗</span></a></p>
+    <div class="grid-2">
+      <div>
+        <h4>Author-confirmed gold label <span class="muted small">(AI-drafted, confirmed as drafted)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Unclear <span class="mono muted">unclear</span></dd></div>
+          <div><dt>Evidence type</dt><dd>opinion</dd></div>
+          <div><dt>Themes</dt><dd><span class="chip chip-theme" title="product_friction">Product friction</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing rationale:</strong> &#x27;during months&#x27; and &#x27;total expenses of Months&#x27; describe a monthly expense-reporting window the reviewer wants; no settlement duration is stated.</li><li><strong>Evidence-type rationale:</strong> Feature request (&#x27;it should be there, it is very important&#x27;) about monthly totals; no settlement event is reported, so the app-store convention gives opinion.</li><li><strong>Theme rationale:</strong> Missing monthly totals in the free version is a product gap / feature request.</li><li><strong>Review note:</strong> Timing decoy: &#x27;months&#x27; is a reporting window, not settlement timing.</li></ul>
+      </div>
+      <div>
+        <h4>Engine output <span class="muted small">(frozen deterministic analyzer)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Unclear <span class="mono muted">unclear</span></dd></div>
+          <div><dt>Evidence type</dt><dd>first_hand_experience</dd></div>
+          <div><dt>Themes</dt><dd><span class="chip chip-theme" title="product_friction">Product friction</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing basis:</strong> <span class="mono">no_timing_signal</span></li><li><strong>Evidence-type basis:</strong> <span class="mono">app_store_review_personal_experience</span></li><li><strong>Theme cues:</strong> Product friction: “free version”</li><li><strong>Confidence:</strong> 0.78</li><li><strong>Mismatch fields:</strong> <span class="mono">evidence_type</span></li></ul>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="item" id="item-G02">
+  <summary>
+    <span class="gid mono">G02</span>
+    <span class="badge badge-warn"><span aria-hidden="true">◐</span> Partial</span>
+    <span class="chip chip-neutral">Random draw · clear</span>
+    <span class="chip chip-neutral">Timing: gold unclear → engine unclear</span>
+    <span class="sumtext">evidence type: gold opinion vs engine first_hand_experience · theme set differs</span>
+  </summary>
+  <div class="body">
+    <blockquote><p>Splitwise has become super greedy. A normal splitting bills app has become such a nuisance that we just don&#x27;t want to use it anymore. I am just looking for alternatives to switch to if they keep asking for money. I am not paying for Pro to just split bills, that&#x27;s the stupidest thing ever</p></blockquote>
+    <p class="small muted">Evidence <span class="mono">RE-18807f92</span> · Source <span class="mono">RS006</span> · App-store review · published 2023-12-28 · <a href="https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&amp;hl=en_IN&amp;gl=IN#review-dc16adfe-a48f-469e-8deb-4d9ddd1ebec4" target="_blank" rel="noopener noreferrer">Open public source <span aria-hidden="true">↗</span></a></p>
+    <div class="grid-2">
+      <div>
+        <h4>Author-confirmed gold label <span class="muted small">(AI-drafted, confirmed as drafted)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Unclear <span class="mono muted">unclear</span></dd></div>
+          <div><dt>Evidence type</dt><dd>opinion</dd></div>
+          <div><dt>Themes</dt><dd><span class="chip chip-theme" title="product_friction">Product friction</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing rationale:</strong> No duration or settlement timing is stated; the complaint is about pricing and Pro.</li><li><strong>Evidence-type rationale:</strong> General complaint about monetisation (&#x27;super greedy&#x27;, &#x27;not paying for Pro&#x27;) with no specific personal settlement event.</li><li><strong>Theme rationale:</strong> Paywall / Pro-pricing complaint.</li><li><strong>Review note:</strong> Tests that a monetisation complaint does not trigger a timing label.</li></ul>
+      </div>
+      <div>
+        <h4>Engine output <span class="muted small">(frozen deterministic analyzer)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Unclear <span class="mono muted">unclear</span></dd></div>
+          <div><dt>Evidence type</dt><dd>first_hand_experience</dd></div>
+          <div><dt>Themes</dt><dd><span class="muted">None</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing basis:</strong> <span class="mono">no_timing_signal</span></li><li><strong>Evidence-type basis:</strong> <span class="mono">app_store_review_personal_pronoun</span></li><li><strong>Confidence:</strong> 0.65</li><li><strong>Mismatch fields:</strong> <span class="mono">evidence_type, themes</span></li></ul>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="item" id="item-G03">
+  <summary>
+    <span class="gid mono">G03</span>
+    <span class="badge badge-ok"><span aria-hidden="true">✓</span> Agreement</span>
+    <span class="chip chip-neutral">Random draw · ambiguous</span>
+    <span class="chip chip-neutral">Timing: gold unclear → engine unclear</span>
+    <span class="sumtext">All fields match</span>
+  </summary>
+  <div class="body">
+    <blockquote><p>Spiltwise makes it so easy to settle up any group spends and lets you easily add expenses covers all the scenarios of splitting expenses great work and I love how your subscription model works. Great Idea!
+UI is intuitive as well. Keep updating!</p></blockquote>
+    <p class="small muted">Evidence <span class="mono">RE-f994332b</span> · Source <span class="mono">RS003</span> · App-store review · published 2024-08-05 · <a href="https://apps.apple.com/in/app/splitwise/id458023433?review_id=11573996622" target="_blank" rel="noopener noreferrer">Open public source <span aria-hidden="true">↗</span></a></p>
+    <div class="grid-2">
+      <div>
+        <h4>Author-confirmed gold label <span class="muted small">(AI-drafted, confirmed as drafted)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Unclear <span class="mono muted">unclear</span></dd></div>
+          <div><dt>Evidence type</dt><dd>first_hand_experience</dd></div>
+          <div><dt>Themes</dt><dd><span class="muted">None</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing rationale:</strong> No duration is stated; &#x27;settle up any group spends&#x27; is praise for the app with no time frame.</li><li><strong>Evidence-type rationale:</strong> Reviewer praises the app from own use (&#x27;makes it so easy to settle up any group spends... I love how your subscription model works&#x27;). A general-praise reading would give opinion.</li><li><strong>Theme rationale:</strong> Pure praise; no problem theme is stated.</li><li><strong>Review note:</strong> Positive review with no timing cue; evidence-type edge (first_hand_experience vs opinion) flagged at review. Author confirmed the drafted first_hand_experience on 2026-12-25.</li></ul>
+      </div>
+      <div>
+        <h4>Engine output <span class="muted small">(frozen deterministic analyzer)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Unclear <span class="mono muted">unclear</span></dd></div>
+          <div><dt>Evidence type</dt><dd>first_hand_experience</dd></div>
+          <div><dt>Themes</dt><dd><span class="muted">None</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing basis:</strong> <span class="mono">no_timing_signal</span></li><li><strong>Evidence-type basis:</strong> <span class="mono">app_store_review_personal_experience</span></li><li><strong>Confidence:</strong> 0.65</li></ul>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="item" id="item-G04">
+  <summary>
+    <span class="gid mono">G04</span>
+    <span class="badge badge-warn"><span aria-hidden="true">◐</span> Partial</span>
+    <span class="chip chip-neutral">Random draw · clear</span>
+    <span class="chip chip-neutral">Timing: gold unclear → engine unclear</span>
+    <span class="sumtext">evidence type: gold opinion vs engine first_hand_experience · theme set differs</span>
+  </summary>
+  <div class="body">
+    <blockquote><p>The functionality is fine, but the limits get more and more annoying. The pro version around 40Eur/year does not justifies my needs. For similar users I recommend a bank app with simple split options like Revolut.</p></blockquote>
+    <p class="small muted">Evidence <span class="mono">RE-fcfa91ed</span> · Source <span class="mono">RS006</span> · App-store review · published 2026-09-16 · <a href="https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&amp;hl=en_IN&amp;gl=IN#review-3a03b2df-7f6e-4bc3-8d7f-5d8a79e8638c" target="_blank" rel="noopener noreferrer">Open public source <span aria-hidden="true">↗</span></a></p>
+    <div class="grid-2">
+      <div>
+        <h4>Author-confirmed gold label <span class="muted small">(AI-drafted, confirmed as drafted)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Unclear <span class="mono muted">unclear</span></dd></div>
+          <div><dt>Evidence type</dt><dd>opinion</dd></div>
+          <div><dt>Themes</dt><dd><span class="chip chip-theme" title="product_friction">Product friction</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing rationale:</strong> No settlement duration; &#x27;limits&#x27; refers to free-tier usage limits, not timing.</li><li><strong>Evidence-type rationale:</strong> General complaint and recommendation about limits and Pro pricing; no personal settlement event.</li><li><strong>Theme rationale:</strong> Free-tier limits and Pro price; recommends switching to a bank app.</li><li><strong>Review note:</strong> Monetisation friction; no timing content.</li></ul>
+      </div>
+      <div>
+        <h4>Engine output <span class="muted small">(frozen deterministic analyzer)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Unclear <span class="mono muted">unclear</span></dd></div>
+          <div><dt>Evidence type</dt><dd>first_hand_experience</dd></div>
+          <div><dt>Themes</dt><dd><span class="muted">None</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing basis:</strong> <span class="mono">no_timing_signal</span></li><li><strong>Evidence-type basis:</strong> <span class="mono">app_store_review_personal_pronoun</span></li><li><strong>Confidence:</strong> 0.65</li><li><strong>Mismatch fields:</strong> <span class="mono">evidence_type, themes</span></li></ul>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="item" id="item-G05">
+  <summary>
+    <span class="gid mono">G05</span>
+    <span class="badge badge-ok"><span aria-hidden="true">✓</span> Agreement</span>
+    <span class="chip chip-neutral">Random draw · ambiguous</span>
+    <span class="chip chip-neutral">Timing: gold unclear → engine unclear</span>
+    <span class="sumtext">All fields match</span>
+  </summary>
+  <div class="body">
+    <blockquote><p>I&#x27;ve been using Splitwise for years and I don&#x27;t use it often, except for the occasional group trip expense. I was surprised to find out that the app is limited to 3x entries per day now, which severely limits usage. As someone who doesn&#x27;t use it often, I cannot justify getting a subscription for this service. It was a great app, but not so great anymore.</p></blockquote>
+    <p class="small muted">Evidence <span class="mono">RE-b6aeb9df</span> · Source <span class="mono">RS006</span> · App-store review · published 2024-06-24 · <a href="https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&amp;hl=en_IN&amp;gl=IN#review-5877d5f6-6b10-4dfa-96b0-a51cfb17b8e6" target="_blank" rel="noopener noreferrer">Open public source <span aria-hidden="true">↗</span></a></p>
+    <div class="grid-2">
+      <div>
+        <h4>Author-confirmed gold label <span class="muted small">(AI-drafted, confirmed as drafted)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Unclear <span class="mono muted">unclear</span></dd></div>
+          <div><dt>Evidence type</dt><dd>first_hand_experience</dd></div>
+          <div><dt>Themes</dt><dd><span class="chip chip-theme" title="product_friction">Product friction</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing rationale:</strong> &#x27;limited to 3x entries per day&#x27; is a data-entry limit, not settlement timing.</li><li><strong>Evidence-type rationale:</strong> Reviewer reports own use (&#x27;I&#x27;ve been using Splitwise for years... I was surprised to find out...&#x27;).</li><li><strong>Theme rationale:</strong> Entry-limit and subscription-value complaint.</li><li><strong>Review note:</strong> Timing decoy: &#x27;3x entries per day&#x27; is an entry limit (cf. instruction II-01).</li></ul>
+      </div>
+      <div>
+        <h4>Engine output <span class="muted small">(frozen deterministic analyzer)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Unclear <span class="mono muted">unclear</span></dd></div>
+          <div><dt>Evidence type</dt><dd>first_hand_experience</dd></div>
+          <div><dt>Themes</dt><dd><span class="chip chip-theme" title="product_friction">Product friction</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing basis:</strong> <span class="mono">no_timing_signal</span></li><li><strong>Evidence-type basis:</strong> <span class="mono">app_store_review_personal_pronoun</span></li><li><strong>Theme cues:</strong> Product friction: “limited to”, “entries per day”</li><li><strong>Confidence:</strong> 0.78</li></ul>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="item" id="item-G06">
+  <summary>
+    <span class="gid mono">G06</span>
+    <span class="badge badge-ok"><span aria-hidden="true">✓</span> Agreement</span>
+    <span class="chip chip-neutral">Random draw · clear</span>
+    <span class="chip chip-neutral">Timing: gold unclear → engine unclear</span>
+    <span class="sumtext">All fields match</span>
+  </summary>
+  <div class="body">
+    <blockquote><p>There is nothing that you can do if you have the free version. They have no one to promote but still they give ads. Don’t allow you to add more than 2 expenses in a day. Very bad app if you want to use it for free</p></blockquote>
+    <p class="small muted">Evidence <span class="mono">RE-69693265</span> · Source <span class="mono">RS003</span> · App-store review · published 2024-06-23 · <a href="https://apps.apple.com/in/app/splitwise/id458023433?review_id=11413209077" target="_blank" rel="noopener noreferrer">Open public source <span aria-hidden="true">↗</span></a></p>
+    <div class="grid-2">
+      <div>
+        <h4>Author-confirmed gold label <span class="muted small">(AI-drafted, confirmed as drafted)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Unclear <span class="mono muted">unclear</span></dd></div>
+          <div><dt>Evidence type</dt><dd>opinion</dd></div>
+          <div><dt>Themes</dt><dd><span class="chip chip-theme" title="product_friction">Product friction</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing rationale:</strong> &#x27;add more than 2 expenses in a day&#x27; is an entry limit, not settlement timing.</li><li><strong>Evidence-type rationale:</strong> Warning / general complaint about the free version (&#x27;Very bad app if you want to use it for free&#x27;) without a specific personal settlement event.</li><li><strong>Theme rationale:</strong> Free-tier limits and ads.</li><li><strong>Review note:</strong> The only adjacent-relevance review drawn in the random sample (monetisation friction, not settlement).</li></ul>
+      </div>
+      <div>
+        <h4>Engine output <span class="muted small">(frozen deterministic analyzer)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Unclear <span class="mono muted">unclear</span></dd></div>
+          <div><dt>Evidence type</dt><dd>opinion</dd></div>
+          <div><dt>Themes</dt><dd><span class="chip chip-theme" title="product_friction">Product friction</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing basis:</strong> <span class="mono">no_timing_signal</span></li><li><strong>Evidence-type basis:</strong> <span class="mono">app_store_review_feedback_without_personal_experience</span></li><li><strong>Theme cues:</strong> Product friction: “free version”, “ads”</li><li><strong>Confidence:</strong> 0.78</li></ul>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="item" id="item-G07">
+  <summary>
+    <span class="gid mono">G07</span>
+    <span class="badge badge-warn"><span aria-hidden="true">◐</span> Partial</span>
+    <span class="chip chip-neutral">Random draw · ambiguous</span>
+    <span class="chip chip-neutral">Timing: gold unclear → engine unclear</span>
+    <span class="sumtext">theme set differs</span>
+  </summary>
+  <div class="body">
+    <blockquote><p>I mean we all friends are comfortable to pay for each other as well but mostly we have an understanding by now that if it’s a group trip then each expense is audited and entered into split wise. We retain the bills (mostly I do) and attach in the expense. No one really minds small expenses but everyone is kinda okay if all the group expenses are split.
+
+Kisi k Mann mein doubt hone ka chance hi mat do. Keep it clear.
+
+At the end of the trip, we settle it. But during the trip, mostly it’s me who keeps note of cash or upi expenses by anyone and then later logs in splitwise.</p></blockquote>
+    <p class="small muted">Evidence <span class="mono">RE-0c42687b</span> · Source <span class="mono">RS069</span> · Forum comment · published 2026-12-14 · <a href="https://www.reddit.com/r/personalfinanceindia/comments/1yk0t7c/comment/19u3o7o3lxb2a/" target="_blank" rel="noopener noreferrer">Open public source <span aria-hidden="true">↗</span></a></p>
+    <div class="grid-2">
+      <div>
+        <h4>Author-confirmed gold label <span class="muted small">(AI-drafted, confirmed as drafted)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Unclear <span class="mono muted">unclear</span></dd></div>
+          <div><dt>Evidence type</dt><dd>first_hand_experience</dd></div>
+          <div><dt>Themes</dt><dd><span class="chip chip-theme" title="incorrect_expense_records">Incorrect expense records</span> <span class="chip chip-theme" title="group_expectations">Group expectations</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing rationale:</strong> &#x27;At the end of the trip, we settle it&#x27; gives no trip length or duration, so it cannot be placed on the 0-1 / 2-7 / 8+ day scale.</li><li><strong>Evidence-type rationale:</strong> Describes own group&#x27;s practice (&#x27;we all friends... we have an understanding... mostly I do... mostly it&#x27;s me who keeps note&#x27;).</li><li><strong>Theme rationale:</strong> Bill retention / auditing and attaching receipts to expenses (record accuracy) plus an assumed settle-at-end-of-trip routine.</li><li><strong>Review note:</strong> Hinglish line &#x27;Kisi k Mann mein doubt hone ka chance hi mat do. Keep it clear.&#x27; = &#x27;give no room for doubt&#x27;; supports the record-clarity reading. No duration stated.</li></ul>
+      </div>
+      <div>
+        <h4>Engine output <span class="muted small">(frozen deterministic analyzer)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Unclear <span class="mono muted">unclear</span></dd></div>
+          <div><dt>Evidence type</dt><dd>first_hand_experience</dd></div>
+          <div><dt>Themes</dt><dd><span class="muted">None</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing basis:</strong> <span class="mono">no_timing_signal</span></li><li><strong>Evidence-type basis:</strong> <span class="mono">first_person_experience_or_behaviour</span></li><li><strong>Confidence:</strong> 0.65</li><li><strong>Mismatch fields:</strong> <span class="mono">themes</span></li></ul>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="item" id="item-G08">
+  <summary>
+    <span class="gid mono">G08</span>
+    <span class="badge badge-warn"><span aria-hidden="true">◐</span> Partial</span>
+    <span class="chip chip-neutral">Random draw · ambiguous</span>
+    <span class="chip chip-neutral">Timing: gold unclear → engine unclear</span>
+    <span class="sumtext">theme set differs</span>
+  </summary>
+  <div class="body">
+    <blockquote><p>I live with my friends. Since we all joined the company together from college, our salaries are more or less similar, so we&#x27;ve never had financial imbalances. Our parents sent most of the utensils, curtains, bedding, etc so we don&#x27;t share that.
+
+The few utensils we did buy, we split equally. We also split the cost to buy jhaadu, mops, utensil drying stand, etc while moving in. For groceries and all, I&#x27;m usually the person who goes through the bill and adds it to splitwise. I just sit with a pen and the bill and write our initials next to the items so i know who to divide it amongst. Items like floor cleaner, detergent, bathroom cleaner, dishwasher, atta, rice, sugar, dal, milk, bread, fruits and veggies all are divided equally. Basically, anything that&#x27;s going to be used by all of us is divided equally. If only 2 of us consume Maggie or ketchup, we divide it between ourselves. If someone buys exotic fruit or expensive noodles we don&#x27;t want to eat or anything for personal use, they put it in their tab. You&#x27;d think it takes a lot of time but it&#x27;s actually pretty easy to do.
+
+I think it&#x27;s easier because we&#x27;re friends and we have mutual trust and respect between us to be open with each other.</p></blockquote>
+    <p class="small muted">Evidence <span class="mono">RE-87b8207a</span> · Source <span class="mono">RS072</span> · Forum comment · published 2022-03-10 · <a href="https://www.reddit.com/r/TwoXIndia/comments/tav8io/comment/i03r23r/" target="_blank" rel="noopener noreferrer">Open public source <span aria-hidden="true">↗</span></a></p>
+    <div class="grid-2">
+      <div>
+        <h4>Author-confirmed gold label <span class="muted small">(AI-drafted, confirmed as drafted)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Unclear <span class="mono muted">unclear</span></dd></div>
+          <div><dt>Evidence type</dt><dd>first_hand_experience</dd></div>
+          <div><dt>Themes</dt><dd><span class="chip chip-theme" title="incorrect_expense_records">Incorrect expense records</span> <span class="chip chip-theme" title="group_expectations">Group expectations</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing rationale:</strong> No settlement timing or duration is mentioned; the comment describes how bills are allocated.</li><li><strong>Evidence-type rationale:</strong> Describes own flatmate practice (&#x27;I live with my friends... I&#x27;m usually the person who goes through the bill and adds it to splitwise&#x27;).</li><li><strong>Theme rationale:</strong> Manual bill attribution (initials next to items) codes record accuracy; common-vs-personal rules and equal-split norms code group expectations. No problem is complained about (&#x27;pretty easy to do&#x27;), so an empty theme set is also defensible.</li><li><strong>Review note:</strong> Theme judgement call: themes describe practices, not a stated complaint. Alternatives considered were [group_expectations] and []. Author confirmed the drafted [incorrect_expense_records, group_expectations] on 2026-12-25.</li></ul>
+      </div>
+      <div>
+        <h4>Engine output <span class="muted small">(frozen deterministic analyzer)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Unclear <span class="mono muted">unclear</span></dd></div>
+          <div><dt>Evidence type</dt><dd>first_hand_experience</dd></div>
+          <div><dt>Themes</dt><dd><span class="chip chip-theme" title="trust_and_accountability">Trust and accountability</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing basis:</strong> <span class="mono">no_timing_signal</span></li><li><strong>Evidence-type basis:</strong> <span class="mono">first_person_experience_or_behaviour</span></li><li><strong>Theme cues:</strong> Trust and accountability: “trust”</li><li><strong>Confidence:</strong> 0.78</li><li><strong>Mismatch fields:</strong> <span class="mono">themes</span></li></ul>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="item" id="item-G09">
+  <summary>
+    <span class="gid mono">G09</span>
+    <span class="badge badge-warn"><span aria-hidden="true">◐</span> Partial</span>
+    <span class="chip chip-neutral">Random draw · adversarial</span>
+    <span class="chip chip-neutral">Timing: gold unclear → engine unclear</span>
+    <span class="sumtext">evidence type: gold advice vs engine unknown</span>
+  </summary>
+  <div class="body">
+    <blockquote><p>I haven&#x27;t tried hisaab but shared why as a current user of Splitwise would I switch to something different.
+
+May be this will help you launch offers or marketing strategies. Ignore if it&#x27;s not useful.</p></blockquote>
+    <p class="small muted">Evidence <span class="mono">RE-3aa4fd93</span> · Source <span class="mono">RS055</span> · Forum comment · published 2026-05-05 · <a href="https://www.reddit.com/r/developersIndia/comments/1t4d0pu/comment/ok2ml1m/" target="_blank" rel="noopener noreferrer">Open public source <span aria-hidden="true">↗</span></a></p>
+    <div class="grid-2">
+      <div>
+        <h4>Author-confirmed gold label <span class="muted small">(AI-drafted, confirmed as drafted)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Unclear <span class="mono muted">unclear</span></dd></div>
+          <div><dt>Evidence type</dt><dd>advice</dd></div>
+          <div><dt>Themes</dt><dd><span class="muted">None</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing rationale:</strong> No timing content at all; the comment only offers feedback to a founder.</li><li><strong>Evidence-type rationale:</strong> Offers help to the founder (&#x27;may help you launch offers or marketing strategies&#x27;); it is not a first-hand settlement account despite &#x27;current user of Splitwise&#x27;.</li><li><strong>Theme rationale:</strong> No problem theme is stated in this excerpt.</li><li><strong>Review note:</strong> Content-free meta comment; &#x27;Haven&#x27;t tried hisaab&#x27; and &#x27;current user of Splitwise&#x27; are evidence-type traps. Alternative reading: opinion or unknown. Author confirmed the drafted advice on 2026-12-25.</li></ul>
+      </div>
+      <div>
+        <h4>Engine output <span class="muted small">(frozen deterministic analyzer)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Unclear <span class="mono muted">unclear</span></dd></div>
+          <div><dt>Evidence type</dt><dd>unknown</dd></div>
+          <div><dt>Themes</dt><dd><span class="muted">None</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing basis:</strong> <span class="mono">no_timing_signal</span></li><li><strong>Evidence-type basis:</strong> <span class="mono">no_evidence_type_signal</span></li><li><strong>Confidence:</strong> 0.55</li><li><strong>Mismatch fields:</strong> <span class="mono">evidence_type</span></li></ul>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="item" id="item-G10">
+  <summary>
+    <span class="gid mono">G10</span>
+    <span class="badge badge-warn"><span aria-hidden="true">◐</span> Partial</span>
+    <span class="chip chip-neutral">Random draw · ambiguous</span>
+    <span class="chip chip-neutral">Timing: gold unclear → engine unclear</span>
+    <span class="sumtext">evidence type: gold advice vs engine unknown · theme set differs</span>
+  </summary>
+  <div class="body">
+    <blockquote><p>For things that are consumed jointly, use Splitwise and keep personal things separate, it&#x27;s easy.</p></blockquote>
+    <p class="small muted">Evidence <span class="mono">RE-c2f996a0</span> · Source <span class="mono">RS058</span> · Forum comment · published 2026-08-24 · <a href="https://www.reddit.com/r/gurgaon/comments/1vxa341/comment/p5n89kh/" target="_blank" rel="noopener noreferrer">Open public source <span aria-hidden="true">↗</span></a></p>
+    <div class="grid-2">
+      <div>
+        <h4>Author-confirmed gold label <span class="muted small">(AI-drafted, confirmed as drafted)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Unclear <span class="mono muted">unclear</span></dd></div>
+          <div><dt>Evidence type</dt><dd>advice</dd></div>
+          <div><dt>Themes</dt><dd><span class="chip chip-theme" title="group_expectations">Group expectations</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing rationale:</strong> No duration or timing is stated.</li><li><strong>Evidence-type rationale:</strong> Second-person recommendation to the OP (&#x27;use Splitwise and keep personal things separate&#x27;).</li><li><strong>Theme rationale:</strong> Names a common-vs-personal allocation rule (&#x27;consumed jointly&#x27; vs &#x27;personal things separate&#x27;).</li><li><strong>Review note:</strong> Short comment; theme is a judgement call (group_expectations vs empty). Author confirmed the drafted group_expectations on 2026-12-25.</li></ul>
+      </div>
+      <div>
+        <h4>Engine output <span class="muted small">(frozen deterministic analyzer)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Unclear <span class="mono muted">unclear</span></dd></div>
+          <div><dt>Evidence type</dt><dd>unknown</dd></div>
+          <div><dt>Themes</dt><dd><span class="muted">None</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing basis:</strong> <span class="mono">no_timing_signal</span></li><li><strong>Evidence-type basis:</strong> <span class="mono">no_evidence_type_signal</span></li><li><strong>Confidence:</strong> 0.55</li><li><strong>Mismatch fields:</strong> <span class="mono">evidence_type, themes</span></li></ul>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="item" id="item-G11">
+  <summary>
+    <span class="gid mono">G11</span>
+    <span class="badge badge-warn"><span aria-hidden="true">◐</span> Partial</span>
+    <span class="chip chip-neutral">Random draw · ambiguous</span>
+    <span class="chip chip-neutral">Timing: gold unclear → engine unclear</span>
+    <span class="sumtext">theme set differs</span>
+  </summary>
+  <div class="body">
+    <blockquote><p>How do you and your partner actually track shared expenses — not just splitting bills, but the messy in-between?
+
+Most apps assume money is either fully shared or fully separate. But real life isn&#x27;t like that.
+
+Sometimes I pay for myself. Sometimes we split. Sometimes one of us just covers the other completely. And credit cards make it worse — the swipe happens in week 1, the bill comes in week 3, and by then nobody remembers who owes what.
+
+Splitwise works great for friends. For a couple where money is already half-merged? It feels like overkill for some things and missing the point for others.
+
+We&#x27;ve been stuck on a shared Excel sheet for a year and it&#x27;s embarrassing honestly.
+
+Spreadsheet? An app? Just vibes and trust? What actually works for you?</p></blockquote>
+    <p class="small muted">Evidence <span class="mono">RE-df94465c</span> · Source <span class="mono">RS056</span> · Forum thread / post · published 2026-05-14 · <a href="https://www.reddit.com/r/personalfinanceindia/comments/1td814y/every_expense_splitting_app_is_built_for_friends" target="_blank" rel="noopener noreferrer">Open public source <span aria-hidden="true">↗</span></a></p>
+    <div class="grid-2">
+      <div>
+        <h4>Author-confirmed gold label <span class="muted small">(AI-drafted, confirmed as drafted)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Unclear <span class="mono muted">unclear</span></dd></div>
+          <div><dt>Evidence type</dt><dd>first_hand_experience</dd></div>
+          <div><dt>Themes</dt><dd><span class="chip chip-theme" title="product_friction">Product friction</span> <span class="chip chip-theme" title="forgetfulness">Forgetfulness</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing rationale:</strong> &#x27;week 1 / week 3&#x27; is the credit-card statement cycle and &#x27;a year&#x27; is how long the couple used Excel; neither is a settlement duration.</li><li><strong>Evidence-type rationale:</strong> &#x27;We&#x27;ve been stuck on a shared Excel sheet for a year&#x27;; describes the author&#x27;s own couple practice.</li><li><strong>Theme rationale:</strong> Apps do not fit couples&#x27; half-merged money and Excel is the workaround (product friction); &#x27;nobody remembers who owes what&#x27; (forgetfulness).</li><li><strong>Review note:</strong> Timing decoys: week 1 / week 3 (card cycle), &#x27;a year&#x27; (Excel use). The post ends with a question; first-person experience dominates. Theme alternatives (social_discomfort for &#x27;embarrassing&#x27;; trust_and_accountability) were flagged at review; author confirmed the drafted themes on 2026-12-25.</li></ul>
+      </div>
+      <div>
+        <h4>Engine output <span class="muted small">(frozen deterministic analyzer)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Unclear <span class="mono muted">unclear</span></dd></div>
+          <div><dt>Evidence type</dt><dd>first_hand_experience</dd></div>
+          <div><dt>Themes</dt><dd><span class="chip chip-theme" title="social_discomfort">Social discomfort</span> <span class="chip chip-theme" title="trust_and_accountability">Trust and accountability</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing basis:</strong> <span class="mono">no_timing_signal</span></li><li><strong>Evidence-type basis:</strong> <span class="mono">first_person_experience_or_behaviour</span></li><li><strong>Theme cues:</strong> Social discomfort: “embarrassing”; Trust and accountability: “trust”</li><li><strong>Confidence:</strong> 0.86</li><li><strong>Mismatch fields:</strong> <span class="mono">themes</span></li></ul>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="item" id="item-G12">
+  <summary>
+    <span class="gid mono">G12</span>
+    <span class="badge badge-warn"><span aria-hidden="true">◐</span> Partial</span>
+    <span class="chip chip-neutral">Random draw · ambiguous</span>
+    <span class="chip chip-neutral">Timing: gold unclear → engine unclear</span>
+    <span class="sumtext">evidence type: gold first_hand_experience vs engine unknown · theme set differs</span>
+  </summary>
+  <div class="body">
+    <blockquote><p>Bhai yaar ye App sirf expenses allow karti hai.... But hum log to nikal ane se pehele contri. Collect karte hai uska kya...</p></blockquote>
+    <p class="small muted">Evidence <span class="mono">RE-3d858d22</span> · Source <span class="mono">RS011</span> · YouTube comment · published unknown · <a href="https://www.youtube.com/watch?v=DKJ4aqhz_Rw&amp;lc=UgzPbQyG4VYknroAd4Z4AaABAg" target="_blank" rel="noopener noreferrer">Open public source <span aria-hidden="true">↗</span></a></p>
+    <div class="grid-2">
+      <div>
+        <h4>Author-confirmed gold label <span class="muted small">(AI-drafted, confirmed as drafted)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Unclear <span class="mono muted">unclear</span></dd></div>
+          <div><dt>Evidence type</dt><dd>first_hand_experience</dd></div>
+          <div><dt>Themes</dt><dd><span class="chip chip-theme" title="product_friction">Product friction</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing rationale:</strong> &#x27;before going out&#x27; describes when the group collects contributions, not how long a repayment takes; no duration is stated.</li><li><strong>Evidence-type rationale:</strong> Own group&#x27;s practice (&#x27;hum log... collect karte hai&#x27; = &#x27;we collect&#x27;).</li><li><strong>Theme rationale:</strong> The app only logs expenses and does not fit their pre-collection / pooling workflow.</li><li><strong>Review note:</strong> Hinglish: &#x27;this app only allows expenses... but we collect contribution before going out, what about that&#x27;. Theme could also be group_expectations (pre-collection routine). Author confirmed the drafted theme on 2026-12-25.</li></ul>
+      </div>
+      <div>
+        <h4>Engine output <span class="muted small">(frozen deterministic analyzer)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Unclear <span class="mono muted">unclear</span></dd></div>
+          <div><dt>Evidence type</dt><dd>unknown</dd></div>
+          <div><dt>Themes</dt><dd><span class="muted">None</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing basis:</strong> <span class="mono">no_timing_signal</span></li><li><strong>Evidence-type basis:</strong> <span class="mono">no_evidence_type_signal</span></li><li><strong>Confidence:</strong> 0.55</li><li><strong>Mismatch fields:</strong> <span class="mono">evidence_type, themes</span></li></ul>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="item" id="item-G13">
+  <summary>
+    <span class="gid mono">G13</span>
+    <span class="badge badge-warn"><span aria-hidden="true">◐</span> Partial</span>
+    <span class="chip chip-neutral">Random draw · ambiguous</span>
+    <span class="chip chip-neutral">Timing: gold unclear → engine unclear</span>
+    <span class="sumtext">evidence type: gold first_hand_experience vs engine unknown · theme set differs</span>
+  </summary>
+  <div class="body">
+    <blockquote><p>Splitwise has made trip planning easier for Gauri Bansal, a product and strategy manager at a consumer internet company. A user for nearly a decade, she, too, discovered the app in college. “While I enjoy organising travel, I wouldn’t take on the role of the orchestrator of a trip without the app,” she admits. “It takes off the burden of accountability of the individual and puts it on the entire group to some extent.”</p></blockquote>
+    <p class="small muted">Evidence <span class="mono">RE-de75a982</span> · Source <span class="mono">RS027</span> · News article · published 2025-03-19 · <a href="https://www.livemint.com/mint-lounge/business-of-life/splitwise-app-expense-tracking-sharing-india-competitors-11742293866967.html" target="_blank" rel="noopener noreferrer">Open public source <span aria-hidden="true">↗</span></a></p>
+    <div class="grid-2">
+      <div>
+        <h4>Author-confirmed gold label <span class="muted small">(AI-drafted, confirmed as drafted)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Unclear <span class="mono muted">unclear</span></dd></div>
+          <div><dt>Evidence type</dt><dd>first_hand_experience</dd></div>
+          <div><dt>Themes</dt><dd><span class="chip chip-theme" title="group_expectations">Group expectations</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing rationale:</strong> &#x27;A user for nearly a decade&#x27; is tenure of app use, not settlement timing.</li><li><strong>Evidence-type rationale:</strong> Quoted user speaks about her own practice (&#x27;I enjoy organising travel, I wouldn&#x27;t take on the role of the orchestrator of a trip without the app&#x27;).</li><li><strong>Theme rationale:</strong> Shifts the &#x27;burden of accountability&#x27; from the individual to the whole group - a shared accountability norm.</li><li><strong>Review note:</strong> Convention edge: Mint is a secondary_source in the corpus; evidence_type labels the quoted speaker&#x27;s account. Alternative: secondary_research. Themes could also include trust_and_accountability. Author confirmed the drafted first_hand_experience and group_expectations on 2026-12-25.</li></ul>
+      </div>
+      <div>
+        <h4>Engine output <span class="muted small">(frozen deterministic analyzer)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Unclear <span class="mono muted">unclear</span></dd></div>
+          <div><dt>Evidence type</dt><dd>unknown</dd></div>
+          <div><dt>Themes</dt><dd><span class="muted">None</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing basis:</strong> <span class="mono">no_timing_signal</span></li><li><strong>Evidence-type basis:</strong> <span class="mono">no_evidence_type_signal</span></li><li><strong>Confidence:</strong> 0.55</li><li><strong>Mismatch fields:</strong> <span class="mono">evidence_type, themes</span></li></ul>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="item" id="item-G14">
+  <summary>
+    <span class="gid mono">G14</span>
+    <span class="badge badge-ok"><span aria-hidden="true">✓</span> Agreement</span>
+    <span class="chip chip-neutral">Targeted · clear</span>
+    <span class="chip chip-neutral">Timing: gold fast → engine fast</span>
+    <span class="sumtext">All fields match</span>
+  </summary>
+  <div class="body">
+    <blockquote><p>Bad friends. My last group trip was 12 people and we used Splitwise and every balance was paid within an hour of the final receipt being entered. But we are also mostly all solo travelers who were meeting up for a week, so very comfortable doing our own things. I think the problem with most group trips is that people seem to think that because you came together you&#x27;re now joined at the hip.</p></blockquote>
+    <p class="small muted">Evidence <span class="mono">RE-f0d2a70c</span> · Source <span class="mono">RS068</span> · Forum comment · published 2026-12-11 · <a href="https://www.reddit.com/r/Travel_Hack/comments/1yi9gzb/comment/19tysjjusuev9/" target="_blank" rel="noopener noreferrer">Open public source <span aria-hidden="true">↗</span></a></p>
+    <div class="grid-2">
+      <div>
+        <h4>Author-confirmed gold label <span class="muted small">(AI-drafted, confirmed as drafted)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Fast (0–1 day) <span class="mono muted">fast</span></dd></div>
+          <div><dt>Evidence type</dt><dd>first_hand_experience</dd></div>
+          <div><dt>Themes</dt><dd><span class="muted">None</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing rationale:</strong> &#x27;every balance was paid within an hour of the final receipt being entered&#x27; = same day, 0 days. &#x27;meeting up for a week&#x27; is trip length, not settlement.</li><li><strong>Evidence-type rationale:</strong> Describes own group trip (&#x27;my last group trip... we used Splitwise and every balance was paid...&#x27;).</li><li><strong>Theme rationale:</strong> Describes a trip that settled promptly; the closing remark about group-trip expectations is not a mapped problem theme.</li><li><strong>Review note:</strong> Non-India context (RS068); used for timing-class coverage only. &#x27;A week&#x27; is trip duration: a timing decoy.</li></ul>
+      </div>
+      <div>
+        <h4>Engine output <span class="muted small">(frozen deterministic analyzer)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Fast (0–1 day) <span class="mono muted">fast</span></dd></div>
+          <div><dt>Evidence type</dt><dd>first_hand_experience</dd></div>
+          <div><dt>Themes</dt><dd><span class="muted">None</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing quote:</strong> “within an hour”</li><li><strong>Timing basis:</strong> <span class="mono">duration_0_1_day</span></li><li><strong>Evidence-type basis:</strong> <span class="mono">first_person_experience_or_behaviour</span></li><li><strong>Confidence:</strong> 0.8</li></ul>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="item" id="item-G15">
+  <summary>
+    <span class="gid mono">G15</span>
+    <span class="badge badge-warn"><span aria-hidden="true">◐</span> Partial</span>
+    <span class="chip chip-neutral">Targeted · ambiguous</span>
+    <span class="chip chip-neutral">Timing: gold within_7 → engine within_7</span>
+    <span class="sumtext">theme set differs</span>
+  </summary>
+  <div class="body">
+    <blockquote><p>Next time, make sure you settle up within a week. Anything more, and they forget all the fun they had and only remember you asking them money.</p></blockquote>
+    <p class="small muted">Evidence <span class="mono">RE-dfcf8992</span> · Source <span class="mono">RS049</span> · Forum comment · published 2024-10-21 · <a href="https://www.reddit.com/r/AskIndia/comments/1g8msmf/comment/lt0khgh/" target="_blank" rel="noopener noreferrer">Open public source <span aria-hidden="true">↗</span></a></p>
+    <div class="grid-2">
+      <div>
+        <h4>Author-confirmed gold label <span class="muted small">(AI-drafted, confirmed as drafted)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Within 7 days <span class="mono muted">within_7</span></dd></div>
+          <div><dt>Evidence type</dt><dd>advice</dd></div>
+          <div><dt>Themes</dt><dd><span class="chip chip-theme" title="social_discomfort">Social discomfort</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing rationale:</strong> &#x27;settle up within a week&#x27; = 7 days inclusive.</li><li><strong>Evidence-type rationale:</strong> Second-person recommendation (&#x27;Next time, make sure you...&#x27;), no personal event.</li><li><strong>Theme rationale:</strong> Reason given is relational: after longer, people &#x27;only remember you asking them money&#x27; - aversion to chasing / appearing petty. &#x27;Forget the fun&#x27; is social memory, not forgetting to pay.</li><li><strong>Review note:</strong> Timing is an advised norm, not observed behaviour. Theme edge (social_discomfort only vs also forgetfulness / group_expectations) flagged at review; author confirmed social_discomfort on 2026-12-25.</li></ul>
+      </div>
+      <div>
+        <h4>Engine output <span class="muted small">(frozen deterministic analyzer)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Within 7 days <span class="mono muted">within_7</span></dd></div>
+          <div><dt>Evidence type</dt><dd>advice</dd></div>
+          <div><dt>Themes</dt><dd><span class="chip chip-theme" title="group_expectations">Group expectations</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing quote:</strong> “within a week”</li><li><strong>Timing basis:</strong> <span class="mono">duration_2_7_days</span></li><li><strong>Evidence-type basis:</strong> <span class="mono">advice_language_without_first_hand_event</span></li><li><strong>Theme cues:</strong> Group expectations: “settle up within a week”</li><li><strong>Confidence:</strong> 0.93</li><li><strong>Mismatch fields:</strong> <span class="mono">themes</span></li></ul>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="item" id="item-G16">
+  <summary>
+    <span class="gid mono">G16</span>
+    <span class="badge badge-ok"><span aria-hidden="true">✓</span> Agreement</span>
+    <span class="chip chip-neutral">Targeted · ambiguous</span>
+    <span class="chip chip-neutral">Timing: gold within_7 → engine within_7</span>
+    <span class="sumtext">All fields match</span>
+  </summary>
+  <div class="body">
+    <blockquote><p>we 6 people shared 3 rooms in a house.we used splitwise . it ws actually nice .just enter how much you spent and how many people were involved. do it for a week and sit settle by end if week.it tells you how much you owe to each and every person.it is very easy.can even pay thru gpay from that app directly</p></blockquote>
+    <p class="small muted">Evidence <span class="mono">RE-71f9d7eb</span> · Source <span class="mono">RS041</span> · Forum comment · published 2023-02-19 · <a href="https://www.reddit.com/r/india/comments/11685ct/comment/j969fpz/" target="_blank" rel="noopener noreferrer">Open public source <span aria-hidden="true">↗</span></a></p>
+    <div class="grid-2">
+      <div>
+        <h4>Author-confirmed gold label <span class="muted small">(AI-drafted, confirmed as drafted)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Within 7 days <span class="mono muted">within_7</span></dd></div>
+          <div><dt>Evidence type</dt><dd>first_hand_experience</dd></div>
+          <div><dt>Themes</dt><dd><span class="muted">None</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing rationale:</strong> &#x27;do it for a week and settle by end of week&#x27; = settle at 7 days. A competing reading is periodic (a weekly clearing rhythm); labelled within_7 because the text states a single end-of-week horizon (author confirmed within_7 on 2026-12-25).</li><li><strong>Evidence-type rationale:</strong> Reports own house practice (&#x27;we 6 people shared 3 rooms... we used splitwise... it ws actually nice&#x27;) with an advisory tail.</li><li><strong>Theme rationale:</strong> Positive description and advice; no problem theme is stated. group_expectations is a plausible addition if the weekly settling routine is read as a norm.</li><li><strong>Review note:</strong> Multi-product scope: mentions Splitwise and paying through GPay from the app. Timing edge (within_7 vs periodic) and themes edge ([] vs group_expectations) flagged at review; author confirmed within_7 and [] on 2026-12-25.</li></ul>
+      </div>
+      <div>
+        <h4>Engine output <span class="muted small">(frozen deterministic analyzer)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Within 7 days <span class="mono muted">within_7</span></dd></div>
+          <div><dt>Evidence type</dt><dd>first_hand_experience</dd></div>
+          <div><dt>Themes</dt><dd><span class="muted">None</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing quote:</strong> “for a week”</li><li><strong>Timing basis:</strong> <span class="mono">duration_2_7_days</span></li><li><strong>Evidence-type basis:</strong> <span class="mono">first_person_experience_or_behaviour</span></li><li><strong>Confidence:</strong> 0.8</li></ul>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="item" id="item-G17">
+  <summary>
+    <span class="gid mono">G17</span>
+    <span class="badge badge-warn"><span aria-hidden="true">◐</span> Partial</span>
+    <span class="chip chip-neutral">Targeted · adversarial</span>
+    <span class="chip chip-neutral">Timing: gold periodic → engine periodic</span>
+    <span class="sumtext">theme set differs</span>
+  </summary>
+  <div class="body">
+    <blockquote><p>My friends LITERALLY insist me to use this app called Splitwise
+
+You just enter payment stuff and it automatically sets off against payables and shows your balance
+
+Even when I don&#x27;t use it, they just upload it on my behalf or they remind me that I didn&#x27;t do it lol.
+
+Do we immediately settle up? Nah, we go out too frequently so monthly once settle pannuvom. Still, we cycle payments among ourselves so balance avvlo varaadhu tbh.</p></blockquote>
+    <p class="small muted">Evidence <span class="mono">RE-e553e6f9</span> · Source <span class="mono">RS042</span> · Forum comment · published 2023-08-15 · <a href="https://www.reddit.com/r/Chennai/comments/15rgw8i/comment/jw8r91t/" target="_blank" rel="noopener noreferrer">Open public source <span aria-hidden="true">↗</span></a></p>
+    <div class="grid-2">
+      <div>
+        <h4>Author-confirmed gold label <span class="muted small">(AI-drafted, confirmed as drafted)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Periodic by design <span class="mono muted">periodic</span></dd></div>
+          <div><dt>Evidence type</dt><dd>first_hand_experience</dd></div>
+          <div><dt>Themes</dt><dd><span class="chip chip-theme" title="group_expectations">Group expectations</span> <span class="chip chip-theme" title="convenience_and_fewer_transfers">Convenience and fewer transfers</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing rationale:</strong> &#x27;Do we immediately settle up? Nah... monthly once settle pannuvom&#x27; = we settle once a month by design. &#x27;Immediately&#x27; is negated and must not be read as fast.</li><li><strong>Evidence-type rationale:</strong> Own group&#x27;s practice (&#x27;My friends insist me to use... we go out too frequently... monthly once settle pannuvom... we cycle payments among ourselves&#x27;).</li><li><strong>Theme rationale:</strong> Monthly settling routine and friends insisting on the app (group expectations); cycling payments so balances stay low (netting / fewer transfers).</li><li><strong>Review note:</strong> Adversarial: negated &#x27;immediately&#x27;; Tamil-English (&#x27;monthly once settle pannuvom&#x27; = &#x27;we settle monthly once&#x27;; &#x27;balance avvlo varaadhu&#x27; = &#x27;balance does not build up&#x27;).</li></ul>
+      </div>
+      <div>
+        <h4>Engine output <span class="muted small">(frozen deterministic analyzer)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Periodic by design <span class="mono muted">periodic</span></dd></div>
+          <div><dt>Evidence type</dt><dd>first_hand_experience</dd></div>
+          <div><dt>Themes</dt><dd><span class="muted">None</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing quote:</strong> “monthly once settle”</li><li><strong>Timing basis:</strong> <span class="mono">periodic_phrase:monthly cadence</span></li><li><strong>Evidence-type basis:</strong> <span class="mono">first_person_experience_or_behaviour</span></li><li><strong>Confidence:</strong> 0.8</li><li><strong>Mismatch fields:</strong> <span class="mono">themes</span></li></ul>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="item" id="item-G18">
+  <summary>
+    <span class="gid mono">G18</span>
+    <span class="badge badge-bad"><span aria-hidden="true">✕</span> Disagreement</span>
+    <span class="chip chip-neutral">Targeted · ambiguous</span>
+    <span class="chip chip-neutral">Timing: gold periodic → engine unclear</span>
+    <span class="sumtext">timing: gold &lt;strong&gt;periodic&lt;/strong&gt; vs engine &lt;strong&gt;unclear&lt;/strong&gt;</span>
+  </summary>
+  <div class="body">
+    <blockquote><p>You should use splitwise and clear your dues periodically. Avoids awkward conversations like this.</p></blockquote>
+    <p class="small muted">Evidence <span class="mono">RE-2945fd36</span> · Source <span class="mono">RS041</span> · Forum comment · published 2023-02-19 · <a href="https://www.reddit.com/r/india/comments/11685ct/comment/j95ilqu/" target="_blank" rel="noopener noreferrer">Open public source <span aria-hidden="true">↗</span></a></p>
+    <div class="grid-2">
+      <div>
+        <h4>Author-confirmed gold label <span class="muted small">(AI-drafted, confirmed as drafted)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Periodic by design <span class="mono muted">periodic</span></dd></div>
+          <div><dt>Evidence type</dt><dd>advice</dd></div>
+          <div><dt>Themes</dt><dd><span class="chip chip-theme" title="social_discomfort">Social discomfort</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing rationale:</strong> &#x27;clear your dues periodically&#x27; describes an intentional recurring clearing rhythm.</li><li><strong>Evidence-type rationale:</strong> Second-person recommendation to the OP (&#x27;You should use splitwise and clear your dues...&#x27;).</li><li><strong>Theme rationale:</strong> &#x27;Avoids awkward conversations like this&#x27; - asking for money is socially awkward.</li><li><strong>Review note:</strong> Advice; timing is a recommended rhythm, not an observed duration.</li></ul>
+      </div>
+      <div>
+        <h4>Engine output <span class="muted small">(frozen deterministic analyzer)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Unclear <span class="mono muted">unclear</span></dd></div>
+          <div><dt>Evidence type</dt><dd>advice</dd></div>
+          <div><dt>Themes</dt><dd><span class="chip chip-theme" title="social_discomfort">Social discomfort</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing basis:</strong> <span class="mono">no_timing_signal</span></li><li><strong>Evidence-type basis:</strong> <span class="mono">advice_language_without_first_hand_event</span></li><li><strong>Theme cues:</strong> Social discomfort: “awkward”</li><li><strong>Confidence:</strong> 0.78</li><li><strong>Mismatch fields:</strong> <span class="mono">timing_category</span></li></ul>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="item" id="item-G19">
+  <summary>
+    <span class="gid mono">G19</span>
+    <span class="badge badge-bad"><span aria-hidden="true">✕</span> Disagreement</span>
+    <span class="chip chip-neutral">Targeted · ambiguous</span>
+    <span class="chip chip-neutral">Timing: gold after_7 → engine unclear</span>
+    <span class="sumtext">timing: gold &lt;strong&gt;after_7&lt;/strong&gt; vs engine &lt;strong&gt;unclear&lt;/strong&gt; · theme set differs</span>
+  </summary>
+  <div class="body">
+    <blockquote><p>I have a huge friend circle. For any payment splitting, tracking and settlement, we use Spltwise.
+
+I am a kind of person who generally gets forward to pay for the group (or atleast I used to do earlier). Most of my friends pay back in few weeks, few in months.
+
+But then there are a few who havent paid me back in a while (&gt;1 year). These expenses are from common expenses we incur whenever we went partying, attended a marriage, etc.
+
+I have tried sending nudges through Spltiwise app and email reminders but no luck. I dont want to look cheap by asking few of friends who owe me couple of thousand bucks at the same time, i want them to clear this up.
+
+I hate the fact that there are people who always gets behind while paying for a group. Worst are those, who doesnt even care for paying back.
+
+Any suggestions guys!</p></blockquote>
+    <p class="small muted">Evidence <span class="mono">RE-9584df9e</span> · Source <span class="mono">RS049</span> · Forum thread / post · published 2024-10-21 · <a href="https://www.reddit.com/r/AskIndia/comments/1g8msmf/few_friends_havent_paid_and_cleared_their" target="_blank" rel="noopener noreferrer">Open public source <span aria-hidden="true">↗</span></a></p>
+    <div class="grid-2">
+      <div>
+        <h4>Author-confirmed gold label <span class="muted small">(AI-drafted, confirmed as drafted)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>After 7 days <span class="mono muted">after_7</span></dd></div>
+          <div><dt>Evidence type</dt><dd>first_hand_experience</dd></div>
+          <div><dt>Themes</dt><dd><span class="chip chip-theme" title="social_discomfort">Social discomfort</span> <span class="chip chip-theme" title="trust_and_accountability">Trust and accountability</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing rationale:</strong> &#x27;Most of my friends pay back in few weeks, few in months... a few who haven&#x27;t paid me back in a while (&gt;1 year)&#x27; - all stated durations exceed 7 days.</li><li><strong>Evidence-type rationale:</strong> Describes own friend circle and own follow-up attempts (&#x27;I have tried sending nudges...&#x27;).</li><li><strong>Theme rationale:</strong> &#x27;I don&#x27;t want to look cheap by asking&#x27; (social discomfort); friends who have not paid for &gt;1 year and &#x27;doesn&#x27;t even care for paying back&#x27; (trust / accountability).</li><li><strong>Review note:</strong> Timing: &#x27;few weeks&#x27; is read as more than 7 days (&gt;= 3 weeks); author confirmed after_7 on 2026-12-25. Records nudges &#x27;no luck&#x27; and email reminders - relevant to the no-reminders constraint.</li></ul>
+      </div>
+      <div>
+        <h4>Engine output <span class="muted small">(frozen deterministic analyzer)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Unclear <span class="mono muted">unclear</span></dd></div>
+          <div><dt>Evidence type</dt><dd>first_hand_experience</dd></div>
+          <div><dt>Themes</dt><dd><span class="chip chip-theme" title="social_discomfort">Social discomfort</span> <span class="chip chip-theme" title="trust_and_accountability">Trust and accountability</span> <span class="chip chip-theme" title="product_friction">Product friction</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing basis:</strong> <span class="mono">unsettled_without_duration</span></li><li><strong>Evidence-type basis:</strong> <span class="mono">first_person_experience_or_behaviour</span></li><li><strong>Theme cues:</strong> Social discomfort: “dont want to look cheap”, “look cheap”; Trust and accountability: “doesnt even care for paying back”, “havent paid me back in a while”; Product friction: “email reminders but no luck”</li><li><strong>Unsettled flag:</strong> yes</li><li><strong>Confidence:</strong> 0.86</li><li><strong>Mismatch fields:</strong> <span class="mono">timing_category, themes</span></li></ul>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="item" id="item-G20">
+  <summary>
+    <span class="gid mono">G20</span>
+    <span class="badge badge-bad"><span aria-hidden="true">✕</span> Disagreement</span>
+    <span class="chip chip-neutral">Targeted · clear</span>
+    <span class="chip chip-neutral">Timing: gold after_7 → engine unclear</span>
+    <span class="sumtext">timing: gold &lt;strong&gt;after_7&lt;/strong&gt; vs engine &lt;strong&gt;unclear&lt;/strong&gt;</span>
+  </summary>
+  <div class="body">
+    <blockquote><p>I prefer anyone paying the bill. If you have paid a lot and have liquidity issue, just back off and ask the group to pay, no looking at splitwise always. Update all in splitwise. Settle at the end of the trip.
+
+I have even paid for whole trips and waited till next month for every one to settle (when salary arrives) when I had surplus cash. Trip members would politely ask if its okay to do it before delaying. Some close friends would even disclose upfront that they cash crunch and they would repay on next or next to next month&#x27;s salary.</p></blockquote>
+    <p class="small muted">Evidence <span class="mono">RE-022da486</span> · Source <span class="mono">RS069</span> · Forum comment · published 2026-12-14 · <a href="https://www.reddit.com/r/personalfinanceindia/comments/1yk0t7c/comment/19u3kzqlbljy9/" target="_blank" rel="noopener noreferrer">Open public source <span aria-hidden="true">↗</span></a></p>
+    <div class="grid-2">
+      <div>
+        <h4>Author-confirmed gold label <span class="muted small">(AI-drafted, confirmed as drafted)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>After 7 days <span class="mono muted">after_7</span></dd></div>
+          <div><dt>Evidence type</dt><dd>first_hand_experience</dd></div>
+          <div><dt>Themes</dt><dd><span class="chip chip-theme" title="cash_flow_constraints">Cash-flow constraints</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing rationale:</strong> &#x27;waited till next month for every one to settle (when salary arrives)&#x27; and &#x27;repay on next or next to next month&#x27;s salary&#x27; = well beyond 7 days. &#x27;Settle at the end of the trip&#x27; alone gives no duration.</li><li><strong>Evidence-type rationale:</strong> Own practice (&#x27;I have even paid for whole trips and waited till next month... when I had surplus cash&#x27;).</li><li><strong>Theme rationale:</strong> Waiting for salary and friends disclosing a cash crunch; repayment on next / next-to-next month&#x27;s salary.</li><li><strong>Review note:</strong> Delay is explicitly tied to salary timing / liquidity, not unwillingness - supports KF2.</li></ul>
+      </div>
+      <div>
+        <h4>Engine output <span class="muted small">(frozen deterministic analyzer)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Unclear <span class="mono muted">unclear</span></dd></div>
+          <div><dt>Evidence type</dt><dd>first_hand_experience</dd></div>
+          <div><dt>Themes</dt><dd><span class="chip chip-theme" title="cash_flow_constraints">Cash-flow constraints</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing basis:</strong> <span class="mono">no_timing_signal</span></li><li><strong>Evidence-type basis:</strong> <span class="mono">first_person_experience_or_behaviour</span></li><li><strong>Theme cues:</strong> Cash-flow constraints: “cash crunch”</li><li><strong>Confidence:</strong> 0.78</li><li><strong>Mismatch fields:</strong> <span class="mono">timing_category</span></li></ul>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="item" id="item-G21">
+  <summary>
+    <span class="gid mono">G21</span>
+    <span class="badge badge-ok"><span aria-hidden="true">✓</span> Agreement</span>
+    <span class="chip chip-neutral">Targeted · adversarial</span>
+    <span class="chip chip-neutral">Timing: gold unclear → engine unclear</span>
+    <span class="sumtext">All fields match</span>
+  </summary>
+  <div class="body">
+    <blockquote><p>The only reason I would look for an alternative for Splitwise as an Indian would be the daily limits that has been put in place. Even edits are counted as part of those edits.
+
+Recently I was on a trip and I introduced this to my group of friends and it took us 2 days after the trip to just add everything.</p></blockquote>
+    <p class="small muted">Evidence <span class="mono">RE-73c140e3</span> · Source <span class="mono">RS055</span> · Forum comment · published 2026-05-05 · <a href="https://www.reddit.com/r/developersIndia/comments/1t4d0pu/comment/ok2m2mf/" target="_blank" rel="noopener noreferrer">Open public source <span aria-hidden="true">↗</span></a></p>
+    <div class="grid-2">
+      <div>
+        <h4>Author-confirmed gold label <span class="muted small">(AI-drafted, confirmed as drafted)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Unclear <span class="mono muted">unclear</span></dd></div>
+          <div><dt>Evidence type</dt><dd>first_hand_experience</dd></div>
+          <div><dt>Themes</dt><dd><span class="chip chip-theme" title="product_friction">Product friction</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing rationale:</strong> &#x27;took us 2 days after the trip to just add everything&#x27; is logging / entry lag, not settlement timing.</li><li><strong>Evidence-type rationale:</strong> Own trip (&#x27;I introduced this to my group of friends and it took us 2 days...&#x27;).</li><li><strong>Theme rationale:</strong> Daily limits, edits counted as entries, and slow post-trip entry. incorrect_expense_records (late entries) is a plausible extra theme.</li><li><strong>Review note:</strong> Adversarial timing decoy: &#x27;2 days&#x27; refers to recording after the trip, not repayment.</li></ul>
+      </div>
+      <div>
+        <h4>Engine output <span class="muted small">(frozen deterministic analyzer)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Unclear <span class="mono muted">unclear</span></dd></div>
+          <div><dt>Evidence type</dt><dd>first_hand_experience</dd></div>
+          <div><dt>Themes</dt><dd><span class="chip chip-theme" title="product_friction">Product friction</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing basis:</strong> <span class="mono">no_timing_signal</span></li><li><strong>Evidence-type basis:</strong> <span class="mono">first_person_experience_or_behaviour</span></li><li><strong>Theme cues:</strong> Product friction: “daily limits”</li><li><strong>Confidence:</strong> 0.78</li></ul>
+      </div>
+    </div>
+  </div>
+</details>
+<details class="item" id="item-G22">
+  <summary>
+    <span class="gid mono">G22</span>
+    <span class="badge badge-warn"><span aria-hidden="true">◐</span> Partial</span>
+    <span class="chip chip-neutral">Targeted · adversarial</span>
+    <span class="chip chip-neutral">Timing: gold unclear → engine unclear</span>
+    <span class="sumtext">theme set differs</span>
+  </summary>
+  <div class="body">
+    <blockquote><p>Do you owe money to a mortal enemy? Use splitwise pay! They&#x27;ll have to download this app, because it&#x27;s not available on the website. They&#x27;ll have to provide personal details and connect their bank account (assuming they want the money). Once you send the money, it&#x27;ll stay &quot;pending&quot; for 3-5 business days (yeah yeah yeah, &quot;it&#x27;s standard ACH&quot;, but competitors don&#x27;t make you wait the same way) before they can initiate a withdrawal which will ALSO take 3-5 business days. Well done yall.</p></blockquote>
+    <p class="small muted">Evidence <span class="mono">RE-742d64d6</span> · Source <span class="mono">RS006</span> · App-store review · published 2026-06-18 · <a href="https://play.google.com/store/apps/details?id=com.Splitwise.SplitwiseMobile&amp;hl=en_IN&amp;gl=IN#review-33aaa930-12f5-401c-b09e-63e7c57ce187" target="_blank" rel="noopener noreferrer">Open public source <span aria-hidden="true">↗</span></a></p>
+    <div class="grid-2">
+      <div>
+        <h4>Author-confirmed gold label <span class="muted small">(AI-drafted, confirmed as drafted)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Unclear <span class="mono muted">unclear</span></dd></div>
+          <div><dt>Evidence type</dt><dd>opinion</dd></div>
+          <div><dt>Themes</dt><dd><span class="chip chip-theme" title="product_friction">Product friction</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing rationale:</strong> Payout legs: pending &#x27;3-5 business days&#x27; then withdrawal &#x27;3-5 business days&#x27; - the combined 6-10 business days crosses the 7-day boundary, and the delay is a payout/product delay, not debtor settlement.</li><li><strong>Evidence-type rationale:</strong> Sarcastic warning about Splitwise Pay (&#x27;Use splitwise pay!&#x27;) without a clear personal transaction event.</li><li><strong>Theme rationale:</strong> Payout / withdrawal delays, app-only access, personal details and bank connection required.</li><li><strong>Review note:</strong> Adversarial: two 3-5 business-day legs; the range crosses 7 days -&gt; unclear (cf. II-02, II-03). No clear first-person event, so opinion.</li></ul>
+      </div>
+      <div>
+        <h4>Engine output <span class="muted small">(frozen deterministic analyzer)</span></h4>
+        <dl class="label-grid">
+          <div><dt>Timing</dt><dd>Unclear <span class="mono muted">unclear</span></dd></div>
+          <div><dt>Evidence type</dt><dd>opinion</dd></div>
+          <div><dt>Themes</dt><dd><span class="muted">None</span></dd></div>
+        </dl>
+        <ul class="clean small"><li><strong>Timing basis:</strong> <span class="mono">no_timing_signal</span></li><li><strong>Evidence-type basis:</strong> <span class="mono">app_store_review_feedback_without_personal_experience</span></li><li><strong>Confidence:</strong> 0.65</li><li><strong>Mismatch fields:</strong> <span class="mono">themes</span></li></ul>
+      </div>
+    </div>
+  </div>
+</details>
+    <p class="totop"><a href="#top">↑ Back to top</a></p>
+  </div>
+</section>
+
+
+<section id="corrected" aria-labelledby="corrected-h">
+  <div class="wrap">
+    <h2 id="corrected-h">3. Rejected and corrected AI outputs</h2>
+    <p class="sub">Three timing disagreements from the golden set are the rejected / corrected output cards. For each, the rejected output is what the frozen <strong>deterministic analyzer</strong> predicted; the corrected output is the author-confirmed label. <strong>No LLM was used</strong> for this evaluation — these are genuine analyzer errors, shown with the verbatim excerpt and the rule of the taxonomy they violated.</p>
+    <div class="callout info">
+      <h3>Why these three?</h3>
+      <p class="small" style="margin-top:0">All three are timing disagreements on targeted items where a duration or rhythm <em>is</em> stated in the text. In each case the deterministic cue list missed the phrasing and fell back to <span class="mono">unclear</span> — the safe default, but wrong against the confirmed label. They were flagged during golden-set review and the author confirmed the drafted gold labels on 2026-12-25. They are retained here as errors; the analyzer was not tuned on them.</p>
+    </div>
+    
+<article class="correct-card" id="card-G18" aria-labelledby="card-h-G18">
+  <div class="head">
+    <span class="rank">Corrected output #1</span>
+    <span class="badge badge-bad"><span aria-hidden="true">✕</span> Timing disagreement</span>
+    <span class="mono"><strong>G18</strong></span>
+    <span class="mono muted">RE-2945fd36 · RS041</span>
+    <span class="muted small">published 2023-02-19</span>
+  </div>
+  <div class="pad">
+    <blockquote><p>You should use splitwise and clear your dues periodically. Avoids awkward conversations like this.</p></blockquote>
+    <p class="small muted"><a href="https://www.reddit.com/r/india/comments/11685ct/comment/j95ilqu/" target="_blank" rel="noopener noreferrer">Open public source <span aria-hidden="true">↗</span></a> · kind: <span class="mono">timing_disagreement</span></p>
+    <div class="side-by-side">
+      <div class="panel-ai">
+        <h4><span aria-hidden="true">✕</span> AI output — rejected</h4>
+        <dl>
+          <dt>Engine</dt><dd>deterministic analyzer (frozen; no LLM)</dd>
+          <dt>Timing (predicted)</dt><dd><strong>Unclear</strong> <span class="mono muted">unclear</span></dd>
+          <dt>Timing basis</dt><dd><span class="mono">no_timing_signal</span></dd>
+          <dt>Evidence type</dt><dd>advice <span class="small muted">(unchanged)</span></dd>
+          <dt>Themes</dt><dd><span class="chip chip-theme" title="social_discomfort">Social discomfort</span> <span class="small muted">(unchanged)</span></dd>
+        </dl>
+      </div>
+      <div class="panel-gold">
+        <h4><span aria-hidden="true">✓</span> Corrected output — author-confirmed</h4>
+        <dl>
+          <dt>Timing (gold)</dt><dd><strong>Periodic by design</strong> <span class="mono muted">periodic</span></dd>
+          <dt>Evidence type</dt><dd>advice <span class="small muted">(unchanged)</span></dd>
+          <dt>Themes</dt><dd><span class="chip chip-theme" title="social_discomfort">Social discomfort</span> <span class="small muted">(unchanged)</span></dd>
+        </dl>
+      </div>
+    </div>
+    <h4>What was wrong</h4>
+    <p>&#x27;clear your dues periodically&#x27; describes an intentional recurring clearing rhythm.</p>
+    <h4>Why the corrected label is right</h4>
+    <ul class="clean small"><li><strong>Timing:</strong> &#x27;clear your dues periodically&#x27; describes an intentional recurring clearing rhythm.</li><li><strong>Evidence type:</strong> Second-person recommendation to the OP (&#x27;You should use splitwise and clear your dues...&#x27;).</li><li><strong>Themes:</strong> &#x27;Avoids awkward conversations like this&#x27; - asking for money is socially awkward.</li></ul>
+    <p class="small muted" style="margin-bottom:0"><strong>Status:</strong> gold label author-confirmed as drafted on 2026-12-25 (AI-drafted, then confirmed by the study author; single labeler) · Advice; timing is a recommended rhythm, not an observed duration.</p>
+  </div>
+</article>
+<article class="correct-card" id="card-G19" aria-labelledby="card-h-G19">
+  <div class="head">
+    <span class="rank">Corrected output #2</span>
+    <span class="badge badge-bad"><span aria-hidden="true">✕</span> Timing disagreement</span>
+    <span class="mono"><strong>G19</strong></span>
+    <span class="mono muted">RE-9584df9e · RS049</span>
+    <span class="muted small">published 2024-10-21</span>
+  </div>
+  <div class="pad">
+    <blockquote><p>I have a huge friend circle. For any payment splitting, tracking and settlement, we use Spltwise.
+
+I am a kind of person who generally gets forward to pay for the group (or atleast I used to do earlier). Most of my friends pay back in few weeks, few in months.
+
+But then there are a few who havent paid me back in a while (&gt;1 year). These expenses are from common expenses we incur whenever we went partying, attended a marriage, etc.
+
+I have tried sending nudges through Spltiwise app and email reminders but no luck. I dont want to look cheap by asking few of friends who owe me couple of thousand bucks at the same time, i want them to clear this up.
+
+I hate the fact that there are people who always gets behind while paying for a group. Worst are those, who doesnt even care for paying back.
+
+Any suggestions guys!</p></blockquote>
+    <p class="small muted"><a href="https://www.reddit.com/r/AskIndia/comments/1g8msmf/few_friends_havent_paid_and_cleared_their" target="_blank" rel="noopener noreferrer">Open public source <span aria-hidden="true">↗</span></a> · kind: <span class="mono">timing_disagreement</span></p>
+    <div class="side-by-side">
+      <div class="panel-ai">
+        <h4><span aria-hidden="true">✕</span> AI output — rejected</h4>
+        <dl>
+          <dt>Engine</dt><dd>deterministic analyzer (frozen; no LLM)</dd>
+          <dt>Timing (predicted)</dt><dd><strong>Unclear</strong> <span class="mono muted">unclear</span></dd>
+          <dt>Timing basis</dt><dd><span class="mono">unsettled_without_duration</span></dd>
+          <dt>Evidence type</dt><dd>first_hand_experience <span class="small muted">(unchanged)</span></dd>
+          <dt>Themes</dt><dd><span class="chip chip-theme" title="social_discomfort">Social discomfort</span> <span class="chip chip-theme" title="trust_and_accountability">Trust and accountability</span> <span class="chip chip-theme" title="product_friction">Product friction</span></dd>
+        </dl>
+      </div>
+      <div class="panel-gold">
+        <h4><span aria-hidden="true">✓</span> Corrected output — author-confirmed</h4>
+        <dl>
+          <dt>Timing (gold)</dt><dd><strong>After 7 days</strong> <span class="mono muted">after_7</span></dd>
+          <dt>Evidence type</dt><dd>first_hand_experience <span class="small muted">(unchanged)</span></dd>
+          <dt>Themes</dt><dd><span class="chip chip-theme" title="social_discomfort">Social discomfort</span> <span class="chip chip-theme" title="trust_and_accountability">Trust and accountability</span></dd>
+        </dl>
+      </div>
+    </div>
+    <h4>What was wrong</h4>
+    <p>&#x27;Most of my friends pay back in few weeks, few in months... a few who haven&#x27;t paid me back in a while (&gt;1 year)&#x27; - all stated durations exceed 7 days.</p>
+    <h4>Why the corrected label is right</h4>
+    <ul class="clean small"><li><strong>Timing:</strong> &#x27;Most of my friends pay back in few weeks, few in months... a few who haven&#x27;t paid me back in a while (&gt;1 year)&#x27; - all stated durations exceed 7 days.</li><li><strong>Evidence type:</strong> Describes own friend circle and own follow-up attempts (&#x27;I have tried sending nudges...&#x27;).</li><li><strong>Themes:</strong> &#x27;I don&#x27;t want to look cheap by asking&#x27; (social discomfort); friends who have not paid for &gt;1 year and &#x27;doesn&#x27;t even care for paying back&#x27; (trust / accountability).</li></ul>
+    <p class="small muted" style="margin-bottom:0"><strong>Status:</strong> gold label author-confirmed as drafted on 2026-12-25 (AI-drafted, then confirmed by the study author; single labeler) · Timing: &#x27;few weeks&#x27; is read as more than 7 days (&gt;= 3 weeks); author confirmed after_7 on 2026-12-25. Records nudges &#x27;no luck&#x27; and email reminders - relevant to the no-reminders constraint.</p>
+  </div>
+</article>
+<article class="correct-card" id="card-G20" aria-labelledby="card-h-G20">
+  <div class="head">
+    <span class="rank">Corrected output #3</span>
+    <span class="badge badge-bad"><span aria-hidden="true">✕</span> Timing disagreement</span>
+    <span class="mono"><strong>G20</strong></span>
+    <span class="mono muted">RE-022da486 · RS069</span>
+    <span class="muted small">published 2026-12-14</span>
+  </div>
+  <div class="pad">
+    <blockquote><p>I prefer anyone paying the bill. If you have paid a lot and have liquidity issue, just back off and ask the group to pay, no looking at splitwise always. Update all in splitwise. Settle at the end of the trip.
+
+I have even paid for whole trips and waited till next month for every one to settle (when salary arrives) when I had surplus cash. Trip members would politely ask if its okay to do it before delaying. Some close friends would even disclose upfront that they cash crunch and they would repay on next or next to next month&#x27;s salary.</p></blockquote>
+    <p class="small muted"><a href="https://www.reddit.com/r/personalfinanceindia/comments/1yk0t7c/comment/19u3kzqlbljy9/" target="_blank" rel="noopener noreferrer">Open public source <span aria-hidden="true">↗</span></a> · kind: <span class="mono">timing_disagreement</span></p>
+    <div class="side-by-side">
+      <div class="panel-ai">
+        <h4><span aria-hidden="true">✕</span> AI output — rejected</h4>
+        <dl>
+          <dt>Engine</dt><dd>deterministic analyzer (frozen; no LLM)</dd>
+          <dt>Timing (predicted)</dt><dd><strong>Unclear</strong> <span class="mono muted">unclear</span></dd>
+          <dt>Timing basis</dt><dd><span class="mono">no_timing_signal</span></dd>
+          <dt>Evidence type</dt><dd>first_hand_experience <span class="small muted">(unchanged)</span></dd>
+          <dt>Themes</dt><dd><span class="chip chip-theme" title="cash_flow_constraints">Cash-flow constraints</span> <span class="small muted">(unchanged)</span></dd>
+        </dl>
+      </div>
+      <div class="panel-gold">
+        <h4><span aria-hidden="true">✓</span> Corrected output — author-confirmed</h4>
+        <dl>
+          <dt>Timing (gold)</dt><dd><strong>After 7 days</strong> <span class="mono muted">after_7</span></dd>
+          <dt>Evidence type</dt><dd>first_hand_experience <span class="small muted">(unchanged)</span></dd>
+          <dt>Themes</dt><dd><span class="chip chip-theme" title="cash_flow_constraints">Cash-flow constraints</span> <span class="small muted">(unchanged)</span></dd>
+        </dl>
+      </div>
+    </div>
+    <h4>What was wrong</h4>
+    <p>&#x27;waited till next month for every one to settle (when salary arrives)&#x27; and &#x27;repay on next or next to next month&#x27;s salary&#x27; = well beyond 7 days. &#x27;Settle at the end of the trip&#x27; alone gives no duration.</p>
+    <h4>Why the corrected label is right</h4>
+    <ul class="clean small"><li><strong>Timing:</strong> &#x27;waited till next month for every one to settle (when salary arrives)&#x27; and &#x27;repay on next or next to next month&#x27;s salary&#x27; = well beyond 7 days. &#x27;Settle at the end of the trip&#x27; alone gives no duration.</li><li><strong>Evidence type:</strong> Own practice (&#x27;I have even paid for whole trips and waited till next month... when I had surplus cash&#x27;).</li><li><strong>Themes:</strong> Waiting for salary and friends disclosing a cash crunch; repayment on next / next-to-next month&#x27;s salary.</li></ul>
+    <p class="small muted" style="margin-bottom:0"><strong>Status:</strong> gold label author-confirmed as drafted on 2026-12-25 (AI-drafted, then confirmed by the study author; single labeler) · Delay is explicitly tied to salary timing / liquidity, not unwillingness - supports KF2.</p>
+  </div>
+</article>
+
+    <details class="ledger">
+      <summary>Other mismatches and review flags from the golden-set review (not used as corrected-output cards)</summary>
+      <div class="pad">
+        <h4>Partial mismatches (timing agrees; themes or evidence type differ)</h4>
+        <div class="table-wrap">
+          <table>
+            <caption>Partial-card candidates</caption>
+            <thead><tr><th scope="col">ID</th><th scope="col">Mismatch fields</th><th scope="col">Gold</th><th scope="col">Engine</th><th scope="col">Review note</th></tr></thead>
+            <tbody><tr><td class="mono"><a href="#item-G07">G07</a></td><td>themes</td><td>unclear · first_hand_experience · <span class="chip chip-theme" title="incorrect_expense_records">Incorrect expense records</span> <span class="chip chip-theme" title="group_expectations">Group expectations</span></td><td>unclear · first_hand_experience · <span class="muted">None</span></td><td class="small">Bill retention / auditing and attaching receipts to expenses (record accuracy) plus an assumed settle-at-end-of-trip routine.</td></tr><tr><td class="mono"><a href="#item-G08">G08</a></td><td>themes</td><td>unclear · first_hand_experience · <span class="chip chip-theme" title="incorrect_expense_records">Incorrect expense records</span> <span class="chip chip-theme" title="group_expectations">Group expectations</span></td><td>unclear · first_hand_experience · <span class="chip chip-theme" title="trust_and_accountability">Trust and accountability</span></td><td class="small">Manual bill attribution (initials next to items) codes record accuracy; common-vs-personal rules and equal-split norms code group expectations. No problem is complained about (&#x27;pretty easy to do&#x27;), so an empty theme set is also defensible.</td></tr><tr><td class="mono"><a href="#item-G11">G11</a></td><td>themes</td><td>unclear · first_hand_experience · <span class="chip chip-theme" title="product_friction">Product friction</span> <span class="chip chip-theme" title="forgetfulness">Forgetfulness</span></td><td>unclear · first_hand_experience · <span class="chip chip-theme" title="social_discomfort">Social discomfort</span> <span class="chip chip-theme" title="trust_and_accountability">Trust and accountability</span></td><td class="small">Apps do not fit couples&#x27; half-merged money and Excel is the workaround (product friction); &#x27;nobody remembers who owes what&#x27; (forgetfulness).</td></tr><tr><td class="mono"><a href="#item-G15">G15</a></td><td>themes</td><td>within_7 · advice · <span class="chip chip-theme" title="social_discomfort">Social discomfort</span></td><td>within_7 · advice · <span class="chip chip-theme" title="group_expectations">Group expectations</span></td><td class="small">Reason given is relational: after longer, people &#x27;only remember you asking them money&#x27; - aversion to chasing / appearing petty. &#x27;Forget the fun&#x27; is social memory, not forgetting to pay.</td></tr><tr><td class="mono"><a href="#item-G17">G17</a></td><td>themes</td><td>periodic · first_hand_experience · <span class="chip chip-theme" title="group_expectations">Group expectations</span> <span class="chip chip-theme" title="convenience_and_fewer_transfers">Convenience and fewer transfers</span></td><td>periodic · first_hand_experience · <span class="muted">None</span></td><td class="small">Monthly settling routine and friends insisting on the app (group expectations); cycling payments so balances stay low (netting / fewer transfers).</td></tr><tr><td class="mono"><a href="#item-G22">G22</a></td><td>themes</td><td>unclear · opinion · <span class="chip chip-theme" title="product_friction">Product friction</span></td><td>unclear · opinion · <span class="muted">None</span></td><td class="small">Payout / withdrawal delays, app-only access, personal details and bank connection required.</td></tr></tbody>
+          </table>
+        </div>
+        <h4>Adjudication candidates flagged during review</h4>
+        <ul class="clean small"><li><a href="#item-G19" class="mono">G19</a> — <strong>engine extra theme (not adopted):</strong> Engine added product_friction from &#x27;email reminders but no luck&#x27;; gold has [social_discomfort, trust_and_accountability]. &#x27;Nudges through the app and email reminders&#x27; failing is a defensible product-friction reading (theme definition includes &#x27;notification fatigue&#x27;). Flagged at review; the author confirmed the drafted label without product_friction on 2026-12-25.</li><li><a href="#item-G15" class="mono">G15</a> — <strong>theme substitution (not adopted):</strong> Engine predicted group_expectations (from &#x27;settle up within a week&#x27;); gold has social_discomfort (the stated reason: &#x27;only remember you asking them money&#x27;). The advised weekly norm is arguably a group expectation; the reason given is social discomfort. Flagged at review; the author confirmed the drafted social_discomfort on 2026-12-25.</li><li><a href="#item-G08" class="mono">G08</a> — <strong>theme substitution (not adopted):</strong> Engine predicted trust_and_accountability from the word &#x27;trust&#x27;. In the text, &#x27;mutual trust and respect between us&#x27; is positive (why sharing is easy), not a problem; gold has [incorrect_expense_records, group_expectations]. Flagged at review; the author confirmed the drafted themes on 2026-12-25.</li><li><a href="#item-G11" class="mono">G11</a> — <strong>theme substitution (not adopted):</strong> Engine predicted social_discomfort (&#x27;it&#x27;s embarrassing honestly&#x27;) and trust_and_accountability (&#x27;Just vibes and trust?&#x27;); gold has [product_friction, forgetfulness]. &#x27;Embarrassing&#x27; (about being on Excel for a year) may be a social-discomfort cue; &#x27;trust&#x27; there is rhetorical, not a problem. Flagged at review; the author confirmed the drafted themes on 2026-12-25.</li><li><a href="#item-G16" class="mono">G16</a> — <strong>timing boundary (engine agreed with confirmed label):</strong> Gold is within_7 for &#x27;do it for a week and settle by end of week&#x27;; periodic (a weekly clearing rhythm) is a competing reading. The engine said within_7 (7.0-7.0 days). Flagged at review; the author confirmed within_7 on 2026-12-25 (had it been changed to periodic, this would be a timing disagreement).</li><li><a href="#item-G13" class="mono">G13</a> — <strong>evidence-type convention edge (confirmed as drafted):</strong> Mint paragraph quoting a named user. Gold is first_hand_experience (quoted speaker&#x27;s own account); alternative is secondary_research (the item comes from a secondary news article). The engine returned unknown. Author confirmed first_hand_experience on 2026-12-25.</li><li><a href="#item-G03" class="mono">G03</a> — <strong>evidence-type edge (confirmed as drafted):</strong> Positive review with no explicit event. Gold is first_hand_experience (&#x27;I love how your subscription model works&#x27;); a general-praise reading would give opinion. The engine said first_hand_experience. Author confirmed first_hand_experience on 2026-12-25.</li><li><a href="#item-G09" class="mono">G09</a> — <strong>evidence-type edge (confirmed as drafted):</strong> Content-free meta comment offering help to a founder. Gold is advice; alternatives are opinion or unknown. Engine said unknown. Author confirmed advice on 2026-12-25.</li><li><a href="#item-G12" class="mono">G12</a> — <strong>theme edge (confirmed as drafted):</strong> Hinglish comment about collecting contributions before going out. Gold theme is product_friction (app only logs expenses); group_expectations (pre-collection routine) is a plausible addition. Engine returned unknown / no themes. Author confirmed product_friction on 2026-12-25.</li><li><span class="mono">G07 / G08</span> — <strong>theme convention (confirmed as drafted):</strong> Both are practice descriptions rather than complaints. Gold codes the practices (bill attribution -&gt; incorrect_expense_records; common-vs-personal rules -&gt; group_expectations). Alternatives ([group_expectations] only or [] for G08) were flagged at review; the author confirmed the drafted themes on 2026-12-25.</li></ul>
+      </div>
+    </details>
+    <p class="totop"><a href="#top">↑ Back to top</a></p>
+  </div>
+</section>
+
+
+<section id="limits" aria-labelledby="limits-h">
+  <div class="wrap">
+    <h2 id="limits-h">4. Limits and audit trail</h2>
+    <div class="callout">
+      <h3>Golden-set caveats (from the evaluation record)</h3>
+      <ul class="small"><li>Labels were AI-drafted from verbatim text and then confirmed as drafted by the study author on 2026-12-25 (single labeler, no label changes). There is no independent second annotator and no inter-annotator agreement; the confirmation is not blind hand-labelling from scratch.</li><li>Small non-probability sample (22): no prevalence or population accuracy claims.</li><li>13/22 items are one random draw from a complaint-skewed public corpus and all 13 carry timing label unclear; 9/22 are targeted for timing-class coverage / adversarial value and are not random.</li><li>Per-class n is tiny (fast 1, within_7 2, after_7 2, periodic 2, unclear 15): per-class figures are descriptive only.</li><li>The analyzer was frozen before this set was drawn; it was not tuned on the golden set. Any later rule change must be logged as a before/after revision.</li><li>G14 is non-India context (RS068); G15 is product_agnostic scope; G16 is multi_product scope.</li><li>Results measure agreement with the author-confirmed labels, not whether settlement timing causes any outcome.</li></ul>
+    </div>
+    <h3>What this log does not claim</h3>
+    <ul class="clean">
+      <li><strong>No settlement rate.</strong> The public corpus has no denominator; nothing here estimates what share of shared expenses are settled within 7 days, or ever.</li>
+      <li><strong>No population accuracy.</strong> n = 22, non-probability, single labeler (AI-drafted labels confirmed by the author), 13 of 22 from one random draw of a complaint-skewed corpus.</li>
+      <li><strong>No causal or product-ranking claim.</strong> Product-scope counts are mention-based concentrations of our collection, not usage shares; articles and blogs are secondary, commercially interested sources.</li>
+      <li><strong>No claim that delayed payment means unwillingness.</strong> Stated reasons are what people say, not validated causes.</li>
+    </ul>
+    <details class="ledger">
+      <summary>Evaluation audit record and input hashes (SHA-256)</summary>
+      <div class="pad">
+        <dl class="kv"><dt>Evaluation timestamp</dt><dd>2026-12-25T12:32:35+00:00</dd><dt>Golden set version</dt><dd>1.0</dd><dt>Golden set built</dt><dd>2026-12-25</dd><dt>Label source</dt><dd>author_confirmed_ai_drafts</dd><dt>Author confirmed at</dt><dd>2026-12-25T12:29:52+00:00</dd><dt>Engine mode</dt><dd>deterministic_heuristic</dd><dt>LLM used</dt><dd>False (0 calls)</dd><dt>Tuned on golden set</dt><dd>false</dd><dt>Persisted in engine database</dt><dd>false</dd></dl>
+        <h4>Input hashes recorded with the evaluation</h4>
+        <div class="table-wrap">
+          <table>
+            <caption>SHA-256 of the engine, script and golden-set files used for this evaluation</caption>
+            <thead><tr><th scope="col">File</th><th scope="col">SHA-256</th></tr></thead>
+            <tbody><tr><td class="mono">engine/analyzer.py</td><td class="mono small" style="overflow-wrap:anywhere">f1563c35655ab38f79bbe4c07638f85b397cb6f4ec4907270e2d7a9e02b6174b</td></tr><tr><td class="mono">engine/config.py</td><td class="mono small" style="overflow-wrap:anywhere">270c13aeca50787ffae9522c546aaa643f9d6b3c451154e037b77c2eef2815c0</td></tr><tr><td class="mono">engine/evaluation.py</td><td class="mono small" style="overflow-wrap:anywhere">e66de8334e12eb6de4691214a3d471315e1a58fd17cb9a1ac4b205457cb67c68</td></tr><tr><td class="mono">scripts/build_golden_set.py</td><td class="mono small" style="overflow-wrap:anywhere">ec70235a5918075b0ce865fb643d0e6f8431eec310665a8083999a196fcba3ee</td></tr><tr><td class="mono">data/research_golden_set.json</td><td class="mono small" style="overflow-wrap:anywhere">ecf41d4ceef771d3172b360218a7ccaac1a1ee961766301026f00bce4d436811</td></tr></tbody>
+          </table>
+        </div>
+        <p class="small muted">Rebuild this page with <span class="mono">py -X utf8 scripts\build_evidence_log.py</span>; it only reads the JSON files in <span class="mono">data/</span> and writes <span class="mono">site/evidence-log.html</span>.</p>
+      </div>
+    </details>
+    <p class="totop"><a href="#top">↑ Back to top</a></p>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <p><strong>AI Evidence Log · Splitwise shared-expense study.</strong> Built 2026-12-25 13:21 UTC from the research corpus, the author-confirmed golden set and the frozen-analyzer evaluation. Self-contained page: no external fonts, scripts, trackers or cookies.</p>
+    <p class="small">Source URLs open on their original public platforms. Excerpts are verbatim after PII redaction; author handles are irreversibly hashed and never shown.</p>
+  </div>
+</footer>
+</body>
+</html>
