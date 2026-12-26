@@ -177,7 +177,7 @@ py mvp\app.py --port 8040      # another port
 
 The full design, run and deployment notes are in **[`mvp/README.md`](mvp/README.md)**. In brief:
 
-- **AI-native flow:** note → guardrails (20–8,000 chars, PII screen) → one long-lived system prompt (`clearby-1.0`) + a per-request user message with nonce-tagged data blocks and the full JSON schema → prompted LLM (OpenAI-compatible or Gemini, temperature 0, JSON mode) → strict validation (verbatim quote grounding, money as integer paise, exact share sums, PII in output, enum and list limits) → **one** repair attempt with the exact errors → if it still fails, an `unverified` card with **no balances** → deterministic ledger in integer paise (balances, greedy netting, audit checks) → clarity card.
+- **AI-native flow:** note → guardrails (20–8,000 chars, PII screen) → one long-lived system prompt (`clearby-1.1`) + a per-request user message with nonce-tagged data blocks and the full JSON schema → prompted LLM (OpenAI-compatible or Gemini, temperature 0, JSON mode) → strict validation (verbatim quote grounding, money as integer paise, exact share sums, PII in output, enum and list limits) → **one** repair attempt with the exact errors → if it still fails, an `unverified` card with **no balances** → deterministic ledger in integer paise (balances, greedy netting, audit checks) → clarity card.
 - **The model never does arithmetic or dates:** balances and netting are computed in `mvp/ledger.py` / `mvp/money.py`; calendar dates in `mvp/clearing.py` (IST) from the group's chosen norm (`none`, `same_day`, `this_week`, `within_7`, `month_end`, `salary_day`, `custom`). The 7-day mark is shown as the study's yardstick, never imposed as a deadline.
 - **Ambiguity is surfaced, not guessed:** missing participants give a provisional split plus an open question with 2–5 options (and a free-text field); a missing payer is shown but not counted; every provisional assumption, warning, left-out personal line and quote is visible on the card.
 - **Constraints honoured by construction:** no reminders/nudges/messages to anyone, no money movement, no UPI links or payment credentials, no incentives/gamification, no accounts, no database, no cookies or browser storage, no request-body logging. The note is sent to an LLM provider only when a live key is configured.
@@ -272,7 +272,7 @@ shared-expense-discovery-engine/
 │  ├─ service.py             extract_card(): guardrails → clearing → LLM/demo → validate/repair → ledger → card
 │  ├─ config.py              env resolution, limits, public reader mode, disclaimers, privacy notes
 │  ├─ guardrails.py          note/answer cleaning, length limits, PII screening (never echoes matches)
-│  ├─ prompts.py             SYSTEM_PROMPT (clearby-1.0), nonce-tagged context blocks, repair prompt, SHA-256
+│  ├─ prompts.py             SYSTEM_PROMPT (clearby-1.1), nonce-tagged context blocks, repair prompt, SHA-256
 │  ├─ schema.py              EXTRACTION_SCHEMA, strict JSON parsing, validate_extraction, link_questions
 │  ├─ providers.py           OpenAI-compatible + Gemini adapters, error mapping, API-key scrubbing
 │  ├─ demo_parser.py         offline rule-based line parser (clearly labelled, not an LLM)

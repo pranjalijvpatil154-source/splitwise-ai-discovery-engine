@@ -76,7 +76,8 @@ $env:MVP_PROVIDER = "demo"
 - The top-bar pill and `/api/health`, `/api/meta` show which reader is active (`Live LLM · <model>` or `Demo parser (offline, not an LLM)`).
 - **Privacy:** in demo mode the note never leaves the ClearBy process. With a live LLM the cleaned note, clearing norm, today's date and (on a follow-up) the user's answers and the previous draft are sent to that provider; the provider's data policy applies. The UI says so on the card and in "How it works".
 - API keys are never logged, returned in any response, embedded in the page or included in errors. If a provider echoes the key in an auth-error body, ClearBy scrubs it (and long prefixes/suffixes of it) before the message is shown.
-- **Live LLM status:** the live path is covered by 16 provider tests + 6 live-mode HTTP tests against a local fake OpenAI-compatible / Gemini server (`tests/test_mvp_providers.py`, `tests/test_mvp_http.py`), including a successful card, a repaired card, an unverifiable reply, auth/5xx/network failures and key secrecy. A real key had not been connected when this section was last updated — a live Gemini call is the next verification step, and live accuracy stays untested until that check and the 3-user test are run. Do not claim live-LLM accuracy from the fake-server tests.
+- **Live LLM status (2026-12-26):** a live Google Gemini key is connected on the hosted service and the live path has been verified end to end — see [`docs/MVP_LIVE_VERIFICATION.md`](../docs/MVP_LIVE_VERIFICATION.md) for the exact calls, results and failures. Short version: `/api/health` reports `provider: gemini`, the UI shows **Live LLM · gemini-3.5-flash-lite**, simple notes and three of the four samples produced the expected balances, a typed answer to an open question produced the expected updated balances, PII was rejected before any model call, and no key appeared in any response. **One live run misread "all except D" and dropped a member** (the arithmetic stayed internally consistent, so the deterministic audit could not catch it; the card showed the misread split). Prompt `clearby-1.1` clarifies "all except X" — re-tested after deploy; see the log. One transient HTTP 502 provider error occurred in 16 rapid calls; an immediate retry succeeded. Live accuracy is not guaranteed and the 3-user test is still to be run.
+- The live path is also covered by 16 provider tests + 6 live-mode HTTP tests against a local fake OpenAI-compatible / Gemini server (`tests/test_mvp_providers.py`, `tests/test_mvp_http.py`), including a successful card, a repaired card, an unverifiable reply, auth/5xx/network failures and key secrecy. Do not claim live-LLM accuracy from the fake-server tests.
 - **Default Gemini model:** `gemini-3.5-flash-lite` (stable; the previous default `gemini-2.0-flash` has been shut down by Google). It uses its default "minimal" thinking level; the 8,192-token output cap includes thinking tokens so the JSON reply is not cut off.
 
 ---
@@ -119,13 +120,14 @@ note ──► guardrails (length, PII, clean) ──► clearing norm → clear
                      (items, splits, payments)   balances, netting, audit checks, card
 ```
 
-### 1. System prompt (`mvp/prompts.py`, version `clearby-1.0`)
+### 1. System prompt (`mvp/prompts.py`, version `clearby-1.1`)
 
 One long-lived system message defines the reader's job and hard rules:
 
 - **Extract only what the note says**; never invent an expense, amount, payer, participant, payment or date; never guess an unknown amount.
 - **Amounts are rupee strings** (`"1200"`, `"450.50"`), converted from Indian shorthand (`2k`, `₹1,250`, `500/-`, `1 lakh`); never floats, never summed by the model.
 - **Splits**: `equal` (among / all / all except D / only B and D / "4 of us: …"), `shares` (stated weights such as `2:1 between C and B`), `exact` (stated per-person amounts that must add up).
+- **Split words are read against the full member list (added in prompt `clearby-1.1`):** "all except D" means every member except D — with members A–E it is `["A","B","C","E"]`, not A, B, C. This clarification was added after a live Gemini run misread "all except D" as A, B, C (see [`docs/MVP_LIVE_VERIFICATION.md`](../docs/MVP_LIVE_VERIFICATION.md)).
 - **Ambiguity is surfaced, not guessed**: no participant list → include the item with `assumed: true`, a provisional "all members" split and a question; no payer → `paid_by: null` plus a question; vague shares, unreadable amounts, unclear line type → a question with 2–5 short options.
 - **Quotes must be copied character-for-character** from the note (one contiguous excerpt, ≤160 characters, no ellipsis, no paraphrase) — every item, payment and left-out line needs its own quote.
 - **Dates** only when the note states or resolves them, else `null`.
@@ -295,7 +297,7 @@ mvp/
 ├─ service.py        extract_card(): guardrails → clearing → LLM/demo → validate/repair → ledger → card
 ├─ config.py         env resolution, limits, disclaimers, privacy notes, public-mode whitelist
 ├─ guardrails.py     note/answer cleaning, length limits, PII screening (never echoes matches)
-├─ prompts.py        SYSTEM_PROMPT (clearby-1.0), nonce-tagged context, repair prompt, SHA-256
+├─ prompts.py        SYSTEM_PROMPT (clearby-1.1), nonce-tagged context, repair prompt, SHA-256
 ├─ schema.py         EXTRACTION_SCHEMA, strict JSON parsing, validate_extraction, link_questions
 ├─ providers.py      OpenAI-compatible + Gemini adapters, error mapping, key scrubbing
 ├─ demo_parser.py    offline rule-based line parser (clearly labelled, not an LLM)

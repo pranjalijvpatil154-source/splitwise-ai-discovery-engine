@@ -265,7 +265,7 @@ class MetaApiTests(ServerFixture):
         self.assertEqual(parsed["provider"]["label"], "Demo parser (offline, not an LLM)")
         # The test fixture forces demo mode explicitly.
         self.assertIn("Demo mode is forced", parsed["provider"]["reason"])
-        self.assertEqual(parsed["prompt"], {"version": "clearby-1.0", "sha256": prompts.prompt_sha256()})
+        self.assertEqual(parsed["prompt"], {"version": "clearby-1.1", "sha256": prompts.prompt_sha256()})
         self.assertTrue(any("does not move money" in d for d in parsed["disclaimers"]))
         self.assertTrue(any("does not store your note" in p for p in parsed["privacy"]))
         self.assertIn("A paid 1,200 for dinner", parsed["demo_format_hint"])

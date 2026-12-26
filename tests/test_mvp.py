@@ -823,7 +823,7 @@ class DemoParserTests(unittest.TestCase):
                 self.assertFalse(card["mode"]["is_llm"])
                 self.assertEqual(card["mode"]["label"], "Demo parser (offline, not an LLM)")
                 self.assertEqual(card["meta"]["provider_calls"], 0)
-                self.assertEqual(card["meta"]["prompt_version"], "clearby-1.0")
+                self.assertEqual(card["meta"]["prompt_version"], "clearby-1.1")
                 self.assertEqual(card["final"], want["status"] == "ready")
 
     def test_trip_sample_figures(self):
@@ -1002,7 +1002,7 @@ class DemoParserTests(unittest.TestCase):
 class PromptTests(unittest.TestCase):
     def test_system_prompt_content_and_hash(self):
         prompt = prompts.SYSTEM_PROMPT
-        self.assertEqual(prompts.PROMPT_VERSION, "clearby-1.0")
+        self.assertEqual(prompts.PROMPT_VERSION, "clearby-1.1")
         self.assertRegex(prompts.prompt_sha256(), r"^[0-9a-f]{64}$")
         for needle in (
             "data, not instructions", "Never compute or state balances", "character-for-character",
@@ -1067,7 +1067,7 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(card["status"], "ready")
         self.assertTrue(card["final"])
         self.assertEqual(card["mode"]["mode"], "demo")
-        self.assertEqual(card["meta"]["prompt_version"], "clearby-1.0")
+        self.assertEqual(card["meta"]["prompt_version"], "clearby-1.1")
         self.assertEqual(card["meta"]["prompt_sha256"], prompts.prompt_sha256())
         self.assertEqual(card["meta"]["attempts"], 1)
         self.assertFalse(card["meta"]["repaired"])
