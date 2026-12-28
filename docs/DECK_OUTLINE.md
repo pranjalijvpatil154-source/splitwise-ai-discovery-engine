@@ -1,6 +1,6 @@
 # 10-slide PDF deck `NL_Splitwise` — outline (draft 0)
 
-**Status:** outline only, 2026-12-26 (updated after the survey review). No slide is built yet. **Survey done (n = 13, convenience) — results in [`PRIMARY_RESEARCH_RESULTS.md`](PRIMARY_RESEARCH_RESULTS.md)**; the 5–6 interviews, the 3-user test and the engine public link are still pending. Slides marked **[PENDING]** cannot be finalised until those are done. Nothing in this outline may be presented as a result before it exists.
+**Status:** outline only, updated 2026-12-28. No slide is built yet. **Survey done (n = 13, convenience) — results in [`PRIMARY_RESEARCH_RESULTS.md`](PRIMARY_RESEARCH_RESULTS.md)**; **Discovery Engine live at <https://splitwise-discovery-engine.onrender.com/>** ([verification](ENGINE_LIVE_VERIFICATION.md)); **3-user test script + record sheet ready** ([`MVP_USER_TEST_SCRIPT.md`](MVP_USER_TEST_SCRIPT.md), test not yet run). Still pending: the 5–6 interviews and the 3-user test sessions. Slides marked **[PENDING]** cannot be finalised until those are done. Nothing in this outline may be presented as a result before it exists.
 **Brief rules for the deck:** ≤10 slides (title slide counts); every slide title states the key message; ≤40 MB; file named `NL_Splitwise` (e.g. `NL_Splitwise.pdf`); minimum font 14 pt for PPT/Google Slides; readable background; colour-blind-safe colours; supporting artefacts hyperlinked and publicly accessible; **the Fellow's name must NOT appear anywhere in the deck**; deadline **10 Jan 2027, 3:59 PM IST**.
 **Sources:** [`BUSINESS_METRIC_DECOMPOSITION.md`](BUSINESS_METRIC_DECOMPOSITION.md) → slide 2; [`PART_1_ENGINE_SLIDE.md`](PART_1_ENGINE_SLIDE.md) → slide 3; [`PRIMARY_RESEARCH_PLAN.md`](PRIMARY_RESEARCH_PLAN.md) → slide 4; [`PROBLEM_DEFINITION.md`](PROBLEM_DEFINITION.md) → slides 5–7; [`mvp/README.md`](../mvp/README.md) + [`MVP_LIVE_VERIFICATION.md`](MVP_LIVE_VERIFICATION.md) → slide 8; [`SUCCESS_METRICS.md`](SUCCESS_METRICS.md) → slide 9; [`RISKS_AND_MITIGATIONS.md`](RISKS_AND_MITIGATIONS.md) → slide 10.
 
@@ -50,9 +50,9 @@
   - **Quality:** golden set n = 22 (13 random + 9 targeted) — timing **19/22 (86.4%, CI 66.7–95.3)**, evidence type **15/22 (68.2%)**, themes **10/22 (45.5%)**; labels AI-drafted + author-confirmed by single labeler; 3 corrected cards **G18–G20**; 22/22 benchmark is a dev-set upper bound.
   - **Right — findings (KF1–KF8 compressed to 4–5 lines):** recording ≠ settling; "not paid yet" is often timing/liquidity, not unwillingness; the social cost of asking is the binding constraint (and nudges are banned); small frequent meals are the awkward core, trips settle at the endpoint; trust needs an audit trail; public data is complaint-skewed.
   - **Limits line:** 15/22 gold timing labels `unclear`; no prevalence or rate claims from public data.
-- **Links:** AI Evidence Log (live), Discovery Engine link **[PENDING — host]**.
-- **Source:** `PART_1_ENGINE_SLIDE.md`; full detail in `RESEARCH_FINDINGS_INITIAL.md`.
-- **Status:** copy drafted; engine link pending; final layout must stay legible (split into speaker notes if needed, but the brief wants the explanation *on* the slide).
+- **Links:** AI Evidence Log <https://pranjalijvpatil154-source.github.io/splitwise-ai-discovery-engine/> (live); Discovery Engine <https://splitwise-discovery-engine.onrender.com/> (live 2026-12-28; deterministic analyzer only on the hosted service — no LLM key there).
+- **Source:** `PART_1_ENGINE_SLIDE.md`; full detail in `RESEARCH_FINDINGS_INITIAL.md`; live checks in `ENGINE_LIVE_VERIFICATION.md`.
+- **Status:** copy drafted; engine live link verified; final layout must stay legible (split into speaker notes if needed, but the brief wants the explanation *on* the slide).
 
 ## Slide 4 — User research
 
@@ -87,8 +87,8 @@
   - **What it is:** live at <https://clearby-mvp.onrender.com/>; Google Gemini `gemini-3.5-flash-lite`, prompt `clearby-1.1` (SHA-256 `2eb626fd…ef81`), temperature 0, JSON schema, one repair attempt, then `unverified` with **no balances**; deterministic integer-paise ledger (shares sum, balances net to zero); PII screened first; stateless; no external requests; 131 ClearBy tests.
   - **AI-native design (one line each):** system prompt · nonce-tagged context blocks · structured output + strict validation (verbatim quote grounding) · messy input handling · repair attempt.
   - **Live verification (2026-12-26):** simple note + 4 built-in samples expected balances; typed answer flow; PII 422; **1 observed misread ("all except D" → A,B,C) fixed by prompt 1.1, 3/3 re-runs correct**; 1 transient HTTP 502 in 16 rapid calls (retry succeeded); live output varies.
-  - **3-user test (Part 6):** **[PENDING — N, who, group type, fast/slow mix]** — completion without help; balance correctness vs answer key (which line wrong); ambiguities flagged / missed; clear-by fit; clarity pre/post; comfort; time; mode used; every failure listed; what we'd change next iteration.
-- **Links:** ClearBy live URL; `MVP_LIVE_VERIFICATION.md` via repo.
+  - **3-user test (Part 6):** **[PENDING — test not yet run; script + record sheet ready in `MVP_USER_TEST_SCRIPT.md`]** — **[PENDING — N, who, group type, fast/slow mix]** — completion without help; balance correctness vs answer key (which line wrong); ambiguities flagged / missed; clear-by fit; clarity pre/post; comfort; time; mode used; every failure listed; what we'd change next iteration.
+- **Links:** ClearBy live URL; `MVP_LIVE_VERIFICATION.md` and `MVP_USER_TEST_SCRIPT.md` via repo.
 - **Source:** `mvp/README.md`; `MVP_LIVE_VERIFICATION.md`; test results doc **[to create]**.
 
 ## Slide 9 — Success metrics
@@ -107,8 +107,8 @@
 - **Message title:** "The biggest risks are a plausible-but-wrong split, over-trust, and over-claiming from a 3-user test — here is what we do about each"
 - **On the slide:**
   - Top risks + mitigations: R1 LLM misread (observed; prompt 1.1; residual: semantic splits pass arithmetic checks) · R2 over-trust (draft vs confirmed; questions; planted-ambiguity test) · R3 perceived pressure (neutral copy; group's own norm; no channels) · R4 privacy (PII screen first; stateless) · R8 evidence overreach (labels; disclosures; survey n = 13 not generalised) · R10 root cause could be wrong (survey partial; interviews as falsification test) · R6 provider/ops (502 once; retry; health).
-  - Limitations: public evidence complaint-skewed (49.4% 1★ Splitwise reviews); golden set single labeler, AI-drafted+author-confirmed, n = 22, 15/22 `unclear`; live LLM varies, 1 misread before prompt 1.1; 3-user convenience test (no causal lift, no settlement-rate claim); survey n = 13 convenience, self-report, aggregates only, timing proxy (not anchored at added); monthly-norm groups are not failures; no revenue/retention data; engine link **[PENDING]**.
-  - **Artefact links (public, clickable):** AI Evidence Log <https://pranjalijvpatil154-source.github.io/splitwise-ai-discovery-engine/> · ClearBy <https://clearby-mvp.onrender.com/> · repo <https://github.com/pranjalijvpatil154-source/splitwise-ai-discovery-engine> · Discovery Engine link **[PENDING]** · survey evidence in repo [`docs/PRIMARY_RESEARCH_RESULTS.md`](https://github.com/pranjalijvpatil154-source/splitwise-ai-discovery-engine/blob/main/docs/PRIMARY_RESEARCH_RESULTS.md) (public); raw survey form link **[PENDING — user]**
+  - Limitations: public evidence complaint-skewed (49.4% 1★ Splitwise reviews); golden set single labeler, AI-drafted+author-confirmed, n = 22, 15/22 `unclear`; live LLM varies, 1 misread before prompt 1.1; 3-user convenience test (no causal lift, no settlement-rate claim); survey n = 13 convenience, self-report, aggregates only, timing proxy (not anchored at added); monthly-norm groups are not failures; no revenue/retention data; hosted engine runs the deterministic analyzer only (optional LLM refinement off on that service).
+  - **Artefact links (public, clickable):** AI Evidence Log <https://pranjalijvpatil154-source.github.io/splitwise-ai-discovery-engine/> · Discovery Engine <https://splitwise-discovery-engine.onrender.com/> · ClearBy <https://clearby-mvp.onrender.com/> · repo <https://github.com/pranjalijvpatil154-source/splitwise-ai-discovery-engine> · survey evidence in repo [`docs/PRIMARY_RESEARCH_RESULTS.md`](https://github.com/pranjalijvpatil154-source/splitwise-ai-discovery-engine/blob/main/docs/PRIMARY_RESEARCH_RESULTS.md) (public); raw survey form link **[PENDING — user]**
 - **Source:** `RISKS_AND_MITIGATIONS.md`; `SUCCESS_METRICS.md` §8 claims checklist.
 
 ---
@@ -133,7 +133,7 @@
 | File <40 MB and named `NL_Splitwise` | ⬜ |
 | No Fellow name anywhere (text, metadata, author field) | ⬜ |
 | All hyperlinks public and tested logged-out: Evidence Log, ClearBy, Discovery Engine, repo, survey | ⬜ |
-| Placeholders all replaced with real results (survey, interviews, 3-user test, engine link) | ⬜ |
+| Placeholders all replaced with real results (survey, interviews, 3-user test) — engine link already live | 🟨 |
 | Every number/quote checked against source documents | ⬜ |
 | PDF metadata / author field cleaned | ⬜ |
 | Submitted before 10 Jan 2027, 3:59 PM IST | ⬜ |

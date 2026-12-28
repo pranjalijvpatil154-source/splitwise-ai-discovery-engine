@@ -1,6 +1,6 @@
 # Part 1 — Discovery Engine: 1-slide explanation (draft for the deck)
 
-**Status:** draft copy for the single "how it works" panel on deck slide 3 (see [`DECK_OUTLINE.md`](DECK_OUTLINE.md)). The Discovery Engine itself is built and tested (126 engine tests); its **public link is not yet hosted** — that must be done before the deck is final.
+**Status:** draft copy for the single "how it works" panel on deck slide 3 (see [`DECK_OUTLINE.md`](DECK_OUTLINE.md)). The Discovery Engine itself is built and tested (126 engine tests + 2 hosting-port tests) and **publicly live at <https://splitwise-discovery-engine.onrender.com/>** (verified 2026-12-28, logged-out, all 7 modes rendered: [`ENGINE_LIVE_VERIFICATION.md`](ENGINE_LIVE_VERIFICATION.md); hosted service runs the deterministic analyzer only — no LLM key on that service). Final slide layout in the deck is still pending.
 **Facts verified against:** `README.md`, `docs/METHODOLOGY.md`, `docs/RESEARCH_DATA.md`, `docs/GOLDEN_SET_EVALUATION.md`, `docs/SAMPLE_REPORT.md`, live Evidence Log <https://pranjalijvpatil154-source.github.io/splitwise-ai-discovery-engine/>.
 
 ---
@@ -47,7 +47,7 @@
 **What it cannot say**
 - 15 of 22 gold timing labels are `unclear`; public feedback is self-selected and complaint-skewed (49.4% of Splitwise reviews included are 1★). **No prevalence, market-share or settlement-rate claims from public data.** Findings are hypotheses for primary research, not population facts.
 
-**Live links (tiny, bottom of slide):** AI Evidence Log · Discovery Engine *(link pending hosting)* · ClearBy MVP · public repo
+**Live links (tiny, bottom of slide):** AI Evidence Log <https://pranjalijvpatil154-source.github.io/splitwise-ai-discovery-engine/> · Discovery Engine <https://splitwise-discovery-engine.onrender.com/> · ClearBy MVP <https://clearby-mvp.onrender.com/> · public repo <https://github.com/pranjalijvpatil154-source/splitwise-ai-discovery-engine>
 
 ---
 
@@ -70,4 +70,4 @@
 | 3 corrected outputs G18–G20 | Evidence Log; golden-set docs | ✅ |
 | 22/22 benchmark = dev-set upper bound | `README.md` | ✅ |
 | 15/22 gold timing `unclear`; 49.4% 1★ Splitwise reviews | `docs/GOLDEN_SET_EVALUATION.md`; `docs/RESEARCH_DATA.md` | ✅ |
-| Discovery Engine public link | **NOT LIVE YET** — must host and verify before the deck uses the link | ⬜ |
+| Discovery Engine public link | **LIVE** — <https://splitwise-discovery-engine.onrender.com/>; health 200 (66 items / 28 sources), 7 modes render logged-out, 0 console errors; hosted service runs the deterministic analyzer only | ✅ 2026-12-28 ([log](ENGINE_LIVE_VERIFICATION.md)) |

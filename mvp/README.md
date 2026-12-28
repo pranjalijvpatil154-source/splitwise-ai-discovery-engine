@@ -279,7 +279,7 @@ ClearBy is a single stateless stdlib process; anything that can run `py mvp/app.
 
 ## Prototype test plan (3+ target-segment users) — not yet run
 
-The brief asks for the deployed AI-native MVP to be tested with at least three people in the target segment. The plan, to be run once the live LLM key is connected (hosting is done — see [Deploying](#deploying)):
+The brief asks for the deployed AI-native MVP to be tested with at least three people in the target segment. The plan below is operationalised in the **moderator script + blank record sheet**: [`docs/MVP_USER_TEST_SCRIPT.md`](../docs/MVP_USER_TEST_SCRIPT.md) (2026-12-28; 20–25 min session, consent/privacy rules, scoring definitions, pre-set success bars, record sheet U1–U6, roll-up table, planted-ambiguity check). **Not yet run** — hosting and the live LLM key are done (see [Deploying](#deploying)).
 
 - **Who:** 3–6 people who shared an expense in the last three months and are the recurring payer/tracker in at least one group (flatmates, friends, a trip). Mix fast and slow settlers and more than one group type.
 - **Task:** each participant brings a real messy note (or builds one from a recent expense using initials only). They paste it, pick their group's clearing norm, answer the open questions, and say whether the resulting clarity card matches what they would expect. No UPI IDs, phone numbers, bank details, screenshots, payment credentials or group members' names are collected.

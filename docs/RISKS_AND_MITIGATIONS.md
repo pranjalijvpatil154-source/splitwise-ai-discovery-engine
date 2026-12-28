@@ -24,7 +24,7 @@
 | R10 | **Root cause is wrong** — ambiguity is not what keeps expenses open; monthly norm or liquidity explains more | M | H | 🟨 survey (n = 13) gives partial support only (G3, G4 descriptive; ambiguity/trust not tested); interviews must be able to falsify it (Part 4 §7) |
 | R11 | **Wrong or no baseline / gaming the metric** — 7-day metric penalises monthly norms; exclusions can shrink the denominator | M | M | ⬜ metric spec with exclusion/write-off tracking, cohort + diagnostic windows (Part 2 §1); survey baseline 8/13 is a labelled proxy |
 | R12 | **Business-case over-claim** — no revenue/retention/share uplift measured | M | M | ⬜ business case framed as metric logic + hypothesis (H12); claims checklist in `SUCCESS_METRICS.md` §8 |
-| R13 | **Submission / delivery risk** — links not public, PDF constraints, deadline, over-claiming | M | H | ⬜ QA checklist before 10 Jan 2027, 3:59 PM IST; claim-by-claim verification; engine link still pending |
+| R13 | **Submission / delivery risk** — links not public, PDF constraints, deadline, over-claiming | M | H | 🟨 Discovery Engine live (verified 2026-12-28), ClearBy live, Evidence Log live; ⬜ QA checklist before 10 Jan 2027, 3:59 PM IST; claim-by-claim verification |
 | R14 | **Schedule dependency on real people** — interviews and 3-user test need real participants | M | H | 🟨 survey done (13 responses); interview guide + record sheet ready; 3-user test script not yet drafted |
 
 ---
@@ -100,7 +100,7 @@
 - **Mitigations:** ⬜ business case framed as metric logic + hypothesis (H12); no invented numbers; clearly say a 3-user test gives usability and direction, not lift; label what primary research confirmed vs challenged.
 
 ### R13 — Submission, links and deck-rule compliance
-- **Checks required before submitting (deadline 10 Jan 2027, 3:59 PM IST):** 4 links public and testable without login (Discovery Engine link — not yet hosted; ClearBy live; Evidence Log live; deck hyperlinks); deck ≤10 slides; ≤40 MB; min font 14 pt (PPT/Google Slides); message titles; colour-blind-safe palette; no Fellow name anywhere; file named `NL_Splitwise`; every number/quote verified against corpus/Evidence Log/live-verification log; no claim beyond evidence.
+- **Checks required before submitting (deadline 10 Jan 2027, 3:59 PM IST):** 4 links public and testable without login (Discovery Engine live 2026-12-28; ClearBy live; Evidence Log live; deck hyperlinks — to re-check in incognito before submitting); deck ≤10 slides; ≤40 MB; min font 14 pt (PPT/Google Slides); message titles; colour-blind-safe palette; no Fellow name anywhere; file named `NL_Splitwise`; every number/quote verified against corpus/Evidence Log/live-verification log; no claim beyond evidence.
 - **Mitigations:** ⬜ QA checklist + link checks in incognito; PDF text/font check; size check; rebuild Evidence Log from script; record all checks. Treat this as an open task item, not done.
 
 ### R14 — Schedule dependency on real people
