@@ -14,6 +14,7 @@ import base64
 import binascii
 import json
 import mimetypes
+import os
 import re
 import sys
 import traceback
@@ -1054,13 +1055,32 @@ def make_server(host: str = "127.0.0.1", port: int = 8000, *, db_path: str | Pat
     return server
 
 
+def default_port(env: dict[str, str] | None = None) -> int:
+    """Port from the PORT environment variable (hosting platforms) or 8000."""
+    env = os.environ if env is None else env
+    raw = (env.get("PORT", "") or "").strip()
+    if raw:
+        try:
+            port = int(raw)
+        except ValueError:
+            port = 0
+        if 0 < port < 65536:
+            return port
+    return 8000
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="app.py",
         description=f"{APP_NAME} — local web app (stdlib only).",
     )
     parser.add_argument("--host", default="127.0.0.1", help="Interface to bind (default: 127.0.0.1, local only).")
-    parser.add_argument("--port", type=int, default=8000, help="Port to listen on (default: 8000).")
+    parser.add_argument(
+        "--port",
+        type=int,
+        default=default_port(),
+        help="Port to listen on (default: 8000, or the PORT environment variable if set — used on hosting platforms).",
+    )
     parser.add_argument("--db", default=None, help="Path to the SQLite database (default: data/engine.db).")
     parser.add_argument("--reset", action="store_true", help="Delete the database and reload the seed corpus before starting.")
     args = parser.parse_args(argv)

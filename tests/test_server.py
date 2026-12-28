@@ -852,5 +852,21 @@ class SpreadsheetApiTests(ServerFixture):
         self.assertEqual([h["evaluation_id"] for h in ev_data["history"]], [ev_id])
 
 
+class HostingPortTests(unittest.TestCase):
+    """The server reads PORT from the environment so a hosting platform can assign it."""
+
+    def test_port_env_is_used_when_valid(self):
+        self.assertEqual(server.default_port({"PORT": "10000"}), 10000)
+        self.assertEqual(server.default_port({"PORT": " 54321 "}), 54321)
+
+    def test_default_is_8000_when_missing_or_invalid(self):
+        self.assertEqual(server.default_port({}), 8000)
+        self.assertEqual(server.default_port({"PORT": ""}), 8000)
+        self.assertEqual(server.default_port({"PORT": "not-a-port"}), 8000)
+        self.assertEqual(server.default_port({"PORT": "0"}), 8000)
+        self.assertEqual(server.default_port({"PORT": "70000"}), 8000)
+        self.assertEqual(server.default_port({"PORT": "-1"}), 8000)
+
+
 if __name__ == "__main__":
     unittest.main()

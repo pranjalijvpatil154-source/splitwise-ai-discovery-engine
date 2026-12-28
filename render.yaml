@@ -1,13 +1,21 @@
-# Render Blueprint for ClearBy — the AI-native MVP of the Splitwise shared-expense study.
+# Render Blueprint for the Splitwise shared-expense study: two free Python web
+# services, both from this repo, both stdlib only (no build step, no third-party
+# packages).
 #
-# Live service: https://clearby-mvp.onrender.com/
-# One free Python web service. No database, no disk, no build step: the app uses
-# only the Python standard library and is stateless.
+#   1. clearby-mvp               -> https://clearby-mvp.onrender.com/   (Part 5, AI-native MVP)
+#   2. splitwise-discovery-engine -> https://splitwise-discovery-engine.onrender.com/  (Part 1, 7-mode engine)
 #
-# Live LLM: the secret MVP_GEMINI_API_KEY is NOT stored here. Add it once in the
-# Render Dashboard -> clearby-mvp -> Environment (Render keeps variables that are
-# not listed below across Blueprint syncs; a Blueprint never contains secrets).
-# To switch provider or model, edit the values below and push.
+# clearby-mvp: stateless clarity-card app; live LLM via the secret
+# MVP_GEMINI_API_KEY, added once in the Render Dashboard -> clearby-mvp ->
+# Environment (Render keeps variables that are not listed below across Blueprint
+# syncs; a Blueprint never contains secrets). To switch provider or model, edit
+# the values below and push.
+#
+# splitwise-discovery-engine: serves the 7-mode UI (web/) and JSON API; runs the
+# deterministic analyzer by default. The optional LLM refinement layer stays off
+# unless GEMINI_API_KEY / OPENAI_API_KEY is added for that service in the Render
+# Dashboard. The start command binds 0.0.0.0 and the port comes from Render's
+# PORT environment variable (engine/server.py reads PORT; 8000 when unset).
 services:
   - type: web
     name: clearby-mvp
@@ -26,3 +34,23 @@ services:
         value: auto
       - key: MVP_GEMINI_MODEL
         value: "gemini-3.5-flash-lite"
+
+  # Discovery Engine (Part 1) - the public, testable 7-mode workflow.
+  # Same repo, stdlib only, deterministic analyzer by default (no API key needed).
+  # The optional LLM refinement layer stays off unless GEMINI_API_KEY /
+  # OPENAI_API_KEY is added for this service in the Render Dashboard.
+  # Start command uses --host 0.0.0.0; the port comes from Render's PORT env var
+  # (engine/server.py reads PORT; default 8000 when unset).
+  - type: web
+    name: splitwise-discovery-engine
+    runtime: python
+    plan: free
+    region: singapore
+    branch: main
+    autoDeployTrigger: commit
+    buildCommand: "echo 'No build step: the Discovery Engine uses only the Python standard library.'"
+    startCommand: "python app.py --host 0.0.0.0"
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.2"
