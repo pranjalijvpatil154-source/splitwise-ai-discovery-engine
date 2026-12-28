@@ -14,8 +14,9 @@
 # splitwise-discovery-engine: serves the 7-mode UI (web/) and JSON API; runs the
 # deterministic analyzer by default. The optional LLM refinement layer stays off
 # unless GEMINI_API_KEY / OPENAI_API_KEY is added for that service in the Render
-# Dashboard. The start command binds 0.0.0.0 and the port comes from Render's
-# PORT environment variable (engine/server.py reads PORT; 8000 when unset).
+# Dashboard. The start command binds 0.0.0.0, takes the port from Render's PORT
+# environment variable (engine/server.py reads PORT; 8000 when unset), and uses a
+# fresh ephemeral database (/tmp/engine.db, reset on boot -> seed corpus 66/28).
 services:
   - type: web
     name: clearby-mvp
@@ -49,7 +50,10 @@ services:
     branch: main
     autoDeployTrigger: commit
     buildCommand: "echo 'No build step: the Discovery Engine uses only the Python standard library.'"
-    startCommand: "python app.py --host 0.0.0.0"
+    # Fresh ephemeral DB on every boot, seeded from data/seed_corpus.json (66 items / 28 sources):
+    # the hosted instance always starts from the documented seed corpus, and any items a
+    # visitor adds live only for that instance's lifetime.
+    startCommand: "python app.py --host 0.0.0.0 --db /tmp/engine.db --reset"
     healthCheckPath: /api/health
     envVars:
       - key: PYTHON_VERSION
