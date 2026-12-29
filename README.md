@@ -24,6 +24,7 @@ The submission-facing web app exposes **exactly the seven requested modes and no
 
 | Artefact | Where | Status |
 |---|---|---|
+| **Plain-language 8-step flow — read first** | [`docs/PLAIN_LANGUAGE_FLOW.md`](docs/PLAIN_LANGUAGE_FLOW.md) | 2026-12-29: every step in simple words, honest status (survey done, interviews not run, problem statement a draft, MVP built early), what exists, fact vs guess, and the one-page problem statement for the user to confirm |
 | Discovery Engine (7 modes) — Part 1 public workflow | `py app.py` → `web/` + `engine/` | **Live:** <https://splitwise-discovery-engine.onrender.com/> (Render, `render.yaml`, free plan; deterministic analyzer only — no LLM key on this service; boots fresh from the 66-item / 28-source seed corpus); 126 local tests + 2 `PORT` tests; live checks in [`docs/ENGINE_LIVE_VERIFICATION.md`](docs/ENGINE_LIVE_VERIFICATION.md) |
 | **ClearBy** — AI-native MVP prototype | `py mvp\app.py` → `mvp/` (docs: [`mvp/README.md`](mvp/README.md)) | **Live:** <https://clearby-mvp.onrender.com/> (Render, `render.yaml`); 131 tests; **live Gemini `gemini-3.5-flash-lite` connected and verified** on the built-in samples ([log](docs/MVP_LIVE_VERIFICATION.md)); 3-user test not yet run |
 | AI Evidence Log (single static HTML page) | `site/index.html` = `site/evidence-log.html` | **Live:** <https://pranjalijvpatil154-source.github.io/splitwise-ai-discovery-engine/> (GitHub Pages, `.github/workflows/pages.yml`); 22 item cards, 3 corrected cards, 98 source links |

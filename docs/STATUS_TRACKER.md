@@ -1,12 +1,30 @@
 # Status Tracker — Single Source of Truth
 
-**Last updated:** 2026-12-28 (after hosting the Discovery Engine and drafting the 3-user test script) · **Rules:** this file is updated after every task. It is the only status table; docs and chat summaries should match it. If something is not true yet, it is not marked ✅.
+**Last updated:** 2026-12-29 (process check: plain-language 8-step flow + problem statement not yet confirmed) · **Rules:** this file is updated after every task. It is the only status table; docs and chat summaries should match it. If something is not true yet, it is not marked ✅.
+
+> **Read first — plain language:** [`PLAIN_LANGUAGE_FLOW.md`](PLAIN_LANGUAGE_FLOW.md) explains the 8 steps, what exists, what is fact vs guess, and the one-page problem statement for the user to confirm.
+> **Process flag (2026-12-29):** the ClearBy MVP was built **before** the problem statement was finalised with the user and before the 5–6 interviews. The problem statement is a **draft** (survey-reviewed only, nothing validated; interviews not run). **Freeze new building until the problem statement is confirmed with the user and tested in interviews.**
 
 **Legend**
 - ✅ done (artefact exists and, where relevant, is verified)
 - 🟨 in progress / draft exists but a real input is still missing
 - ⬜ pending — not started
 - ⛔ blocked on a real person (the user must do this; assistant cannot)
+
+---
+
+## 0. The 8-step flow at a glance (same order as the brief; details in `PLAIN_LANGUAGE_FLOW.md`)
+
+| # | Step | Status | One-line state |
+|---|---|---|---|
+| 1 | Understand the business goal | ✅ | 7-day full-settlement metric broken into 6 gates |
+| 2 | Build the AI discovery engine | ✅ | Built + live: <https://splitwise-discovery-engine.onrender.com/>; Evidence Log live |
+| 3 | Identify opportunity areas | ✅ draft | Ranked problem areas with "can a product fix this?" check — needs user validation |
+| 4 | Conduct user research | 🟨 | **Survey 13 responses reviewed**; **5–6 interviews NOT done** |
+| 5 | Finalise the problem statement | 🟨 **draft only** | **Not yet agreed with the user; not validated by interviews** |
+| 6 | Design the solution | 🟨 | ClearBy concept designed — **ahead of step 5; may need to change** |
+| 7 | Build the AI-native MVP | ✅ | ClearBy live — **built ahead of steps 4–5** |
+| 8 | Deploy and test | 🟨 | Live ✅; 3-user test script ready; **3-user test NOT run** |
 
 ---
 
@@ -46,13 +64,15 @@
 
 | # | Action | Status | Who | Notes |
 |---|---|---|---|---|
-| 1 | **Share the anonymised raw survey response sheet** (remove name/e-mail/timestamp columns) so crosstabs can be computed: Q9 × Q7 (clear date vs ≤7 days), Q9 × Q2 (group type), Q9 × Q5 (role), Q8 × Q9, Q6 × Q9 | ⬜ | **User (optional, high value)** | Aggregates only right now; crosstabs would test whether "no clear date" actually goes with late payment |
-| 2 | **Run 5–6 interviews** using the guide in `PRIMARY_RESEARCH_PLAN.md` §5 — **recruit ≥2 slow settlers incl. ≥1 late payer; flatmates + friends/meals; ≥1 non-metro; ≥1 fast settler**; probe ambiguity, trust, the ask, norm type, settlement mode/closure recording, concept card; record with the §6 sheet (no PII) | ⛔ | **User** | Survey gaps: see `PRIMARY_RESEARCH_RESULTS.md` §5–6 |
-| 3 | **Run the 3-user MVP test** (3–6 target-segment users) using [`MVP_USER_TEST_SCRIPT.md`](MVP_USER_TEST_SCRIPT.md) — at <https://clearby-mvp.onrender.com/>, own messy note with initials only (or a built-in sample); first load may take 30–60 s (free host sleeps); one record sheet per participant (U1–U6); optional planted-ambiguity check | ⛔ | **User** | Script, consent script, scoring definitions and success bars are ready; no PII; no incentives |
-| 4 | **Finish primary-research analysis** — add interview themes to `PRIMARY_RESEARCH_RESULTS.md`; finalise Part 4 §7 validated/challenged, Part 2/7 baselines, deck slide 4 | ⬜ | Assistant | Depends on #2 (and #1 if shared) |
-| 5 | **Record the 3-user test results** in `docs/MVP_USER_TEST_RESULTS.md`; update MVP status, Part 7 quality values, Part 8 risks (R1–R3, R7, R10, R14), deck slide 8 | ⬜ | Assistant | Depends on #3 |
-| 6 | **Build the 10-slide PDF `NL_Splitwise`** from `DECK_OUTLINE.md`; replace every `[PENDING]` | ⬜ | Assistant | Depends on #4, #5 |
-| 7 | **Final QA + submit**: links logged-out, ≤10 slides, 14 pt min, <40 MB, colour-blind-safe, no Fellow name, numbers/quotes verified, submitted before deadline | ⬜ | Assistant + User | Last gate |
+| 1 | **Confirm the problem statement in simple words** ([`PLAIN_LANGUAGE_FLOW.md`](PLAIN_LANGUAGE_FLOW.md) §3) — user reads, corrects, or rejects parts | ⛔ | **User** | **Top priority. Freeze new building until this is confirmed.** |
+| 2 | **Run 5–6 interviews** using the guide in `PRIMARY_RESEARCH_PLAN.md` §5 — **recruit ≥2 slow settlers incl. ≥1 late payer; flatmates + friends/meals; ≥1 non-metro; ≥1 fast settler**; probe the guesses in `PLAIN_LANGUAGE_FLOW.md` §4 (ambiguity, trust, the ask, late-payer view, liquidity vs unwillingness); record with the §6 sheet (no PII) | ⛔ | **User** | Survey gaps: see `PRIMARY_RESEARCH_RESULTS.md` §5–6 |
+| 3 | **Rewrite the problem statement from the interview evidence** — validated / challenged / not tested; update Part 4 §7, Part 2/7 baselines, plain-language doc; agree final wording with user | ⬜ | Assistant, with User | Depends on #1, #2 |
+| 4 | **Check the ClearBy design against the final problem statement** — keep, change, or drop parts (was designed ahead of validation) | ⬜ | Assistant, with User | Depends on #3 |
+| 5 | **Share the anonymised raw survey response sheet** (remove name/e-mail/timestamp columns) so crosstabs can be computed: Q9 × Q7 (clear date vs ≤7 days), Q9 × Q2 (group type), Q9 × Q5 (role), Q8 × Q9, Q6 × Q9 | ⬜ | **User (optional, high value)** | Aggregates only right now |
+| 6 | **Run the 3-user MVP test** (3–6 target-segment users) using [`MVP_USER_TEST_SCRIPT.md`](MVP_USER_TEST_SCRIPT.md) — at <https://clearby-mvp.onrender.com/>, own messy note with initials only (or a built-in sample); first load may take 30–60 s (free host sleeps); one record sheet per participant (U1–U6); optional planted-ambiguity check | ⛔ | **User** | Script, consent script, scoring definitions and success bars are ready; no PII; no incentives |
+| 7 | **Record the 3-user test results** in `docs/MVP_USER_TEST_RESULTS.md`; update MVP status, Part 7 quality values, Part 8 risks (R1–R3, R7, R10, R14), deck slide 8 | ⬜ | Assistant | Depends on #6 |
+| 8 | **Build the 10-slide PDF `NL_Splitwise`** from `DECK_OUTLINE.md`; replace every `[PENDING]` | ⬜ | Assistant | Depends on #3, #4, #7 |
+| 9 | **Final QA + submit**: links logged-out, ≤10 slides, 14 pt min, <40 MB, colour-blind-safe, no Fellow name, numbers/quotes verified, submitted before deadline | ⬜ | Assistant + User | Last gate |
 
 ---
 
@@ -75,4 +95,5 @@
 |---|---|---|
 | 2026-12-26 | Tracker created. Reflects state after Part 2 draft, Parts 3/4/7/8 docs, Part 1 slide copy and deck outline. | `57f2df6` |
 | 2026-12-26 | **Survey received & reviewed** (10 questions, 13 responses): new [`PRIMARY_RESEARCH_RESULTS.md`](PRIMARY_RESEARCH_RESULTS.md); survey checklist outcome filled; Part 4 §7 updated (partial/not tested, nothing validated); Part 2/7 + deck outline baselines filled as labelled proxy (8/13, 61.5%); risk table renumbered to match R1–R14 sections; R10/R14 status updated; queue reordered. | `b01acf7` |
+| 2026-12-29 | **Process check (user question):** added [`PLAIN_LANGUAGE_FLOW.md`](PLAIN_LANGUAGE_FLOW.md) — the 8-step flow in simple words, what exists, fact vs guess, and the one-page problem statement for the user to confirm. Recorded honestly: **MVP was built before the problem statement was finalised with the user and before the 5–6 interviews; problem statement is a draft, not validated.** Queue reordered: confirm problem statement → interviews → rewrite problem statement → re-check MVP design → 3-user test → deck. New building frozen until the problem statement is confirmed. | this commit |
 | 2026-12-28 | **Discovery Engine hosted & verified live** — <https://splitwise-discovery-engine.onrender.com/> (second Render service in `render.yaml`; `PORT` env support + 2 tests; boots fresh ephemeral DB, 66 items / 28 sources; 7 modes render logged-out, 0 console errors); new [`ENGINE_LIVE_VERIFICATION.md`](ENGINE_LIVE_VERIFICATION.md); Part 1 link/rows updated in README, slide copy, deck outline, risks. **3-user test script + blank record sheet** drafted: [`MVP_USER_TEST_SCRIPT.md`](MVP_USER_TEST_SCRIPT.md); Part 6 status → 🟨 (ready to run, not run); mvp/README links it. Queue reordered — assistant-side prep done; waiting on user for survey raw sheet (optional), interviews, and 3-user sessions. | `cff34ca`, `2dbe1fe`, this commit |
