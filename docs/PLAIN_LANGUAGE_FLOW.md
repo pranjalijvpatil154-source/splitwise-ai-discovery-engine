@@ -103,7 +103,7 @@ So the right label for the MVP today is: **a prototype built on a well-reasoned 
 | Order | Step | Who |
 |---|---|---|
 | 1 | **You read §3 and say: right / change this / I don't believe this** | You |
-| 2 | 5–6 interviews using `docs/PRIMARY_RESEARCH_PLAN.md` (probe the guesses in §4) | You (assistant analyses) |
+| 2 | More data: follow-up survey + 5–6 interviews using `docs/FOLLOWUP_SURVEY_AND_INTERVIEW_CHEATSHEET.md` (Part A survey, Part B one-page chat script; probes the guesses in §4) | You (assistant analyses) |
 | 3 | Rewrite the problem statement with what the interviews actually said — validated vs challenged | Assistant, with you |
 | 4 | Check the ClearBy design against the final problem statement — keep, change, or drop parts | Together |
 | 5 | Run the 3-user test (`MVP_USER_TEST_SCRIPT.md`) and record what worked / failed | You (assistant records) |
