@@ -1,6 +1,6 @@
-# Interview results — first transcripts (interim)
+# Interview results — final (2 unique respondents)
 
-**Status:** **final interview evidence for Part 3, 2026-12-29.** The user sent three interview transcripts. **Two are the same transcript pasted twice** (same respondent, same answers), so this covers **2 unique respondents (P1, P2) out of the 5–6 planned**. Evidence collection closed here — no more people were available to interview. The brief asks for "a survey **and/or** 5 to 6 user interviews"; the survey (13 responses) is the primary instrument and these 2 interviews are a supplement. Nothing here is a population claim. **What is still needed (§7) is optional and would only strengthen the evidence; it does not block the next steps.**
+**Status:** **final interview evidence for Part 3, 2026-12-29.** The user sent three interview transcripts. **Two are the same transcript pasted twice** (same respondent, same answers), so this covers **2 unique respondents (P1, P2) out of the 5–6 planned**. Evidence collection closed here — no more people were available to interview. The brief asks for "a survey **and/or** 5 to 6 user interviews"; the survey (**17 responses**, updated from 13 on 2026-12-29) is the primary instrument and these 2 interviews are a supplement. Nothing here is a population claim. **What is still needed (§7) is optional and would only strengthen the evidence; it does not block the next steps.**
 **Companions:** survey results in [`PRIMARY_RESEARCH_RESULTS.md`](PRIMARY_RESEARCH_RESULTS.md); root-cause claims and validation table in [`PROBLEM_DEFINITION.md`](PROBLEM_DEFINITION.md) §7; cheat sheet in [`FOLLOWUP_SURVEY_AND_INTERVIEW_CHEATSHEET.md`](FOLLOWUP_SURVEY_AND_INTERVIEW_CHEATSHEET.md) Part B.
 **Labels:** **[I]** interview, self-reported, single respondent · **Weak** = the wording was suggested/restated by the interviewer, or the transcript is unclear · **Untested** = not asked or no usable answer.
 
@@ -21,7 +21,7 @@
 | Consent line in transcript | Not recorded | Not recorded |
 | Speaker labels | Clear ("You" / respondent) | **Partly unclear** — answers and interviewer restatements blend; some answers are garbled |
 
-**Duplicate check:** "Interview 1" and "Interview 2" are word-for-word the same Q&A. They are counted once (P1). If a second person was actually interviewed, that transcript has not been sent yet — please check.
+**Duplicate check:** "Interview 1" and "Interview 2" are word-for-word the same Q&A. They are counted once (P1). No different second transcript was sent, so the analysis proceeds with 2 unique respondents (P1, P2).
 
 ---
 
@@ -48,7 +48,7 @@
 | How the bill was split and what happened afterwards | **Garbled in the transcript** — the journey is not recoverable | No usable timeline |
 | Ever owed / owed for weeks | Question asked; the specific answer is not clearly captured | No usable answer |
 | If someone owes > ₹1,000 for > 15 days, do you ask? | The interviewer's summary: **"most of the time you don't ping them"** because **"it's awkward to ask"**; the respondent's own words are not clearly captured | **Supports the social awkwardness of the ask (G4/H10)** — but **weak**: interviewer paraphrase, speaker partly unclear, no verbatim quote |
-| Paying "next time" via Splitwise instead of paying directly | Respondent appears to describe / agree with: if I owe someone, I don't pay them directly, I add it in Splitwise next time so it settles up; interviewer restates "that can be the reason people don't pay you back" — respondent: "Yeah." | **Supports the adjust/offset workaround** — matches survey Q8 "waited to adjust" (2/13). **Weak** on the causal restatement (leading), moderate on the workaround itself |
+| Paying "next time" via Splitwise instead of paying directly | Respondent appears to describe / agree with: if I owe someone, I don't pay them directly, I add it in Splitwise next time so it settles up; interviewer restates "that can be the reason people don't pay you back" — respondent: "Yeah." | **Supports the adjust/offset workaround** — matches survey Q8 "waited to adjust" (2/17). **Weak** on the causal restatement (leading), moderate on the workaround itself |
 | Paid via UPI/cash but still showing in the group | Answer not clearly captured | No usable answer |
 | Why people don't pay on time | The interviewer's summary "people take more time"; the respondent's reason is not clearly captured | No usable reason; **no evidence of unwillingness** |
 | Feature wishes | First said nothing came to mind (after the moderator ruled out notifications); agreed (after the moderator suggested it) that notifications from 5–6 groups / e-mails would be irritating; in a closing note suggested a **rewards / ranking / "civil score"-like system** | Both **outside the brief** (no automated reminders to people who owe; no rewards/incentives/gamification). The "irritating" agreement came **after** the interviewer proposed it → weak |
@@ -62,7 +62,7 @@
 |---|---|---|---|
 | **I1** | **The asking step is socially awkward; at least one respondent avoids pinging someone who owes them.** | P2 (interviewer summary + respondent agreeing; own words not captured) | **Weak** — 1 of 2 respondents, paraphrase, speaker partly unclear. Adds to 2 survey comments on the same theme; still **anecdotal, not validated** |
 | **I2** | **People pay via UPI/cash outside the app and then have to check whether the record is right — one respondent checks Google Pay transaction history and the date.** | P1: "I know I have done it. I would check the Google Pay transaction history and the date." | **Direct, 1 respondent.** Supports the **recording/closure gap (G6)** and a manual checking workaround (survey did not ask this) |
-| **I3** | **"I'll add it next time in Splitwise and it will settle" is a real workaround — it replaces a direct payment and delays closing the expense.** | P2 (appeared to describe/agree; interviewer restated) + survey Q8 "waited to adjust" (2/13) | **Weak–moderate** — 1 interview + 2 survey respondents; causal wording was led by the interviewer |
+| **I3** | **"I'll add it next time in Splitwise and it will settle" is a real workaround — it replaces a direct payment and delays closing the expense.** | P2 (appeared to describe/agree; interviewer restated) + survey Q8 "waited to adjust" (2/17) | **Weak–moderate** — 1 interview + 2 survey respondents; causal wording was led by the interviewer |
 | **I4** | **One respondent's first wish is "making payments easier".** | P1: "I think making payments easier." | **1 respondent, vague.** Outside the brief (no payment/UPI changes); recorded as nuance — it suggests paying is not equally easy for everyone |
 | **I5** | **Reactions to notifications/reminders were mixed, not positive** — P1: "it depends on the person… other transactions as well"; P2 agreed notifications would be irritating (after the interviewer proposed it). | P1 direct; P2 led | **Weak / leading** — not usable as a preference finding. Note only: no one *asked* for reminders unprompted; the brief bans nudges to people who owe anyway |
 | **I6** | **One wish (P2) was for rewards / ranking / a "civil score"-like system.** | Closing note in the P2 transcript (speaker attribution assumed) | **1 respondent; directly conflicts with the brief** (no incentives/rewards/gamification) → excluded direction, not a product idea |
@@ -72,23 +72,24 @@
 
 ## 5. Validation status against `PROBLEM_DEFINITION.md` §7
 
-| Root-cause claim | Survey (n = 13) | Interviews (2 unique) | Status now |
+| Root-cause claim | Survey (n = 17) | Interviews (2 unique) | Status now |
 |---|---|---|---|
 | Ambiguity in the record is common and matters (G1–G2, H11) | Not tested | **Not asked / not raised** (I7) | ⬜ **Still untested** |
-| Clearing points are often unstated or beyond 7 days (G3, H3) | Partial (descriptive): 8/13 no clear agreed date | **Not asked** | 🟨 **Survey partial only** — interviews still needed |
-| The ask is the binding social cost (G4, H10) | Anecdotal: 2 open-text comments | **Weak support: 1 of 2** (P2, paraphrase; I1) | 🟨 **Anecdotal / emerging only** — not validated |
+| Clearing points are often unstated or beyond 7 days (G3, H3) | Partial (descriptive): 11/17 no clear agreed date | **Not asked** | 🟨 **Survey partial only** — the 2 interviews did not cover it |
+| The ask is the binding social cost (G4, H10) | Anecdotal: 2 of 8 usable open-text comments | **Weak support: 1 of 2** (P2, paraphrase; I1) | 🟨 **Anecdotal / emerging only** — not validated |
 | Delay is often timing/liquidity, not unwillingness (KF2, H4) | Not tested: 1 comment "temporary fund crunch" | **Not tested:** P1 "time constraints or other things" (vague); P2 no clear reason | ⬜ **Untested** — no evidence of unwillingness in either |
 | A neutral, auditable, time-bound record increases clarity (H9, H12) | Not tested | **Not tested — the card idea was not shown** | ⬜ **Untested** (interviews + 3-user test) |
-| Late payers would not find the card intrusive (H7) | Not tested (only 1 owed-money respondent) | **Not tested — no late payer interviewed** | ⬜ **Untested** — still need ≥1 late payer |
-| *(new)* Knowing what is owed ≠ acting on it (G4) | Supported (descriptive): 8/13 did not pay/ask same day | **Illustrated by I3** (wait to adjust next time) | 🟨 **Partial** — survey + 1 weak interview |
+| Late payers would not find the card intrusive (H7) | Not tested (only 2/16 owed-money respondents) | **Not tested — no late payer interviewed** | ⬜ **Untested** — include ≥1 late payer in the 3-user test if possible |
+| *(new)* Knowing what is owed ≠ acting on it (G4) | Supported (descriptive): 12/17 did not pay/ask same day | **Illustrated by I3** (wait to adjust next time) | 🟨 **Partial** — survey + 1 weak interview |
 | *(new)* Paid outside the app but not recorded / unsure it is settled (G6) | Not asked | **Supported by 1 direct account (P1, I2)** | 🟨 **Emerging** — 1 respondent |
+| *(new)* App features made settlement feel quick (positive) | 2 of 8 usable comments (Google Pay split; Splitwise) | **Not asked** | 🟨 **Anecdotal, positive** — suggestive only |
 | *(new)* Reminder/notification tolerance | 1 open-text asks for reminders | **Mixed, but questions were leading** (I5) | ⬜ **Not usable** — do not cite as a finding |
 
 **Nothing is called validated.** The two transcripts add a second, independent mention of the awkward ask, a direct example of checking Google Pay history to confirm a payment, and the "adjust next time" workaround. They do **not** test ambiguity, timings, trust, the late-payer view or the clarity-card idea.
 
 ---
 
-## 6. Interview quality issues (must fix for the remaining interviews)
+## 6. Interview quality issues (fixes for any future interviews — optional)
 
 | Issue | What happened | Effect | Fix |
 |---|---|---|---|
@@ -122,7 +123,7 @@ Probe what is still untested (all from the Part B cheat sheet):
 6. **The card idea**, only at the end: helpful / imposed / would it have helped / what should it never do.
 7. Write into the notes: role, group type, fast or slow, city type (optional), consent given Y/N, quote consent Y/N.
 
-And still pending from the user: **follow-up survey responses** (Part A of the cheat sheet; none received yet) and the **raw survey sheet** (optional).
+**Optional from here (not a blocker):** follow-up survey responses (Part A of the cheat sheet; none received) and the raw survey response sheet (for crosstabs) — both only if people/share become available; evidence collection is closed without them.
 
 ---
 
@@ -132,7 +133,7 @@ And still pending from the user: **follow-up survey responses** (Part A of the c
 |---|---|
 | Interview transcripts received | 🟨 2026-12-29 — **2 unique respondents (P1, P2)**; one transcript pasted twice |
 | Anonymised analysis | ✅ this file (real names not stored) |
-| `PROBLEM_DEFINITION.md` §7 updated | ✅ this change (still interim; 1 new emerging finding I2, 1 weak support I1, 1 weak support I3) |
-| 5–6 interviews with the required mix | 🟨 **closed at 2 unique** (of 5–6 planned) — no more people available; the brief's "survey and/or interviews" is met by the survey (13 responses) + these 2 interviews; the missing mix (late payer, flatmates, non-metro) is stated as a limit |
+| `PROBLEM_DEFINITION.md` §7 updated | ✅ final with evidence labels (1 emerging finding I2, 1 weak support I1, 1 weak support I3; survey now n = 17) |
+| 5–6 interviews with the required mix | 🟨 **closed at 2 unique** (of 5–6 planned) — no more people available; the brief's "survey and/or interviews" is met by the survey (17 responses) + these 2 interviews; the missing mix (late payer, flatmates, non-metro) is stated as a limit |
 | Late-payer view / concept probe | ⬜ not covered — stated as a limit in the deck; the concept probe moves to the 3-user test |
 | Follow-up survey responses | ⬜ not received — optional from here |

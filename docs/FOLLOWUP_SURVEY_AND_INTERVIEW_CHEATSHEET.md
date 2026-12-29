@@ -1,7 +1,7 @@
 # Follow-up survey + one-page interview cheat sheet (ready to use)
 
-**Status 2026-12-29 (later):** primary research closed with the first survey (13 responses) + 2 interviews; no more people are available now. **This sheet is optional from here** — keep it only in case more people become available later; nothing below blocks the next steps.
-**Written:** 2026-12-29 · **Why:** your first survey (13 responses) already tells us the basics. It did **not** ask about clarity of the record, trust, how the money was finally settled, whether it was marked settled, or how asking felt. These questions fill those gaps. Plain language, no PII, ~3 minutes.
+**Status 2026-12-29 (later):** primary research closed with the survey (**17 responses**, updated from 13) + 2 interviews; no more people are available now. **This sheet is optional from here** — keep it only in case more people become available later; nothing below blocks the next steps.
+**Written:** 2026-12-29 · **Why:** your survey (**17 responses**, updated from 13) already tells us the basics. It did **not** ask about clarity of the record, trust, how the money was finally settled, whether it was marked settled, or how asking felt. These questions fill those gaps. Plain language, no PII, ~3 minutes.
 
 ---
 

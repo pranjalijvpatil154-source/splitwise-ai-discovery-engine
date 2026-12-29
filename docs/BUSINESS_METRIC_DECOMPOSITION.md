@@ -1,8 +1,8 @@
 # Part 2 — Business Metric Decomposition
 
 **Status:** draft 2, 2026-12-26. This is working analysis for the Splitwise PM case — the `Part 2: Break Down the Business Metric` answer, and the backbone of deck slides 1–2 and Part 7 (success metrics).
-**Primary input:** [`RESEARCH_FINDINGS_INITIAL.md`](RESEARCH_FINDINGS_INITIAL.md) (KF1–KF8, H1–H12), [`SAMPLE_REPORT.md`](SAMPLE_REPORT.md) §7 (opportunity hypotheses OPP-…), [`RESEARCH_DATA.md`](RESEARCH_DATA.md); survey (n = 13, convenience) in [`PRIMARY_RESEARCH_RESULTS.md`](PRIMARY_RESEARCH_RESULTS.md).
-**Validation status:** primary research closed 2026-12-29 with what was available: the survey (self-reported 7-day full settlement **8/13, 61.5%** — a proxy, not the added-anchored metric; clear agreed payment date 5/13, 38.5%; 8/13 did not pay or ask the same day; 2 comments on the awkward ask) + **2 unique interviews of 5–6 planned** ([`INTERVIEW_RESULTS.md`](INTERVIEW_RESULTS.md): P1 checked Google Pay history after paying outside the app; P2 weakly on the awkward ask and adjusting next time). Everything about "what moves the metric" below remains a hypothesis; nothing is statistically validated.
+**Primary input:** [`RESEARCH_FINDINGS_INITIAL.md`](RESEARCH_FINDINGS_INITIAL.md) (KF1–KF8, H1–H12), [`SAMPLE_REPORT.md`](SAMPLE_REPORT.md) §7 (opportunity hypotheses OPP-…), [`RESEARCH_DATA.md`](RESEARCH_DATA.md); survey (**n = 17**, convenience; updated from 13 responses on 2026-12-29) in [`PRIMARY_RESEARCH_RESULTS.md`](PRIMARY_RESEARCH_RESULTS.md).
+**Validation status:** primary research closed 2026-12-29 with what was available: the survey (self-reported 7-day full settlement **11/17, 64.7%** — a proxy, not the added-anchored metric; clear agreed payment date 6/17, 35.3%; 11/17 no clear agreed date; 12/17 did not pay or ask the same day; 2 of 8 usable comments on the awkward ask/chasing; 2 comments say an app made it quick) + **2 unique interviews of 5–6 planned** ([`INTERVIEW_RESULTS.md`](INTERVIEW_RESULTS.md): P1 checked Google Pay history after paying outside the app; P2 weakly on the awkward ask and adjusting next time). Everything about "what moves the metric" below remains a hypothesis; nothing is statistically validated.
 
 **Labels used throughout:** **[E]** direct evidence (verbatim quote + `RE-…`/`RS…` ID), **[I]** AI interpretation, **[H]** unvalidated hypothesis. Rules from the findings doc apply: no prevalence or rates from public data; delay is never read as unwillingness; delayed recording is not payment.
 
@@ -160,7 +160,7 @@ Method: take the discovery engine's nine opportunity hypotheses (SAMPLE_REPORT �
 6. **Ambiguity** — which rules caused friction: common vs personal, fixed vs usage, guests, leavers, partial payments, personal items in trips (H11).
 7. **Group type coverage** — more than one group type; mix fast and slow settlers; no PII.
 
-If the existing survey does not cover a row, add it or cover it in the 5–6 interviews — otherwise Part 2's decomposition has no primary-research check.
+If the existing survey does not cover a row, add it or cover it in the 5–6 interviews where possible — otherwise mark the row **untested** rather than assuming it (the 2 interviews available did not cover most of these rows).
 
 ---
 
@@ -173,6 +173,6 @@ Rules: **[E]** = direct evidence (ID resolves in `data/research_corpus.json`, in
 **Other sources:** RESEARCH_FINDINGS_INITIAL.md KF1–KF8, §4.3–4.9, H1–H12; SAMPLE_REPORT.md §7 (opportunity hypotheses + index formula); RESEARCH_DATA.md §2 (corpus counts, keyword presence); GOLDEN_SET_EVALUATION.md (timing agreement 19/22; 15/22 gold timing labels unclear); docs/METHODOLOGY.md.
 
 **Known gaps in this draft:**
-- Survey reviewed (n = 13, convenience, self-reported) — see [`PRIMARY_RESEARCH_RESULTS.md`](PRIMARY_RESEARCH_RESULTS.md): provisional proxy baseline 8/13 (61.5%) paid within 7 days; 8/13 had no clear agreed payment date; 8/13 did not pay or ask the same day. The survey did **not** ask ambiguity, trust, settlement mode or closure recording; aggregates only (no crosstabs); interviews (5–6) not yet run, so no primary-research validation of "what moves the metric" yet.
+- Survey reviewed (**n = 17**, convenience, self-reported; updated from 13 responses on 2026-12-29) — see [`PRIMARY_RESEARCH_RESULTS.md`](PRIMARY_RESEARCH_RESULTS.md): provisional proxy baseline **11/17 (64.7%)** paid within 7 days; no clear agreed payment date **11/17 (64.7%)**; did not pay or ask the same day **12/17 (70.6%)**; 2 of 8 usable comments on the awkward ask/chasing; 2 say an app made it quick. The survey did **not** ask ambiguity, trust, settlement mode or closure recording; aggregates only (no crosstabs); 2 screener fails cannot be removed (range 9–11/15 = 60.0–73.3% within 7 days). Primary research closed with **2 unique interviews (of 5–6 planned)** — no more people available; brief allows survey *and/or* interviews. No primary-research validation of "what moves the metric"; direction unchanged from the 13-response snapshot.
 - Group-type, size and amount effects in §5 are hypotheses, not measurements.
 - The effect sizes of G1–G6 on 7-day settlement are unknown and cannot be estimated from public feedback.
