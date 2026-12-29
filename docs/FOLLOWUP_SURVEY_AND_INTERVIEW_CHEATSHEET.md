@@ -41,6 +41,13 @@
 
 ## Part B — One-page interview cheat sheet (5–6 interviews, 30 min)
 
+**Five fixes from the first transcripts (2026-12-29) — read before the next interview:**
+1. **Don't suggest the answer or a feature.** The first interviews asked "would a notification help or irritate?", "wouldn't constant reminders be irritating?", "other people suggested a dashboard reminder" — after that, the answers can't be trusted. Ask open questions ("what did you do next?", "what made it easy or hard?") and **do not mention any feature idea before minute 25**.
+2. **Don't summarise for them.** "So mostly you don't ask because it's awkward?" puts the words in their mouth. Ask "what happened when you knew what was owed?" and write down their exact words.
+3. **Anchor on one real expense and get the timeline.** When it happened → when it was written down → when everyone paid → how it was paid → was it marked settled. Also write role, group type, fast or slow, before you start.
+4. **Show the card idea only at the end** (minute 25+) — none of the first two interviews tested it.
+5. **One person per file, code P1…P6, consent Y/N.** Don't paste the same transcript twice; strip real names before sending. The first transcripts had real names and a duplicate.
+
 **Who (mix, not all friends):**
 - 5–6 people who shared an expense in the last 3 months.
 - **At least 2 slow settlers** (paid after 7 days, or still open) — **at least 1 of them was the one who owed / was asked to pay.**
