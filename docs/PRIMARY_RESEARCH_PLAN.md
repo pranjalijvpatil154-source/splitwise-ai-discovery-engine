@@ -1,6 +1,6 @@
 # Part 3 — Primary Research Plan, Survey Checklist & Interview Guide
 
-**Status:** plan, 2026-12-26. **Survey received and reviewed** — 10 questions, 13 responses; results and review in [`PRIMARY_RESEARCH_RESULTS.md`](PRIMARY_RESEARCH_RESULTS.md) (interim). The 5–6 interviews are **not started**. This document is the plan and checklist; the results live in the results file.
+**Status:** plan, 2026-12-26; **evidence closed 2026-12-29.** **Survey received and reviewed** — 10 questions, 13 responses ([`PRIMARY_RESEARCH_RESULTS.md`](PRIMARY_RESEARCH_RESULTS.md)); **interviews closed at 2 unique transcripts** of 5–6 planned ([`INTERVIEW_RESULTS.md`](INTERVIEW_RESULTS.md)) — no more people available; the brief allows survey **and/or** 5–6 interviews. This document is the plan and checklist; the results live in the results files.
 **Target opportunity:** from [`PROBLEM_DEFINITION.md`](PROBLEM_DEFINITION.md) and [`BUSINESS_METRIC_DECOMPOSITION.md`](BUSINESS_METRIC_DECOMPOSITION.md) — recurring payer/tracker in friends-meal, flatmate and trip groups; the clarity-to-trigger gap at the moment a shared expense is recorded.
 **What this must do (brief, Part 3):** test whether the AI-discovered opportunity is real with people who actually shared an expense; cover both fast settlers and slow settlers, and more than one group type; understand the journey from "expense happened" to today; and show how primary research validated or challenged the engine.
 
@@ -149,6 +149,6 @@ Check the user's survey against each row. **Essential** rows must be present (or
 |---|---|
 | Consent script, privacy rules | ✅ drafted here |
 | Survey review checklist | ✅ drafted; ✅ survey reviewed 2026-12-26 (13 responses — see [`PRIMARY_RESEARCH_RESULTS.md`](PRIMARY_RESEARCH_RESULTS.md)) |
-| Interview guide 5–6 | ✅ drafted; ⬜ interviews not conducted |
+| Interview guide 5–6 | ✅ drafted; 🟨 **2 unique interviews conducted** (of 5–6 planned) — evidence closed 2026-12-29; see [`INTERVIEW_RESULTS.md`](INTERVIEW_RESULTS.md) |
 | Record sheet | ✅ drafted |
-| Baseline and validation results | 🟨 **survey tabulated** (interim): self-reported 7-day settlement 8/13 (61.5%); clear agreed date 5/13 (38.5%); ⬜ interviews pending |
+| Baseline and validation results | ✅ **final with available evidence:** survey tabulated: self-reported 7-day settlement 8/13 (61.5%); clear agreed date 5/13 (38.5%); 2 interviews analysed in [`INTERVIEW_RESULTS.md`](INTERVIEW_RESULTS.md); validation labels in [`PROBLEM_DEFINITION.md`](PROBLEM_DEFINITION.md) §7 |

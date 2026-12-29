@@ -1,6 +1,6 @@
 # Interview results — first transcripts (interim)
 
-**Status:** **interim, 2026-12-29.** The user sent three interview transcripts. **Two are the same transcript pasted twice** (same respondent, same answers), so this covers **2 unique respondents (P1, P2) out of the 5–6 planned**. Nothing here is a population claim.
+**Status:** **final interview evidence for Part 3, 2026-12-29.** The user sent three interview transcripts. **Two are the same transcript pasted twice** (same respondent, same answers), so this covers **2 unique respondents (P1, P2) out of the 5–6 planned**. Evidence collection closed here — no more people were available to interview. The brief asks for "a survey **and/or** 5 to 6 user interviews"; the survey (13 responses) is the primary instrument and these 2 interviews are a supplement. Nothing here is a population claim. **What is still needed (§7) is optional and would only strengthen the evidence; it does not block the next steps.**
 **Companions:** survey results in [`PRIMARY_RESEARCH_RESULTS.md`](PRIMARY_RESEARCH_RESULTS.md); root-cause claims and validation table in [`PROBLEM_DEFINITION.md`](PROBLEM_DEFINITION.md) §7; cheat sheet in [`FOLLOWUP_SURVEY_AND_INTERVIEW_CHEATSHEET.md`](FOLLOWUP_SURVEY_AND_INTERVIEW_CHEATSHEET.md) Part B.
 **Labels:** **[I]** interview, self-reported, single respondent · **Weak** = the wording was suggested/restated by the interviewer, or the transcript is unclear · **Untested** = not asked or no usable answer.
 
@@ -103,9 +103,9 @@
 
 ---
 
-## 7. What is still missing — for the next 3–4 interviews
+## 7. What is still missing — optional (no more interviews available now)
 
-Need **3–4 more unique interviews** (to reach 5–6), with this mix:
+**Evidence collection is closed at 2 unique interviews** because no more people could be recruited. If 3–4 more people become available later, this is the mix to look for (it would strengthen the evidence; it is not a blocker now):
 
 - **≥2 slow settlers** (paid after 7 days, or still open) — **at least 1 who was the one who owed / was asked to pay** (late-payer view).
 - **≥1 fast settler** (within 7 days) — to hear why it worked.
@@ -133,6 +133,6 @@ And still pending from the user: **follow-up survey responses** (Part A of the c
 | Interview transcripts received | 🟨 2026-12-29 — **2 unique respondents (P1, P2)**; one transcript pasted twice |
 | Anonymised analysis | ✅ this file (real names not stored) |
 | `PROBLEM_DEFINITION.md` §7 updated | ✅ this change (still interim; 1 new emerging finding I2, 1 weak support I1, 1 weak support I3) |
-| 5–6 interviews with the required mix | ⬜ **not met** — need 3–4 more, incl. ≥1 late payer, slow settlers, flatmates, non-metro |
-| Late-payer view / concept probe | ⬜ not covered |
-| Follow-up survey responses | ⬜ not received |
+| 5–6 interviews with the required mix | 🟨 **closed at 2 unique** (of 5–6 planned) — no more people available; the brief's "survey and/or interviews" is met by the survey (13 responses) + these 2 interviews; the missing mix (late payer, flatmates, non-metro) is stated as a limit |
+| Late-payer view / concept probe | ⬜ not covered — stated as a limit in the deck; the concept probe moves to the 3-user test |
+| Follow-up survey responses | ⬜ not received — optional from here |

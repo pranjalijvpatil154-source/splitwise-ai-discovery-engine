@@ -21,7 +21,7 @@
 | R7 | **Low workflow fit** — users will not paste notes; in real Splitwise the record is already structured | M | M | ⬜ 3-user test on real notes; copyable summary; limitation stated openly |
 | R8 | **Evidence overreach / complaint-skewed public evidence** — treating public posts, single-labeler labels or a 3-user test as proof | M | H | ◐ labels E/I/H, disclosures in Evidence Log, claims checklist; surveys/interviews still incomplete |
 | R9 | **Golden-set / golden-label honesty** — labels are single-labeler, AI-drafted, author-confirmed as drafted | M | M | ✅ disclosed everywhere; 22/22 benchmark labelled dev-set upper bound; corrected cards public; do not call "independent human labels" |
-| R10 | **Root cause is wrong** — ambiguity is not what keeps expenses open; monthly norm or liquidity explains more | M | H | 🟨 survey (n = 13) gives partial support only (G3, G4 descriptive; ambiguity/trust not tested); interviews must be able to falsify it (Part 4 §7) |
+| R10 | **Root cause is wrong** — ambiguity is not what keeps expenses open; monthly norm or liquidity explains more | M | H | 🟨 **primary research closed 2026-12-29 with survey n = 13 + 2 interviews (of 5–6 planned)**: partial descriptive support only (G3; "knowing ≠ acting"; 1 direct interview account on paid-outside-app/closure gap; weak interview signals on the ask and adjust-next-time); ambiguity, trust, norm and late-payer views **not tested**; statement labelled a hypothesis in the deck; the 3-user test can still contradict it |
 | R11 | **Wrong or no baseline / gaming the metric** — 7-day metric penalises monthly norms; exclusions can shrink the denominator | M | M | ⬜ metric spec with exclusion/write-off tracking, cohort + diagnostic windows (Part 2 §1); survey baseline 8/13 is a labelled proxy |
 | R12 | **Business-case over-claim** — no revenue/retention/share uplift measured | M | M | ⬜ business case framed as metric logic + hypothesis (H12); claims checklist in `SUCCESS_METRICS.md` §8 |
 | R13 | **Submission / delivery risk** — links not public, PDF constraints, deadline, over-claiming | M | H | 🟨 Discovery Engine live (verified 2026-12-28), ClearBy live, Evidence Log live; ⬜ QA checklist before 10 Jan 2027, 3:59 PM IST; claim-by-claim verification |
@@ -85,7 +85,7 @@
 
 ### R10 — Root cause is wrong / primary research contradicts the engine
 - **Why:** the root cause (ambiguity + unstated clearing point + costly ask) is a hypothesis built on complaint-skewed public data. Deliberate monthly rhythms and salary-timed payment are functional, not failures (KF2).
-- **Mitigations:** 🟨 survey reviewed (n = 13, convenience): partial descriptive support for G3 (8/13 no clear agreed date) and "knowing ≠ acting" (8/13 did not pay/ask same day); 2 anecdotal comments on the ask; ambiguity, trust, concept and late-payer view **not asked**; **interviews (5–6)** recruited across fast **and** slow settlers (≥2 slow incl. ≥1 late payer) and more than one group type (flatmates + friends/meals; ≥1 non-metro) must test the untested claims (Part 4 §7); report contradictions explicitly; if challenged, revise the problem definition/opportunity rather than force-fit the MVP.
+- **Mitigations (as of 2026-12-29):** 🟨 **primary research closed with available evidence** — survey (n = 13, convenience): partial descriptive support for G3 (8/13 no clear agreed date) and "knowing ≠ acting" (8/13 did not pay/ask same day), 2 anecdotal comments on the ask; **2 interviews of 5–6 planned** (no more people available): P1 direct account of paying outside the app and checking Google Pay history + date, P2 weak (paraphrase) on the awkward ask and adjust-next-time; **ambiguity, trust, norm, concept and late-payer views remain untested** and are labelled as hypotheses in `PROBLEM_DEFINITION.md` §7. **Do not say "validated".** The 3-user test is the next chance to challenge the root cause; if evidence contradicts it, revise the problem definition/opportunity rather than force-fit the MVP.
 
 ---
 
@@ -104,8 +104,9 @@
 - **Mitigations:** ⬜ QA checklist + link checks in incognito; PDF text/font check; size check; rebuild Evidence Log from script; record all checks. Treat this as an open task item, not done.
 
 ### R14 — Schedule dependency on real people
-- **Why:** Part 3 (5–6 interviews) and Part 6 (3-user test) depend on recruiting real respondents and cannot be done by the assistant alone. **Survey is done** (13 responses); the 3-user test and interviews are not yet run.
-- **Mitigations:** 🟨 survey done and reviewed; instruments ready (survey review checklist done; interview guide + record sheet in `PRIMARY_RESEARCH_PLAN.md`; 3-user test script + record sheet for Part 6 **to be drafted**); recruit early; minimum acceptable counts per brief (3 users, 5–6 interviews; survey already covers the "and/or"); keep a buffer before the deadline; report actual n honestly.
+- **Why:** Part 3 (survey and/or 5–6 interviews) and Part 6 (3-user test) depend on recruiting real respondents and cannot be done by the assistant alone.
+- **Status (2026-12-29):** **Part 3 closed with available evidence** — survey 13 responses (reviewed) + **2 unique interviews of 5–6 planned** (no more people available; brief allows survey *and/or* 5–6 interviews; limits stated: leading questions in places, no late payer, no card probe). **Part 6 (3-user test) is NOT yet run** and still needs ≥3 real target users.
+- **Mitigations:** ✅ survey reviewed; ✅ 2 interviews analysed ([`INTERVIEW_RESULTS.md`](INTERVIEW_RESULTS.md)); ✅ 3-user test script + record sheet ready ([`MVP_USER_TEST_SCRIPT.md`](MVP_USER_TEST_SCRIPT.md)); ⬜ run the 3-user test (user); report actual n honestly; never write "5–6 interviews" in the deck — write "2 interviews (of 5–6 planned)"; keep a buffer before the 10 Jan 2027, 3:59 PM IST deadline.
 
 ---
 

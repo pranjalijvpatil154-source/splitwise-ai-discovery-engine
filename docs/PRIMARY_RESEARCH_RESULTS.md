@@ -1,6 +1,6 @@
 # Primary Research Results — survey (interim)
 
-**Status:** **interim, 2026-12-26 survey; updated 2026-12-29.** The survey (10 questions, 13 responses) has been received from the user and reviewed. **Interviews are in progress:** the first **2 unique transcripts (of 5–6 planned)** are analysed separately in [`INTERVIEW_RESULTS.md`](INTERVIEW_RESULTS.md) (the third transcript received was a duplicate of the first). This file covers the survey only. Nothing here is a population estimate.
+**Status:** **final survey evidence for Part 3, 2026-12-26 survey; updated 2026-12-29.** The survey (10 questions, 13 responses) has been received from the user and reviewed. **Primary research for Part 3 closed on 2026-12-29 with what was available:** this survey (13 responses) + **2 unique interview transcripts (of 5–6 planned)** analysed separately in [`INTERVIEW_RESULTS.md`](INTERVIEW_RESULTS.md) (the third transcript received was a duplicate of the first; no more people were available). The brief asks for "a survey **and/or** 5 to 6 user interviews" — the survey is the primary instrument. This file covers the survey only. Nothing here is a population estimate.
 **Source of data:** response summary supplied by the user (question wording, option labels, counts, percentages; one open-text question). Fielding dates, distribution channel, platform and sampling method were not supplied — **unknown**; treat as a **convenience sample** until stated otherwise. Counts were used as given; percentages were **re-computed from counts** because some pasted percentages were misaligned (see §7).
 **Companion files:** review checklist in [`PRIMARY_RESEARCH_PLAN.md`](PRIMARY_RESEARCH_PLAN.md) §4; root-cause hypotheses in [`PROBLEM_DEFINITION.md`](PROBLEM_DEFINITION.md) §5/§7; metric definitions in [`SUCCESS_METRICS.md`](SUCCESS_METRICS.md).
 **Labels:** **[SR]** self-reported primary survey, descriptive only · **[H]** hypothesis still untested.
@@ -235,6 +235,6 @@ Only **5 of 8** open-text entries carry a usable point; 1 is "N/A" and 2 are unc
 | Survey review against checklist | ✅ done (§5; also `PRIMARY_RESEARCH_PLAN.md` §4) |
 | Baselines from survey | ✅ provisional: self-reported 7-day settlement 8/13 (61.5%); clear agreed date 5/13 (38.5%) — descriptive, n = 13 |
 | Raw-response crosstabs | ⬜ optional — needs anonymised response sheet from user |
-| 5–6 interviews | 🟨 **in progress — 2 unique transcripts received & analysed** ([`INTERVIEW_RESULTS.md`](INTERVIEW_RESULTS.md), 2026-12-29); need 3–4 more with ≥1 late payer, slow settlers, flatmates, non-metro; no leading questions |
-| Follow-up survey (21 Q, Part A of the cheat sheet) | ⬜ **not received** |
-| Update `PROBLEM_DEFINITION.md` §7 to final | 🟨 §7 updated 2026-12-29 with the first 2 interviews; final after the remaining interviews + follow-up survey |
+| 5–6 interviews | 🟨 **closed at 2 unique** (of 5–6 planned) — [`INTERVIEW_RESULTS.md`](INTERVIEW_RESULTS.md), 2026-12-29; no more people available; brief allows survey and/or interviews; missing mix (late payer, flatmates, non-metro) stated as a limit |
+| Follow-up survey (21 Q, Part A of the cheat sheet) | ⬜ **not received** — optional from here |
+| Update `PROBLEM_DEFINITION.md` §7 to final | ✅ **final with available evidence (2026-12-29)** — survey n = 13 + 2 interviews; every claim labelled |

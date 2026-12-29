@@ -1,6 +1,6 @@
 # Part 7 — Define Success (draft 1)
 
-**Status:** draft 2, 2026-12-26. Built from [`BUSINESS_METRIC_DECOMPOSITION.md`](BUSINESS_METRIC_DECOMPOSITION.md) (Part 2) and the deployed ClearBy prototype ([`mvp/README.md`](../mvp/README.md), [`MVP_LIVE_VERIFICATION.md`](MVP_LIVE_VERIFICATION.md)). **The survey (n = 13, convenience) has been reviewed** — provisional baselines and partial LI-3/LI-5/LI-7 values are filled from [`PRIMARY_RESEARCH_RESULTS.md`](PRIMARY_RESEARCH_RESULTS.md); **the 5–6 interviews and the 3-user test are not yet run**, so the "current baseline" column still says unknown where that is the truth.
+**Status:** draft 2, 2026-12-26. Built from [`BUSINESS_METRIC_DECOMPOSITION.md`](BUSINESS_METRIC_DECOMPOSITION.md) (Part 2) and the deployed ClearBy prototype ([`mvp/README.md`](../mvp/README.md), [`MVP_LIVE_VERIFICATION.md`](MVP_LIVE_VERIFICATION.md)). **The survey (n = 13, convenience) has been reviewed** — provisional baselines and partial LI-3/LI-5/LI-7 values are filled from [`PRIMARY_RESEARCH_RESULTS.md`](PRIMARY_RESEARCH_RESULTS.md); **primary research closed 2026-12-29 with survey n = 13 + 2 unique interviews (of 5–6 planned;** [`INTERVIEW_RESULTS.md`](INTERVIEW_RESULTS.md)**); the 3-user test is not yet run**, so the "current baseline" column still says unknown where that is the truth.
 **Labels:** **[E]** direct evidence, **[I]** interpretation, **[H]** hypothesis. Definitions are proposed for the deck's Success Metrics slide (slide 9 of [`DECK_OUTLINE.md`](DECK_OUTLINE.md)).
 
 ---
