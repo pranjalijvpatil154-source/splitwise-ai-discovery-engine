@@ -95,9 +95,7 @@ So the right label for the MVP today is: **a prototype built on a well-reasoned 
 | Your survey analysis | Counts, what it covers, what it does not | `docs/PRIMARY_RESEARCH_RESULTS.md` |
 | Interview plan | Guide, consent script, record sheet (evidence collection closed at 2 interviews) | `docs/PRIMARY_RESEARCH_PLAN.md` |
 | Metric breakdown | The 6 steps an expense goes through | `docs/BUSINESS_METRIC_DECOMPOSITION.md` |
-| Problem statement — one page | Short standalone version of §3, ready to read or reuse in the deck | `docs/PROBLEM_STATEMENT.md` |
-| Part 4 brief answer | All Part 4 questions answered in the brief's order, in simple words, with the evolution chain and engine-vs-research validation | `docs/PART_4_ANSWER.md` |
-| Problem definition (final with current evidence) | The long version of §3 | `docs/PROBLEM_DEFINITION.md` |
+| Problem definition (final with current evidence) | The full Part 4 doc in simple words: §3 here plus the brief's questions in order, the evolution chain and the engine-vs-research validation table | `docs/PROBLEM_DEFINITION.md` |
 | Success metrics, risks | How we would measure success; what could go wrong | `docs/SUCCESS_METRICS.md`, `docs/RISKS_AND_MITIGATIONS.md` |
 | Final interview notes (2 unique) | What the 2 interviews said, what is weak/leading, what is missing | `docs/INTERVIEW_RESULTS.md` |
 | 3-user test script | Step-by-step session + blank record sheet (not run yet) | `docs/MVP_USER_TEST_SCRIPT.md` |

@@ -1,176 +1,179 @@
-# Part 4 — Problem Definition
+# Part 4 — Problem Definition (final with the evidence we have, in simple words)
 
-**Status:** **final with the evidence available on 2026-12-29; survey updated from 13 to 17 responses on 2026-12-29.** Primary research for Part 3 closed with what could be collected: **a survey of 17 responses** ([`PRIMARY_RESEARCH_RESULTS.md`](PRIMARY_RESEARCH_RESULTS.md); earlier reviewed at 13 responses, now updated to 17 — same survey, 4 more responses, treated as an updated export) and **2 unique interview transcripts** ([`INTERVIEW_RESULTS.md`](INTERVIEW_RESULTS.md)) — of 5–6 interviews planned; no more people were available. The brief asks for "a survey **and/or** 5 to 6 user interviews", so the survey is the primary instrument and the 2 interviews supplement it. **The evidence base is still small and descriptive (convenience sample of 17; 2 interviews with leading questions in places).** The root cause below stays a **hypothesis consistent with the evidence** — not a proven cause. Nothing here may be presented as statistically validated in the deck; §7 gives the exact label for every claim. The direction of every claim is unchanged from the 13-response snapshot.
-**Built from:** [`BUSINESS_METRIC_DECOMPOSITION.md`](BUSINESS_METRIC_DECOMPOSITION.md) (Part 2), [`RESEARCH_FINDINGS_INITIAL.md`](RESEARCH_FINDINGS_INITIAL.md) (KF1–KF8, §4.9, H1–H12), [`SAMPLE_REPORT.md`](SAMPLE_REPORT.md) §7, survey + interviews.
-**Labels:** **[E]** direct evidence (`RE-…`/`RS…`), **[I]** AI interpretation, **[SR]** self-reported survey (descriptive, n = 17), **[IV]** interview (2 respondents), **[H]** hypothesis.
-**Shorter forms of this document:** [`PART_4_ANSWER.md`](PART_4_ANSWER.md) — the brief's Part 4 questions answered in order (includes the engine-vs-primary-research validation table) · [`PROBLEM_STATEMENT.md`](PROBLEM_STATEMENT.md) — APM one-pager.
-
----
-
-## 1. The problem in one paragraph (final, with evidence labels)
-
-> Splitwise users in India can see who owes what and can pay easily — yet shared expenses stay open past seven days. The evidence points to a post-recording gap: the record is often ambiguous (who is included, what is shared, which rule applies) **[H — public evidence only]**, the group's clearing point is unstated or falls beyond seven days **[SR: 11/17 had no clear agreed date/time — descriptive]**, and the only thing left to close an open balance is a personally costly ask that payers avoid **[SR: 2 of 8 usable open-text comments; IV: 1 weak account]**. **What primary research added:** knowing what is owed does not mean acting on it (12/17 did not pay or ask the same day **[SR]**); at least one person has paid by UPI/cash outside the app and then checked Google Pay history and the date to confirm it was settled **[IV, 1 direct account]**; and "I'll add it next time in Splitwise" is a workaround that replaces a direct payment **[IV weak + SR: 2/17 waited to adjust]**. Two self-selected survey comments also say an app made settlement quick (Google Pay split; Splitwise) **[SR, qualitative — suggestive only]**.
->
-> **Who we solve for:** the recurring payer/tracker in friends-meal, flatmate and trip groups (must also work for the late payer). **When:** at the moment an expense is recorded. **The move:** turn a messy note into a clear, fair, auditable obligation with an explicit clearing date from the group's own habit and flagged open questions — without reminders, rewards or payments.
->
-> **In one line:** *A shared expense stays open past 7 days when the record is unclear, no date to settle is agreed, and asking feels awkward — so we make the obligation clear and time-bound at the moment it is added.*
->
-> **Confidence:** the root cause is a **hypothesis** supported by public evidence and **partially** by a 17-person survey and 2 interviews. It is **not proven**; the clarity card's effect is **untested** (3-user test not yet run).
+**Status:** final with the evidence available on 2026-12-29 — survey **n = 17** (convenience, self-reported, aggregates only) + **2 unique interviews** (of 5–6 planned; the third transcript was a duplicate of P1; no more people were available — the brief allows "a survey **and/or** 5–6 interviews", so the survey is the main evidence). **Descriptive only: nothing is statistically validated; no evidence contradicts the statement.**
+**Labels:** **[E]** public evidence (`RE-…`/`RS…` IDs in `data/research_corpus.json`) · **[SR]** self-reported survey (n = 17, descriptive) · **[IV]** interview (2 people) · **[H]** hypothesis.
+**Companions:** survey [`PRIMARY_RESEARCH_RESULTS.md`](PRIMARY_RESEARCH_RESULTS.md) · interviews [`INTERVIEW_RESULTS.md`](INTERVIEW_RESULTS.md) · metric [`BUSINESS_METRIC_DECOMPOSITION.md`](BUSINESS_METRIC_DECOMPOSITION.md) · success metrics [`SUCCESS_METRICS.md`](SUCCESS_METRICS.md) · simple walkthrough [`PLAIN_LANGUAGE_FLOW.md`](PLAIN_LANGUAGE_FLOW.md)
 
 ---
 
-## 2. Target user segment (final, with evidence status)
+## 1. The problem in short
 
-| Element | Choice | Evidence / hypothesis | Status |
-|---|---|---|---|
-| **Primary role** | The **recurring payer / tracker** in a group — the person who fronts money and/or logs it (Splitwise's active user) | H7: recurring payers are the most willing adopters; chasing/logging evidence is largely from this role [E: RE-429c2385, RS070; RE-71f9d7eb, RS041]. **Survey: 14/16 had paid first (4) or "both" (10); only 2 owed money (n = 16, one skipped).** Interviews: payers/participants, no late-payer voice | **[E/I + SR]** — reasonable target; **late payer not tested** |
-| **Groups (primary)** | **Friends / meals / outings** and **flatmates / hostel** — recurring, ongoing groups | KF4: small, frequent, face-to-face expenses are the awkward core; flatmates carry the richest recurring-living evidence (§4.8). **Survey coverage:** Trip 7, Flat rent/bill 4, Food/outing 4, Family 1, Other 1 (unclear text); 14/17 were groups of 3+; interviews: friends/family (P2), duties not recorded (P1) | **[E/I + SR]** |
-| **Groups (secondary)** | **Trips** — defined end-point, larger balances, logging backlog | KF4: trips settle better when logged on time; backlog at trip end [E: RE-73c140e3, RS055]. Trips are the **largest single group type in our survey (7/17, 41.2%)** — keep trips in scope | **[E/I + SR]** |
-| **Excluded / not target** | **Couples** (debt framing rejected, KF5); **chronic free-riders** (constraints forbid the levers that would move them, H12); **groups whose deliberate norm is month-end clearing** are in scope as users but must not be judged as failing | KF5 [E: RE-a38796d2, RS062; RE-be903164, RS053]; KF2 | **[E/H]** |
-| **Must also work for** | The **late payer / quiet member** — if late payers find it useless or intrusive the product fails the group | H7 | **[H]** — **not tested:** only 2/16 survey respondents were purely "owed money" (1 open-text entry says they paid someone back quickly), no late payer interviewed; check in the 3-user test |
-| **Geography / context** | India, urban, English/Hinglish; public corpus is tech-skewed and urban; non-metro voice not verified in our sample | §9 findings; KF8; survey did not ask city | **[E/I]** — non-metro coverage **unknown** |
-| **Age / income** | **Unknown** — public evidence gives no reliable basis; do not invent a persona age/income in the deck | KF8; survey did not ask | Unknown |
+1. **Goal:** Splitwise wants more shared expenses fully settled within 7 days of being added.
+2. **Reality:** users can see who owes what and paying is easy (UPI), yet expenses stay open past 7 days. The gap sits between **added** and **settled**.
+3. **Problem:** at the moment an expense is added, the note is often messy, no date to pay by is agreed, knowing what is owed does not lead to same-day action, and asking a friend for money feels awkward — so the only closer is an awkward personal ask that payers avoid.
 
----
+**One-line statement:** *A shared expense stays open past 7 days when the record is unclear, no date to settle is agreed, and asking feels awkward — so we make the obligation clear and time-bound at the moment it is added.*
+
+**How might we** make each shared expense clear, fair and time-bound **at the moment it is added**, so the group settles it within 7 days — **without reminders, rewards or payment changes**?
+
+**Confidence:** the root cause is a **hypothesis** consistent with public evidence and partially supported by a 17-person survey and 2 weak interviews. **Not proven.** The card's effect is **untested** (3-user test not run).
+
+## 2. Target user segment
+
+| | Who | What we know |
+|---|---|---|
+| **Main** | The person in a **friends' meal / outing group** or a **flatmates / hostel group** (India, city, English or Hinglish) who usually pays first and keeps track of who owes what. | Public evidence: the paying, logging and chasing fall to this role [KF3, KF4; E: RE-429c2385, RS070]. Survey: paid first or both **14/16**, purely owed **2/16**; groups: trip 7, flat rent/bill 4, food/outing 4, family 1, other 1 |
+| **Also** | **Trips** — they have an end date, bigger amounts, and notes are often added late. | Survey: biggest single group type (**7/17, 41.2%**); public evidence: trips settle at the end point when logged on time [KF4] |
+| **Must also work for** | The person who **pays late** / stays quiet. If the card feels like pressure to them, it fails the group. | **Not tested yet** [H7] — only 2/16 owed money; no late payer was interviewed |
+| **Not for** | Couples (public posts say they reject "you owe me" framing, KF5); people who never intend to pay (H12). Groups that pay at month end on purpose are normal users, not failures (KF2). | Public evidence [H] |
+| **Not known** | Age, income, small-town users | Not asked |
+
+**Why this person:** they write the note, feel the awkwardness of asking, and hold the phone when the expense is added — so they have the pain *and* can act on the fix. Survey: groups of 3+ in **14/17 (82.4%)**; share of ₹2,000+ in **10/17 (58.8%)**; 10/17 use a payment app (Google Pay 8, PhonePe 2), only 5/17 use Splitwise (1 NEFT, 1 none). The survey is trip-heavy; the 2 interviews have no timeline/role/group-type data.
 
 ## 3. Scenario in the group-expense journey
 
-**The moment we are solving for:** the expense has just been added (or is about to be added from a messy record), and the group is deciding *who owes what, for what, and by when* — the stretch between **"added"** and the group's **clearing point**.
+**From the moment an expense is written down ("added") to the day it is fully settled.** At that moment the group has to answer: **who owes what, for what, and by when?**
 
-Why there **[I]**:
-- The app's job so far stops at keeping count — "the app has done its job of keeping count" (brief). What happens between added and settled is where the 7-day metric is decided **[E/I: KF1]**.
-- The record is often created late and in an ambiguous form: trip logs added two days after return [E: RE-73c140e3, RS055], "too lazy to actually calculate and add" [E: RE-7511f73f, RS050], personal items and subgroups in trips [E: RE-88ef63d9, RS011; RE-436321c6, RS069], "settle up" not understood [E: RE-a6814c1c, RS006].
-- People check and doubt the numbers [E: RE-87b8207a, RS072; RE-37df56b6, RS006]; unclear rules and unstated norms push the close past a week [H; H3, H11].
+- The 7-day clock starts when the expense is **added**. If even one person has not paid, the expense does not count as settled.
+- The app stops at keeping count. The rest happens elsewhere: chasing on WhatsApp, paying by UPI/cash, then remembering to mark it settled.
+- Notes are often written late or messy: trip logs added days after return [E: RE-73c140e3, RS055]; "too lazy to actually calculate and add" [E: RE-7511f73f, RS050]; personal items and subgroups in trips [E: RE-88ef63d9, RS011; RE-436321c6, RS069]; "settle up" not understood [E: RE-a6814c1c, RS006]; people keep proof to check numbers [E: RE-87b8207a, RS072].
+- From our survey: **11/17** had no clear date to settle; **12/17** did not pay or ask the same day; **11/17** self-reported everyone paid within 7 days (a rough proxy — see §7).
 
----
+## 4. Product outcome we intend to influence
 
-## 4. Product outcome we intend to influence (from Part 2)
-
-Move the gates the product can actually touch:
-
-| Gate | Product outcome | From Part 2 |
+| Step | What we want to improve | Can our product move it? |
 |---|---|---|
-| G1 Logged clearly | **Clear first draft** — who paid, for whom, split rule, personal items excluded, ambiguity flagged | High influence |
-| G2 Seen & accepted | **Trusted share** — plain restatement, auditable trail, no shame language | High influence |
-| G3 Triggered | **Visible clearing expectation** — group states its clearing point; if none, can pick one inside 7 days | Partial influence |
-| G4 Acted on (clarity half) | **Lower social cost of the ask** — neutral record, explicit shared rule; never a reminder or message | Partial influence |
-| G6 Recorded as closed | **Recorded closure** — settlement status visible and persistent | Medium/high influence |
+| **G1 Written clearly** | First draft is clear — who paid, for whom, how it is split, what is personal, what is still unclear | High |
+| **G2 Seen and accepted** | Everyone trusts the share — plain words, can check it, no blaming language | High |
+| **G3 Acted on within 7 days** | A date to pay by is visible — the group's own habit; if there is none, pick one within 7 days | Partial |
+| **G4 Acted on** (clarity part) | Asking feels less awkward — the card does the explaining; never a reminder or message | Partial |
+| **G5 Paid** | Payment apps / UPI | **Not us — unchanged** |
+| **G6 Marked as settled** | "Settled" is recorded and stays visible | Medium / high |
 
-**Business metric:** `% of shared expenses fully settled within 7 days of being added` (definition and edge cases in Part 2 §1).
-
----
+**Business metric:** *% of shared expenses fully settled within 7 days of being added* (Part 2 §1). We work on clarity and a shared date, not on payment speed. Leading indicators and guardrails: [`SUCCESS_METRICS.md`](SUCCESS_METRICS.md).
 
 ## 5. Root cause (hypothesis consistent with the evidence)
 
-**Root cause (hypothesis):** *Even when everyone can see the balance and paying is easy, an expense stays open past seven days when the obligation is not clear, fair and time-bound at the moment it is recorded — so the group has no shared rule to close it, and the only remaining mechanism is a personally costly chase that payers avoid.*
+### 5.1 The hypothesis
 
-Three failures make it up, with the evidence strength each actually has:
+> **Even when everyone can see the balance and paying is easy, an expense stays open past 7 days when three things are missing at the moment it is written down: a clear record, an agreed date to pay by, and a way to close it that does not feel like chasing a friend.**
 
-1. **Ambiguity of the obligation (G1–G2) — [H] public evidence only; not tested in primary research.** Who is in, what is shared, and which rule applies is often unclear or disputed — common vs personal, fixed vs usage, guests, leavers, part payments, personal items in trip notes [E: RE-9bda74f4, RS072; RE-702dbb3a, RS067; RE-436321c6, RS069; RE-88ef63d9, RS011]. People keep parallel proof to check the number: pen + bill initials [E: RE-87b8207a, RS072], bills attached [E: RE-0c42687b, RS069]; simplified debt is doubted [E: RE-37df56b6, RS006]. **Our survey did not ask about this; neither interviewee raised it unprompted → keep as hypothesis.**
-2. **No shared trigger within seven days (G3) — [SR] partial descriptive support.** Where a natural closing point exists (trip end, weekly in a house) it settles; elsewhere the group's rhythm may be monthly/salary-day or absent [E: RE-b08c07fc, RS066; RE-71f9d7eb, RS041; RE-850cbdfa, RS072], and the balance drifts until someone acts [E: RE-7511f73f, RS050]. **Our survey: 11/17 (64.7%) had no clear agreed date/time ("later" 4, nothing said 7); only 6/17 (35.3%) agreed a clear date/time — but the link between "no date" and late payment was not tested (aggregates only).**
-3. **The ask is the only closing mechanism — and it is socially expensive (G4) — [SR] anecdotal + [IV] weak.** Payers avoid chasing: the bill "just sits on the table", chasing is "which I absolutely hate doing" [E: RE-429c2385, RS070]; asking gets you labelled "miser" [E: RE-69fd8996, RS045], "I dont want to look cheap" [E: RE-9584df9e, RS049]; being asked offends [E: RE-31e84c27, RS041]. **Our survey: 2 of 8 usable open-text comments** (had to follow up; "all are friends and it embrassing to ask your friend about money" [sic]); 1 asks for reminders. **Interviews: 1 of 2 weak** (P2 — interviewer paraphrase "most of the time you don't ping them… it's awkward to ask"; respondent's own words not captured). Automated nudges are ignored [E: RE-9584df9e, RS049] **and are banned by the brief**.
+### 5.2 The three reasons
 
-**What primary research added beyond the public evidence:**
-- **Knowing what is owed ≠ acting on it (G4):** 12/17 (70.6%) did not pay or ask the same day when they knew what was owed — planned later 5, waited for the other person 3, waited to adjust 2, forgot 1, paid in 1–2 days and waited for the receivable 1 **[SR, descriptive]**.
-- **Paid outside the app, then checked it was recorded (G6):** P1 has paid via UPI/cash and forgotten to update the app; "I would check the Google Pay transaction history and the date" **[IV, 1 direct account]**.
-- **Adjust next time:** "I'll add it in Splitwise next time and it will settle up" — a workaround that replaces a direct payment **[IV weak + SR: 2/17 waited to adjust]**.
-- **App features helped two people (positive signal):** "Quick, Cz Gpay split adjust' accordingly"; "Splitwise app made it quick." **[SR, 2 of 8 usable comments — self-selected, suggestive only]**
-- **Payment ease is still a wish for one person:** "I think making payments easier" **[IV, 1 respondent]** — outside the brief (no payment/UPI changes), recorded as nuance.
-- **Reminders/notifications:** mixed, but the questions were leading → **not usable as a finding**; and reminders/rewards conflict with the brief.
-
-**What it is not [E/I, KF2]:** delay is not automatically unwillingness. Waiting for salary or next month is a stated, functional timing norm [E: RE-022da486, RS069; RE-850cbdfa, RS072]; a deliberate monthly cycle is not a failure of the group; some people forget or avoid, and a few exploit the gap [E: RE-2003955f, RS070; RE-8c60e707, RS070] — public data cannot tell us the shares, and we must not treat delay as unwillingness. Our survey adds one "temporary fund crunch" comment and one "otherwise I tend to forget quickly"; the interviews add no clear reason.
-
-**Alternative explanations still on the table [H]:** the ask is *not* the problem and people simply prefer monthly batching (H3); liquidity explains most delay (H4); people do not want a neutral record at all (H1 false); ambiguity in the split is not a real pain (H11 false). **With 17 survey responses and 2 interviews these cannot be ruled out — the statement is a hypothesis, not a proven cause.**
-
----
-
-## 6. Existing user workarounds (evidence)
-
-| Workaround | What people do | Evidence |
+| Reason | What happens | How strong the evidence is |
 |---|---|---|
-| **Paper / spreadsheet records** | Pen + bill with initials; Excel/Numbers; custom-built tools | [E: RE-87b8207a, RS072; RE-14ed0501, RS069; RE-df94465c, RS056; RE-9941b0c7, RS056] |
-| **Proof attachments** | Retain bills, attach receipts, audit trip expenses, UPI screenshots with remarks | [E: RE-0c42687b, RS069; RE-378a8fce, RS069] |
-| **Netting / cycling / turn-taking** | Simplify-debt with quarterly leftovers; most-negative pays next bill; take turns; cycle payments | [E: RE-89c47f9c, RS070; RE-2566f0d2, RS069; RE-1d1d4646, RS066; RE-e553e6f9, RS042] |
-| **Pools / kitty / advances** | Cash pool on trips; each sends ₹2,000 to one person; flatmates pool ~₹5k each for rent | [E: RE-97866c35, RS066; RE-bc2bfea2, RS061; RE-9bda74f4, RS072] |
-| **Informal chasing** | WhatsApp reminders, group banter, chasing in person | [E: RE-b365db60, RS049; RE-65b34bcb, RS042; RE-850cbdfa, RS072] |
-| **Avoidance / write-off** | Stop going out, stop paying first, write off ₹25k, block the person | [E: RE-429c2385, RS070; RE-7ee9491b, RS041; RE-38c352a8, RS059; RE-0139fd63, RS059] |
-| **Checking payment history** | After paying by UPI/cash outside the app, check Google Pay transaction history and the date to confirm it went through / was recorded | [IV: P1 direct: "I know I have done it. I would check the Google Pay transaction history and the date."] |
-| **Adjust next time / wait** | "I'll add it in Splitwise next time and it will settle up"; wait for the other person; plan it for later; forget | [IV weak: P2; SR: Q8 — waited to adjust 2/17, planned later 5/17, waited for the other person 3/17, forgot 1/17] |
+| **1. The record is unclear** (G1–G2) | Who is in, what is shared, which rule applies is often messy or disputed — common vs personal, guests, leavers, part payments | **[H] guess** — public posts only (KF6, H11); **not asked** in our survey or interviews |
+| **2. No agreed date** (G3) | The group says "later" or nothing; the clearing point drifts or falls beyond 7 days; nothing marks day 7 as the deadline | **[SR] survey, a bit:** no clear date **11/17 (64.7%)** ("later" 4, nothing said 7); clear date 6/17. Link to late payment not tested |
+| **3. Asking feels awkward** (G4) | The only way to close it is to ask a friend for money; payers avoid chasing; asking gets you labelled "miser" or "cheap" [E: RE-429c2385, RS070; RE-69fd8996, RS045; RE-9584df9e, RS049] | **[SR + IV] a few voices:** 2 of 8 usable survey comments + 1 weak interview (P2, interviewer paraphrase) |
 
-**[I]** None of these workarounds gives the group a *shared, neutral, time-bound* record. Paper/spreadsheets are private; proof attachments are detective work; netting needs trust in the algorithm; chasing is personal; avoidance loses the friendship.
+### 5.3 What primary research added beyond the engine
 
----
+- **Knowing is not doing:** **12/17 (70.6%)** did not pay or ask the same day — planned later 5, waited for the other person 3, waited to adjust 2, forgot 1, paid in 1–2 days and waited 1 [SR].
+- **Paying outside the app (closure gap, G6):** P1 has paid by UPI/cash, then checked Google Pay history and the date to be sure it went through — *"I know I have done it. I would check the Google Pay transaction history and the date."* [IV, 1 direct account].
+- **"Adjust it next time":** P2 (weakly) says they add it in Splitwise next time instead of paying now; 2/17 survey replies said they waited to adjust [IV weak + SR].
+- **Positive:** 2 survey comments say an app made settling quick (Google Pay split; Splitwise) [SR, self-selected — only a hint, not proof].
+- **Not usable:** reminders/notifications (questions were leading in both interviews; and banned by the brief); rewards/ranking/"civil score" (P2 suggested it; banned by the brief — excluded).
 
-## 7. Validation status — primary research (final with available evidence: survey n = 17 + 2 interviews)
+### 5.4 Why the expense stays open even when everyone can see the balance and paying is easy
 
-**Evidence collection for Part 3 closed on 2026-12-29 with what was available:** a 10-question survey (**17 responses**; earlier reviewed at 13, updated to 17 on 2026-12-29 — treated as the same survey with 4 more responses; convenience; self-reported; aggregates only) and **2 unique interview transcripts (P1, P2)** — of 5–6 interviews planned, because no more people could be recruited. The brief asks for "a survey **and/or** 5 to 6 user interviews"; the survey is the primary instrument and the 2 interviews supplement it. The third transcript received was a duplicate of P1.
+1. **Seeing the balance is not the same as having a date.** **11/17** had no clear date to pay by, so nothing makes day 7 feel like a deadline [SR].
+2. **Knowing is not doing.** **12/17** knew what they owed and still did not pay or ask the same day — they planned for later, waited, or forgot [SR].
+3. **The only closer is an awkward ask.** And asking a friend for money feels awkward (2 comments + 1 weak interview), so the balance just sits there.
+4. **People may not trust the record.** Unclear participants, shared vs personal, doubted simplified balances — public posts (not tested in our research). P1 checks Google Pay history + date to be sure a payment is done [IV].
+5. **The app stops at keeping count.** Real paying happens on UPI/cash, real talking on WhatsApp; no tool owns the gap between the note and the close. That is where ClearBy sits: a clear, fair record with a clear-by date from the group's own habit — no reminders, no rewards, no payment changes.
 
-**Limits to state in the deck:** convenience sample (n = 17), descriptive only, no crosstabs, Q9 is a proxy not anchored at "added"; **2 screener-fail respondents cannot be removed** from aggregates (screener-pass range **9–11/15 = 60.0–73.3%** within 7 days); interviews were **leading in places**, had no timeline/role/group-type data, **never showed the card idea**, and **no late payer** was interviewed; the "awkward ask" interview evidence is the interviewer's paraphrase, not a verbatim quote. Full survey: [`PRIMARY_RESEARCH_RESULTS.md`](PRIMARY_RESEARCH_RESULTS.md); interviews: [`INTERVIEW_RESULTS.md`](INTERVIEW_RESULTS.md).
+### 5.5 What it is not — and what is still possible
 
-**Verdict: nothing is statistically validated.** The statement rests on public evidence + a partially supporting small survey + 2 weak interviews. No evidence contradicts it.
+- **Late payment does not mean the person is unwilling** [KF2]: waiting for salary or month end is a stated timing norm [E: RE-022da486, RS069; RE-850cbdfa, RS072]; a deliberate monthly cycle is not a failure. Our survey adds one "temporary fund crunch" comment and one "I tend to forget quickly"; the interviews add no clear reason. Some people avoid or exploit the gap [E: RE-2003955f, RS070; RE-8c60e707, RS070], but public data cannot tell us the shares.
+- **Other reasons still possible [H]:** people like paying at month end (H3); they are short of money (H4); they don't want a neutral record (H1 false); an unclear record is not really a pain (H11 false). With 17 people + 2 interviews these cannot be ruled out.
 
-| Root-cause claim | What would **validate** it | What would **challenge** it | Survey (n = 17) | Interviews (2 unique, P1–P2) | Final label |
-|---|---|---|---|---|---|
-| Ambiguity in the record is common and matters (G1–G2, H11) | Respondents describe unclear participants/split/personal items in their most recent shared expense; had to ask what an item was | Most say the share is never ambiguous; rules are clear; only repayment speed matters | **Not tested** — no question asked | **Not asked / not raised** (not a contradiction) | ⬜ **Untested in primary research** — hypothesis from public evidence only |
-| Clearing points are often unstated or beyond 7 days (G3, H3) | Expected clearing point varies (month-end / salary day / end of trip / whenever); many did not clear by it | Fixed 7-day expectation dominates regardless of norm | **Partially supported (descriptive):** 11/17 (64.7%) had no clear agreed date/time ("later" 4, nothing said 7); only 6/17 (35.3%) agreed a clear date/time. Link to lateness **not tested** (aggregates only; norm type not asked) | **Not asked** | 🟨 **Partially supported (descriptive survey only)** |
-| The ask is the binding social cost (G4, H10) | The ask is avoided, resented or felt awkward; respondents prefer not to chase; a neutral record feels safer | Respondents find asking fine; they want demand-like messaging or public visibility | **Anecdotal only:** 2 of 8 usable open-text comments — "I had to follow up with a few people and wait for them to transfer the money"; "all are friends and it embrassing to ask your friend about money" [sic]; 1 asks for reminders. No direct question on asking, comfort or avoidance | **Weak support, 1 of 2:** P2 — interviewer's summary "most of the time you don't ping them… it's awkward to ask"; respondent's own words not captured, speaker partly unclear | 🟨 **Anecdotal** — not validated |
-| Delay is often timing/liquidity, not unwillingness (KF2, H4) | Slow settlers cite salary/cash-flow timing; they pay when it arrives | Most delays have no timing reason; attributed to forgetting/unwillingness | **Not tested:** one comment "Slower sometimes due to temporary fund crunch with friends"; another "otherwise I tend to forget quickly"; no reason question for slow settlers | **Not tested:** P1 "maybe because of time constraints or other things" (vague); P2 no clear reason; **no evidence of unwillingness** | ⬜ **Untested** — keep as a principle: delay ≠ unwillingness |
-| A neutral, auditable, time-bound record increases clarity (H9, H12) | Pre/post clarity rating rises with the card; users accept the share first time | Users only want the net number; breakdown adds noise; card adds no clarity | **Not tested** — no concept probe | **Not tested — card idea not shown** | ⬜ **Untested** — the next test is the 3-user test |
-| Late payers would not find the card intrusive (H7) | Late payers rate it neutral/useful | Late payers find it useless or intrusive | **Not tested:** only 2/16 respondents were purely "owed money" (10/16 "both", 4/16 "paid first"; n = 16) | **Not tested:** no late payer interviewed | ⬜ **Untested** — include a late payer in the 3-user test if possible |
-| *(new)* Knowing what is owed ≠ acting on it (G4) | People who know the balance still delay acting (plan later, wait, forget, wait to adjust) | Almost everyone pays or asks the same day once they know | **Supported (descriptive):** 12/17 (70.6%) did not pay or ask the same day when they knew what was owed | **Illustrated by P2:** "I'll add it in Splitwise next time and it will settle up" (interviewer restated; respondent agreed — weak) | 🟨 **Partially supported (descriptive survey + 1 weak interview)** |
-| *(new)* Paid outside the app but not recorded / unsure it is settled (G6) | Respondents describe paying via UPI/cash and forgetting to update the app, or checking whether it was paid | Respondents say they always record/settle in the app | **Not asked** | **Supported by 1 direct account (P1):** "I know I have done it. I would check the Google Pay transaction history and the date." | 🟨 **Emerging** — 1 direct interview account + public evidence |
-| *(new)* App features can make settlement feel quick (positive signal) | Respondents name a specific app or feature that made paying/settling quick | Respondents say apps made no difference | **2 of 8 usable comments:** "Quick, Cz Gpay split adjust' accordingly"; "Splitwise app made it quick." | **Not asked** | 🟨 **Anecdotal, positive** — self-selected, suggestive only |
-| *(new)* Reminder / notification tolerance | Respondents say they want reminders (outside the brief) | Respondents find reminders irritating | 1 open-text asks for reminders | **Mixed, but questions were leading** (P1: "it depends on the person… other transactions as well"; P2 agreed they would be irritating after the interviewer proposed it) | ⬜ **Not usable** — do not cite as a finding; outside the brief anyway |
+## 6. Existing user workarounds
 
-**Survey facts that bear on the statement but do not validate the root cause (all descriptive, n = 17 unless noted):** self-reported 7-day full settlement **11/17 (64.7%)** (proxy: time for everyone to pay; added-date not asked; screener-pass range 9–11/15 = 60.0–73.3% if the 2 screener-fails are excluded); 10/17 tracked in a payment app (Google Pay 8, PhonePe 2) vs 5/17 Splitwise (1 NEFT, 1 none); 14/16 had paid first (4/16) or "both" (10/16), 2/16 "owed money"; group types Trip 7, Flat rent/bill 4, Food/outing 4, Family 1, Other 1 (unclear text); 14/17 were groups of 3+. One interviewee's wish, "making payments easier" (P1), hints that paying is not equally easy for everyone — recorded as nuance, outside the brief (no payment changes). One interviewee suggested a rewards/ranking/"civil score" system (P2) — conflicts with the brief (no incentives/rewards/gamification) and is excluded (§11).
+| What people do | How | Where we saw it |
+|---|---|---|
+| Paper / spreadsheet | Bill with initials; Excel/Numbers; custom tools | [E: RE-87b8207a, RS072; RE-14ed0501, RS069; RE-df94465c, RS056] |
+| Keep proof | Bills, receipts, UPI screenshots | [E: RE-0c42687b, RS069; RE-378a8fce, RS069] |
+| Net it out / take turns | Simplify debts, most-negative pays next bill, cycle payments | [E: RE-89c47f9c, RS070; RE-2566f0d2, RS069; RE-1d1d4646, RS066] |
+| Pool money in advance | Cash pool on trips; flatmates put in ~₹5,000 each for rent | [E: RE-97866c35, RS066; RE-bc2bfea2, RS061; RE-9bda74f4, RS072] |
+| Chase on WhatsApp / in person | Reminders in the group, group banter | [E: RE-b365db60, RS049; RE-65b34bcb, RS042; RE-850cbdfa, RS072] |
+| Avoid or write off | Stop going out, stop paying first, write off ₹25k, block the person | [E: RE-429c2385, RS070; RE-7ee9491b, RS041; RE-38c352a8, RS059] |
+| Check Google Pay history | Pay by UPI/cash, then check the date to confirm | [IV: P1 direct] |
+| Adjust next time / wait | Add it in Splitwise later; wait for the other person; forget | [IV weak: P2; SR: 2/17 waited to adjust, 5/17 planned later, 3/17 waited, 1/17 forgot] |
 
-**How the statement will be worded in the deck:** each part carried by the survey gets **"in our survey of 17 respondents…"**; the interview evidence gets **"one of two interviewees…"**; ambiguity gets **"public complaints suggest…"** (hypothesis); and the card's effect is **"to be tested"** (3-user test not yet run). **Where primary research speaks, it overrides this draft.**
+**None of these gives the whole group one shared, neutral record with a date.** Paper and spreadsheets are private; proof is detective work; netting needs trust; chasing is personal; avoidance loses the friendship.
 
----
+## 7. Validation status — what the engine found vs what users said
 
-## 8. Why solving it creates user value
+### 7.1 Limits to state in the deck
 
-- **Lowers the social cost of the ask** — the record, the rule and the date do the explaining instead of the payer chasing [E/I: KF3; RE-429c2385, RS070; RE-69fd8996, RS045].
-- **Makes the number trustworthy** — an auditable restatement and flagged assumptions answer "what is this for / is this right?" before it becomes a dispute [E/I: KF6; RE-37df56b6, RS006].
-- **Makes the expectation fair and visible** — respects the group's own norm (same day, week, month-end, trip end) instead of imposing a deadline [E/I: KF2; RE-850cbdfa, RS072].
-- **Protects the relationship** — less avoidance (not going out, not paying first, writing off, blocking) [E: RE-429c2385, RS070; RE-7ee9491b, RS041; RE-38c352a8, RS059; RE-0139fd63, RS059].
-- **Respects what people asked for and what the brief forbids** — no reminders, no rewards, no payment changes; the user keeps control of what they share [I; Part 2 §3].
+Survey: convenience sample (n = 17), self-reported, aggregates only (no crosstabs); **2 screener fails ("No" in Q1) cannot be removed** — screener-pass range **9–11/15 = 60.0–73.3%** within 7 days; Q9 is a **proxy** (time to pay, not anchored at "added"); one question skipped by 1 (n = 16); open text skipped by 5 (12 replies, 8 usable). Interviews: **2 unique of 5–6 planned**; leading questions in places; no timeline/role/group-type data; **no late payer**; the card idea was never shown; P2's "awkward" is the interviewer's paraphrase, not a quote; the third transcript was a duplicate of P1. Real names from the raw transcripts are not stored.
 
----
+### 7.2 Engine vs primary research
+
+| The engine found (public posts) | What the survey + interviews said | Verdict |
+|---|---|---|
+| Keeping count is not settling; notes are often written late [KF1] | 12/17 did not pay or ask the same day; 11/17 had no clear date; P1 pays outside the app and checks Google Pay history | **A bit supported** (descriptive). Late notes not tested |
+| Groups have different pay-by habits — 7 days is not everyone's rule [KF1/KF2, H3] | 11/17 had no clear date; 6/17 had one. Link to late payment not tested | **A bit supported** (survey only); interviews did not cover it |
+| Late payment is often about timing or money, not unwillingness [KF2, H4] | 1 comment on fund crunch; 1 on forgetting; P1 vague "time constraints"; no sign of unwillingness | **Not tested** — keep as a rule |
+| Asking for money is the hardest part [KF3, H10] | 2 of 8 usable comments (follow-up burden; "embarrassing to ask"); P2 weak paraphrase; 1 wants reminders (banned) | **Only a few voices** — not proven |
+| Meals are the awkward case; trips settle at the end [KF4] | Survey is trip-heavy (trip 7, flat 4, food 4, family 1, other 1); no data on how long each type takes | **Not tested** |
+| Couples reject "you owe me" framing [KF5] | 0 couples in the survey; not asked in interviews | **Not tested** — excluded on public evidence only |
+| People doubt the number; unclear split is common [KF6, H9, H11] | Not asked in the survey; not raised unprompted in interviews; P1 checks Google Pay history | **Not tested** — not a contradiction. P1 shows a new "paid but not sure it is recorded" signal |
+| Netting / adjusting is common [H6] | 2/17 waited to adjust; P2 (weak) says adjust next time | **Weak signal** |
+| A neutral, time-bound record adds clarity [H9, H12] | Not asked in the survey; the card idea was never shown in the interviews | **Not tested** — the next step is the 3-user test |
+| Late payers would not find the card intrusive [H7] | Not tested: only 2/16 owed money; no late payer interviewed | **Not tested** — include a late payer in the 3-user test if possible |
+| *(new)* Paid, but not sure it is recorded (G6) | P1 direct account; survey did not ask | **New, from 1 person** |
+| *(new)* An app made it quick | 2 self-selected comments: "Quick, Cz Gpay split adjust' accordingly"; "Splitwise app made it quick." | **Anecdotal, positive** — only a hint |
+| Reminders / notifications | Mixed — but the questions were leading | **Not usable** — and banned by the brief |
+
+### 7.3 What would prove this statement wrong
+
+- Most respondents say the share is never ambiguous and the rules are clear.
+- Asking for money is not awkward for most people — and most delays are deliberate monthly batching.
+- A clear-by card adds no clarity over the plain net balance, or late payers find it intrusive.
+- Liquidity or payment friction explains almost all delay.
+
+### 7.4 Bottom line
+
+**Nothing in the survey or interviews contradicts the engine.** Some parts are a bit supported, asking is only a few voices, and unclear record, trust, clearing norm, the card idea and the late payer are still untested. **Nothing is proven.** Public posts cannot give a rate (they are mostly complaints, KF8), so the survey gives our first baseline — as a rough proxy only.
+
+## 8. Why solving it creates meaningful user value
+
+- **Less awkward:** the card explains who owes what and by when — not the person [public posts + survey comments].
+- **A number you can trust:** plain summary, you can check it [KF6; hypothesis].
+- **A fair date:** taken from the group's own habit, not forced by the app [KF2].
+- **Protects the friendship:** less avoiding, less writing off [E: RE-429c2385, RS070; RE-7ee9491b, RS041].
+- **Fits the rules:** no reminders, no rewards, no payment changes; the user keeps control of what they share.
 
 ## 9. Why solving it makes business sense for Splitwise
 
-- **Directly serves the stated goal** — the percentage of shared expenses fully settled within 7 days is the business objective; everything in §4 maps to a gate in that metric [Part 2].
-- **Closes the loop the product exists for** — "a group-expense product exists to close the loop between spending together and squaring up" (brief); a record that stalls before settlement leaves the core job half-done.
-- **Removes the need for the workaround that damages the product** — the chase happens in WhatsApp or not at all; a payer who dreads the ask ends up avoiding going out with friends [E: RE-429c2385, RS070].
-- **Does not ask Splitwise to change payments or send nudges** — it is a clarity layer on the recording-to-clearing hand-off, compatible with the brief's constraints [I].
-- **What we cannot claim:** no revenue, retention or market-share uplift is measured in a 3-user test; the business case is the metric logic plus hypothesis (H12).
+- **It moves the exact business goal.** Settlement is all-or-nothing: the slowest person keeps the whole expense from counting — the weakest link (Part 2).
+- **It finishes the job the app exists for:** spend together → square up. A record that stalls before settlement leaves the core job half done.
+- **It fixes a bad workaround:** today the chase happens on WhatsApp or not at all; some people stop going out with friends [E: RE-429c2385, RS070].
+- **It fits the rules:** a clarity layer on the recording-to-clearing hand-off — no payment/UPI change, no nudges.
+- **What we cannot claim:** a 3-user test cannot show money or retention gains. Survey baseline **11/17 (64.7%)** paid within 7 days is a rough proxy only, not a market number.
 
----
+## 10. How the thinking evolved
 
-## 10. How the thinking evolved (chain)
+`Business goal → What the product can change → What the engine found → What users said → The problem`
 
-| Stage | What we learned | What changed |
+| Step | What we learned | What changed |
 |---|---|---|
-| **Business metric** | `% of shared expenses fully settled within 7 days of being added`; all-or-nothing per expense; clock starts at added | Defined six gates; weakest-link insight; no public baseline possible |
-| **Product outcomes** | Product can move G1, G2, G6 and half of G3/G4; G5 (rails/liquidity) is out of reach; deliberate monthly cycles must not be read as failure | Shortlisted in-scope opportunity cluster: clear + fair + time-bound + auditable + recorded closure |
-| **AI discovery** | KF1–KF8: recording ≠ settling; delay ≠ unwillingness; the ask is the binding social cost; meals are the awkward core; trips settle at the endpoint; trust needs audit trail; public data is complaint-skewed | Root-cause hypothesis (§5); opportunity shortlist (Part 2 §6); hypotheses H1–H12 for primary research |
-| **Primary research** | **Survey (final, n = 17 convenience; updated 2026-12-29 from 13 responses):** self-reported 7-day settlement 11/17 (64.7%); no clear agreed payment date 11/17 (64.7%); did not pay/ask same day 12/17 (70.6%); 2 of 8 usable open-text comments on follow-up burden and awkwardness of asking; 2 say an app made it quick; ambiguity, trust, concept and late-payer view not asked. **Interviews (final, 2 unique of 5–6; the third transcript was a duplicate):** P1 has paid outside the app and checked Google Pay history + date to confirm; P2 (interviewer paraphrase) avoids pinging because asking is awkward and described adjusting next time in Splitwise; questions were leading in places; no timeline/role/group-type data; card idea never shown; no late payer. | §7 updated: nothing validated; direction unchanged from the 13-response snapshot; **new emerging finding** (paid outside the app / closure gap, 1 direct account), weak support for the awkward ask and the adjust-next-time workaround; ambiguity, clearing-point norm, trust, concept and late-payer view still untested. **Evidence collection closed 2026-12-29** with survey (17 responses) + 2 interviews (no more people available; brief allows survey and/or interviews) |
-| **Problem definition (this version)** | **Evidence collection closed with what was available (2026-12-29):** survey 17 responses (updated from 13) + 2 unique interviews (of 5–6 planned — no more people available; the brief allows survey and/or interviews). Nothing statistically validated; no evidence contradicts the statement. | **Final statement with evidence labels (§1, §5, §7).** Next: re-check ClearBy against this statement, then the 3-user test (interventions on H9/H12 and the late-payer view remain untested). |
-
----
+| **1. Business goal** | *% of shared expenses fully settled within 7 days of being added.* The clock starts at "added". If one person is slow, the expense fails. No public baseline | Stopped asking "why don't people pay?" and broke it into 6 steps from added to settled; payments (G5) are outside product reach |
+| **2. What the product can change** | The product can strongly change clear writing, trust and marking settled; partly the date and the awkwardness; not payments. Monthly cycles are normal, not failure | Chose clarity + a date + a neutral record. Ruled out reminders, rewards and payment changes |
+| **3. What the engine found** | 2,229 public posts from 73 sources; KF1–KF8: keeping count is not settling; late ≠ unwilling; asking is the hard part (and reminders are banned); meals are the awkward case; trips settle at the end; people doubt numbers; public posts are mostly complaints | Made our first guess at the cause, picked the best chance, wrote H1–H12 to test with users |
+| **4. What users said** | Survey 17: 11/17 no clear date; 12/17 not the same day; 11/17 paid within 7 days (self-reported); 2 of 8 comments on awkward asking; 2 say an app made it quick. 2 interviews: P1 checks Google Pay history; P2 (weak) avoids asking + adjusts next time | Some parts supported a little; asking is only a few voices; unclear record, trust, norm, the card idea and the late payer not tested. Added "knowing is not doing" and "paid but not sure it is recorded" (G6) |
+| **5. The problem** | Evidence closed: 17 survey replies + 2 interviews (of 5–6 planned). Nothing proven; nothing contradicts it | Problem fixed on the payer/tracker at the moment of adding. Fix = ClearBy card with a clear-by date from the group's own habit. Next: 3-user test |
 
 ## 11. What we are not solving (scope boundary)
 
 - We cannot and do not change payment rails, UPI, credit or settlement speed (brief; G5).
 - We do not send, schedule, draft or automate reminders or messages to people who owe (brief; G4's "pressure" half).
 - We do not chase chronic free-riders or make unwilling people pay (H12).
-- We do not re-design couples' shared-money model (KF5); we do not claim to improve groups whose deliberate norm is monthly clearing — we only make the norm visible and the record clear.
+- We do not re-design couples' shared-money model (KF5); groups whose deliberate norm is monthly clearing are not failures — we only make the norm visible and the record clear.
 - We do not build a full Splitwise replacement; ClearBy is a clarity card prototype for one note at a time.
-- We do not build rewards, rankings, scores or any "civil score"-type feature (suggested by one interviewee) — the brief forbids incentives/gamification, and scoring people who owe would be a new pressure mechanism.
-
----
+- We do not build rewards, rankings, scores or any "civil score"-type feature (suggested by P2) — the brief forbids incentives/gamification.
 
 ## 12. Evidence cited
 
-KF1–KF8, §4.8–4.9, H1–H12 in [`RESEARCH_FINDINGS_INITIAL.md`](RESEARCH_FINDINGS_INITIAL.md); Part 2 in [`BUSINESS_METRIC_DECOMPOSITION.md`](BUSINESS_METRIC_DECOMPOSITION.md); the evidence IDs quoted above resolve in `data/research_corpus.json` (index in Appendix A of the findings doc). Survey results in [`PRIMARY_RESEARCH_RESULTS.md`](PRIMARY_RESEARCH_RESULTS.md) (final survey evidence, n = 17; updated from 13 responses on 2026-12-29). Interviews in [`INTERVIEW_RESULTS.md`](INTERVIEW_RESULTS.md) (2 unique of 5–6 planned; evidence collection closed 2026-12-29 — no more people available; brief allows survey and/or interviews). **Remaining unknown:** whether the card changes clarity or settlement behaviour — the 3-user test (`MVP_USER_TEST_SCRIPT.md`, not yet run).
+KF1–KF8, §4.8–4.9 and H1–H12 in [`RESEARCH_FINDINGS_INITIAL.md`](RESEARCH_FINDINGS_INITIAL.md); evidence IDs resolve in `data/research_corpus.json` (index in Appendix A of the findings doc); metric breakdown in [`BUSINESS_METRIC_DECOMPOSITION.md`](BUSINESS_METRIC_DECOMPOSITION.md); survey tables in [`PRIMARY_RESEARCH_RESULTS.md`](PRIMARY_RESEARCH_RESULTS.md) (n = 17, updated from 13 on 2026-12-29); interviews in [`INTERVIEW_RESULTS.md`](INTERVIEW_RESULTS.md) (2 unique of 5–6 planned; closed 2026-12-29). **Remaining unknown:** whether the card changes clarity or settlement behaviour — the 3-user test ([`MVP_USER_TEST_SCRIPT.md`](MVP_USER_TEST_SCRIPT.md), **not yet run**).
